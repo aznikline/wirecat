@@ -1,0 +1,986 @@
+# Catalog diff: 3.34.14 -> 3.34.23
+
+- **services**: +0 / -0 / ~23
+- **messages**: +3 / -0 / ~347
+- **enums**: +1 / -0 / ~0
+- **ipc_channels**: +0 / -0 / ~0
+- **endpoint_hosts**: +0 / -0 / ~0
+
+## Changed services (23)
+- `aiserver.v1.McpToolService`
+  - changed: `MigrateMcpOAuthGrant`
+- `aiserver.v1.BackgroundComposerService`
+  - changed: `UnpinBackgroundComposers`
+  - changed: `UpdateProjectSections`
+  - changed: `GetConversationPage`
+  - changed: `PauseBackgroundComposer`
+  - changed: `GetBackgroundComposerInfo`
+  - changed: `ListCloudAgentRunsForDashboard`
+  - changed: `RefreshGithubAccessTokenInBackgroundComposer`
+  - changed: `DismissOpenSendMessageCards`
+  - changed: `ReparentBackgroundComposer`
+  - changed: `ReinstallProjectSlackApp`
+  - changed: `ListProjectClosedTrackedTasks`
+  - changed: `GetPersonalEnvironmentJson`
+  - changed: `PublishEnvironment`
+  - changed: `ResolveOrCreateMultiRepoEnvironment`
+  - changed: `GetBackgroundComposerArtifact`
+  - changed: `ShareBackgroundComposerArtifact`
+  - changed: `AddPullRequestReviewComment`
+  - changed: `RegisterPushNotificationToken`
+  - changed: `StartLinearStreamingForFollowup`
+  - changed: `CreateAgentShare`
+  - changed: `ListPrivateWorkerSetupManifests`
+  - changed: `RevokePluginConsentGrant`
+  - changed: `ListPrivateWorkerPoolTrusts`
+  - changed: `ListAgentStoreFiles`
+  - changed: `CompletePromptUpload`
+  - changed: `ShareAgentStore`
+  - changed: `SeedAgentStoreFiles`
+  - changed: `CreateKeyringFromTeamSecrets`
+- `aiserver.v1.RepositoryService`
+  - changed: `FastRepoInitHandshake`
+  - changed: `RemoveRepositoryV2`
+- `aiserver.v1.GitIndexService`
+  - changed: `RepoHistoryInitHandshake`
+- `aiserver.v1.AiService`
+  - changed: `StreamPotentialLocs`
+  - changed: `ReportGroundTruthCandidate`
+  - changed: `ShowWelcomeScreen`
+  - changed: `StreamChatDeepContext`
+  - changed: `GetContextScores`
+  - changed: `StreamPseudocodeMapper`
+  - changed: `GetAtSymbolSuggestions`
+  - changed: `WriteGitBranchName`
+  - changed: `TestBidi`
+  - changed: `TestBedrockCredentials`
+  - changed: `ReportClientNumericMetrics`
+- `agent.v1.AgentService`
+  - changed: `UpdateConversationMetadata`
+  - changed: `GetNewChatNudgeLegacyModelPicker`
+- `aiserver.v1.AppPublishService`
+  - changed: `KeepApp`
+  - changed: `ResolvePublishedPage`
+  - changed: `RunPublishedPageConnectorAction`
+  - changed: `SyncAppSecrets`
+  - changed: `BindAppSecrets`
+  - changed: `WidenAppSecretScope`
+- `scmapi.v0.ScmService`
+  - changed: `BatchGetPullRequestStatus`
+- `aiserver.v1.RemoteAgentHostPresenceService`
+  - changed: `RejectController`
+  - changed: `UpdateRemoteControlV2UserSettings`
+- `agent.v1.TmuxSessionService`
+  - changed: `AttachSession`
+- `origin.v1.OriginService`
+  - changed: `PublishAgentTempRepo`
+  - changed: `DeleteMirroredRepo`
+  - changed: `ListNamespaceSecretScanningAlerts`
+  - changed: `CreatePullRequestBypassRequest`
+  - changed: `CreateOriginNamespace`
+  - changed: `CreateRepoShareInvite`
+  - changed: `GetShareInviteByToken`
+  - changed: `HasOriginPermission`
+  - changed: `ListRepoOriginCiSecrets`
+  - changed: `SetRepoOriginCiSecretPullRequestRelease`
+  - changed: `AddUserSigningKey`
+  - changed: `DeleteOriginUserSlackReviewReminder`
+  - changed: `GetFileHistory`
+  - changed: `RetargetChange`
+  - changed: `DismissReview`
+  - changed: `DiscardPendingReview`
+  - changed: `SubmitPullRequestGateReport`
+  - changed: `SubmitPersonalPullRequestGateReport`
+  - changed: `ResolveCommentThread`
+  - changed: `GetGeneratedCodeTour`
+  - changed: `GetChangesetOwnerRules`
+  - changed: `RestackStack`
+  - changed: `GetAppEgressIpRanges`
+  - changed: `ListNamespaceInstallations`
+  - changed: `UnsuspendInstallation`
+  - changed: `ListAppInstallRequests`
+  - changed: `RemoveLabelFromChange`
+- `aiserver.v1.PerformanceEventService`
+  - changed: `SubmitPerformanceEvents`
+- `aiserver.v1.ProfilingService`
+  - changed: `SubmitProfile`
+- `aiserver.v1.UploadService`
+  - changed: `UploadDocumentation`
+- `aiserver.v1.AutomationsService`
+  - changed: `GetRunSummary`
+  - changed: `GetApprovalAgentAnalytics`
+  - changed: `ConnectSentryCallback`
+- `aiserver.v1.DashboardService`
+  - changed: `ParkUnifyGrokOAuthForAppSheet`
+  - changed: `VerifyUnifyXLoginEmail`
+  - changed: `AdvanceXaiUnificationIntent`
+  - changed: `GetOrganizationMergeIdpRequest`
+  - changed: `StartBulkMoveOrganizationMembers`
+  - changed: `UpdateOrganizationGroup`
+  - changed: `ImportOrganizationGroupMcpAllowlist`
+  - changed: `UpdateOrganizationGroupModelAllowlist`
+  - changed: `UpdateTeamGroup`
+  - changed: `UpdateTeamGroupAutorunSettings`
+  - changed: `GetTeamGroupMcpSettings`
+  - changed: `ListTeamGrokBotRoutineSpend`
+  - changed: `UpdateTeamSandLocalEgressPrivateDestinations`
+  - changed: `GetTeamGroupGrokBotCapabilities`
+  - changed: `ListTeamGroupScimGroupsFromUpstream`
+  - changed: `UpdateScimDirectorySyncSettings`
+  - changed: `ActivatePromotion`
+  - changed: `GetTeamInviteSeatOptions`
+  - changed: `ConnectGoogleContactImportCallback`
+  - changed: `GetMemberRemovalInsights`
+  - changed: `SetOrgTeamBudget`
+  - changed: `GetLinkedXAccount`
+  - changed: `UpdateBackgroundComposerSecret`
+  - changed: `ValidateMcpOAuthTokens`
+  - changed: `MigrateTeamMcpServersToDefaultMarketplace`
+  - changed: `GetTeamXaiDataRetention`
+  - changed: `GetFastRequests`
+  - changed: `GetSsoConfigurationLinks`
+  - changed: `DeleteTeamRule`
+  - changed: `DeleteBugbotLearnedRule`
+  - changed: `GetBugbotRuleAnalytics`
+  - changed: `RemoveRepoPattern`
+  - changed: `ListUnlistedMemberServers`
+  - changed: `TestTeamCustomerTelemetryDestinationConnection`
+  - changed: `DeleteTeamGrokBotScimBot`
+  - changed: `SetTeamGrokBotScimBotPasskeyProvisioning`
+  - changed: `GetTeamLlmGatewayCredentialStatus`
+  - changed: `GetTeamGrokApiKeyAdminsOnly`
+  - changed: `SetTeamGrokApiKeyAdminsOnly`
+  - changed: `UpdateOrganizationSlackInboundInstallPolicy`
+  - changed: `UpdateTeamRemoteControlSettings`
+  - changed: `GetOrganizationEnterpriseTrialExtendContextInternal`
+  - changed: `UpdateTeamOffboardingConfigInternal`
+  - changed: `GetSandCurrentUsageEvent`
+  - changed: `GetSandEnterpriseSpendLimit`
+  - changed: `IsEligibleForSandTrial`
+  - changed: `RemoveSandMachine`
+  - changed: `VerifyGooglePlayPurchase`
+  - changed: `ReportGrokCreditPackPurchase`
+  - changed: `InspectGooglePlayTransactionsInternal`
+  - changed: `ListTeamInviteLinksInternal`
+  - changed: `GetRsiAdminStatusInternal`
+  - changed: `GetClientVisibleCreditGrants`
+  - changed: `GetCurrentBillingCycle`
+  - changed: `ResolveGithubIdentities`
+  - changed: `GetSharedConversation`
+  - changed: `UpdateTeamPublicProfileSettings`
+  - changed: `GetTeamGrokBotSlackWorkspaceAccess`
+  - changed: `ListOrganizationGrokBotAttributeAccessRules`
+  - changed: `PreviewTeamGrokBotAgentTransfer`
+  - changed: `ListTeamJoinRequests`
+  - changed: `ListUnpaidUsageInvoices`
+  - changed: `GetTeamGrokBotAgentSpend`
+  - changed: `SetUserHardLimit`
+  - changed: `DeleteGrokCollection`
+  - changed: `UpdateGrokUserDataControls`
+  - changed: `UpdateGrokAdminTeamSettings`
+  - changed: `UpdateXaiManagementApiKey`
+  - changed: `CreateTeamServiceAccount`
+  - changed: `AddServiceAccountBudgetParties`
+  - changed: `RevokeMemberPersonalApiKeys`
+  - changed: `SearchApiKeys`
+  - changed: `UpdateOAuthApplication`
+  - changed: `RevokeTrustedIssuer`
+  - changed: `CreateSlackRepoRoutingRule`
+  - changed: `IsOnNewPricing`
+  - changed: `SetMicrosoftTeamsAuth`
+  - changed: `GetLinearTeams`
+  - changed: `SelectXaiCursorTeamMergeGrokTeam`
+  - changed: `ListXaiCreditTransfers`
+  - changed: `GetActiveOffboardingBanner`
+  - changed: `RequestIndividualLimitsOptOut`
+  - changed: `UpdatePluginMcpConfig`
+  - changed: `ParseGitHubRepoForPlugins`
+  - changed: `PreviewReindexPluginRepoInternal`
+  - changed: `GetTeamPluginPrimitiveUsage`
+  - changed: `UninstallTeamPlugin`
+  - changed: `SetJobData`
+  - changed: `ListXaiSessions`
+- `aiserver.v1.InferenceService`
+  - changed: `Stream`
+- `aiserver.v1.AgentStoreService`
+  - changed: `ReadAgentStoreFile`
+- `aiserver.v1.AuthService`
+  - changed: `UpgradeMobileSession`
+  - changed: `RefreshMobileSession`
+- `aiserver.v1.OnboardingChecklistService`
+  - changed: `ListOnboardingChecklistItems`
+- `agent.v1.AgentHostService`
+  - changed: `ListWorkspaces`
+  - changed: `ClearHookRuns`
+  - changed: `WriteAgentHostSessionShellInput`
+  - changed: `NotifyAgentHostSkillsChanged`
+  - changed: `PushAgentHostManagedSkills`
+  - changed: `PushAgentHostClientSettings`
+- `cursor_files.v1.CursorFilesPtyService`
+  - changed: `OpenPty`
+  - changed: `KillPty`
+- `cursor_files.v1.CursorFilesService`
+  - added: `TunnelTcp`
+  - changed: `Hello`
+  - changed: `Stat`
+  - changed: `Read`
+  - changed: `Write`
+  - changed: `Mkdir`
+  - changed: `Delete`
+  - changed: `DeleteStatus`
+  - changed: `Rename`
+  - changed: `Move`
+  - changed: `Create`
+  - changed: `List`
+  - changed: `OpenWatch`
+  - changed: `SetWatches`
+  - changed: `Search`
+  - changed: `DebugLog`
+  - changed: `Files`
+  - changed: `Exec`
+  - changed: `ScanPorts`
+
+## Added messages (3)
+- `aiserver.v1.RunTarget`
+- `aiserver.v1.RepoSource`
+- `aiserver.v1.NoRepoSource`
+
+## Changed messages (347)
+- `aiserver.v1.CodeChunk`
+  - changed: `6 intent -> intent`
+- `agent.v1.RecordScreenResult`
+  - changed: `2 save_success -> save_success`
+- `agent.v1.ApplyAgentDiffToolCall`
+  - changed: `1 args -> args`
+- `agent.v1.ComputerUseAction`
+  - changed: `5 drag -> drag`
+  - changed: `9 wait -> wait`
+- `aiserver.v1.ClientSideToolV2Call`
+  - changed: `43 await_task_params -> await_task_params`
+  - changed: `66 computer_use_params -> computer_use_params`
+  - changed: `69 web_fetch_params -> web_fetch_params`
+- `aiserver.v1.ClientSideToolV2Result`
+  - changed: `57 list_mcp_resources_result -> list_mcp_resources_result`
+  - changed: `71 report_bugfix_results_result -> report_bugfix_results_result`
+- `aiserver.v1.StreamedBackToolCall`
+  - changed: `70 mcp_auth_stream -> mcp_auth_stream`
+- `aiserver.v1.ReadFileStream`
+  - changed: `2 pattern_info -> pattern_info`
+- `aiserver.v1.RipgrepSearchParams`
+  - changed: `2 pattern_info -> pattern_info`
+- `aiserver.v1.RipgrepSearchParams.ITextQueryBuilderOptionsProto`
+  - changed: `6 exclude_pattern -> exclude_pattern`
+- `aiserver.v1.MCPParams.Tool`
+  - changed: `5 transcript_display -> transcript_display`
+- `aiserver.v1.RipgrepRawSearchUnionResult`
+  - changed: `3 content -> content`
+- `aiserver.v1.ComputerUseStream`
+  - changed: `1 params -> params`
+- `aiserver.v1.WebFetchStream`
+  - changed: `1 params -> params`
+- `agent.v1.GlobToolResult`
+  - changed: `1 success -> success`
+- `agent.v1.GrepResult`
+  - changed: `2 error -> error`
+- `agent.v1.FileDiagnostics`
+  - changed: `2 diagnostics -> diagnostics`
+- `agent.v1.McpToolCall`
+  - changed: `1 args -> args`
+- `agent.v1.AskQuestionResult`
+  - changed: `4 async -> async`
+- `agent.v1.PrManagementArgs`
+  - changed: `4 post_comment -> post_comment`
+- `agent.v1.MergePrAction`
+  - changed: `5 method -> method`
+- `agent.v1.CommunicateUpdateResult`
+  - changed: `2 error -> error`
+- `agent.v1.SendFinalSummaryResult`
+  - changed: `1 success -> success`
+- `agent.v1.ConnectScmArgs`
+  - changed: `2 github -> github`
+- `agent.v1.ConnectScmResult`
+  - changed: `2 error -> error`
+- `agent.v1.CreateProjectResult`
+  - changed: `2 error -> error`
+- `agent.v1.StartProjectUpdatesResult`
+  - changed: `1 success -> success`
+- `agent.v1.UpdateTrackedTaskStatusesResult`
+  - changed: `2 error -> error`
+- `agent.v1.ExecuteResult`
+  - changed: `3 rejected -> rejected`
+- `agent.v1.ExecuteToolCall`
+  - changed: `1 args -> args`
+- `agent.v1.SelectedAgenticGitAction`
+  - changed: `16 update_branch_params -> update_branch_params`
+- `agent.v1.SelectedContext`
+  - changed: `24 selected_browsers -> selected_browsers`
+- `agent.v1.TaskArgs`
+  - changed: `11 machine -> machine`
+- `agent.v1.ToolCall`
+  - changed: `21 read_mcp_resource_tool_call -> read_mcp_resource_tool_call`
+  - changed: `88 delete_tracked_tasks_tool_call -> delete_tracked_tasks_tool_call`
+- `agent.v1.ConversationAction`
+  - changed: `14 background_subagent_action -> background_subagent_action`
+  - changed: `15 triggering_user_info -> triggering_user_info`
+- `agent.v1.BackgroundTaskCompletion`
+  - changed: `14 subagent_state -> subagent_state`
+- `agent.v1.UserMessage`
+  - changed: `13 triggering_user_info -> triggering_user_info`
+  - changed: `23 project_details -> project_details`
+  - changed: `32 reply_audience -> reply_audience`
+- `agent.v1.PromptContextNode`
+  - changed: `11 source -> source`
+- `agent.v1.SubagentPersistedState`
+  - changed: `10 machine -> machine`
+- `agent.v1.AskQuestionInteractionQuery`
+  - changed: `3 admin_setting_approval -> admin_setting_approval`
+- `aiserver.v1.GetLintsForChangeResponse.Lint`
+  - changed: `9 quick_fixes -> quick_fixes`
+- `aiserver.v1.ConversationMessage`
+  - changed: `26 diff_histories -> diff_histories`
+  - changed: `56 console_logs -> console_logs`
+  - changed: `96 triggering_user_info -> triggering_user_info`
+  - changed: `104 reply_audience -> reply_audience`
+- `aiserver.v1.SubagentReturnCall`
+  - changed: `3 fix_lints_return_value -> fix_lints_return_value`
+- `aiserver.v1.McpElicitationResponse`
+  - changed: `1 action -> action`
+- `anyrun.v1.PodEvent`
+  - changed: `40 image_pull_completed -> image_pull_completed`
+- `anyrun.v1.EnvironmentBuildBootInfo`
+  - changed: `6 resolution -> resolution`
+- `aiserver.v1.CheckAgentStoreVersionsResponse`
+  - changed: `1 results -> results`
+- `aiserver.v1.AgentStoreConflictWriteInstruction`
+  - changed: `5 multipart -> multipart`
+- `aiserver.v1.AgentStoreWriteInstruction`
+  - changed: `7 multipart -> multipart`
+- `aiserver.v1.SpanLog`
+  - changed: `4 level -> level`
+- `aiserver.v1.GenericLogSpanUpdate`
+  - changed: `3 level -> level`
+- `aiserver.v1.GetOptimizedDiffDetailsResponse`
+  - changed: `2 submodule_diffs -> submodule_diffs`
+- `aiserver.v1.ListProjectSessionsResponse`
+  - changed: `2 sessions -> sessions`
+- `aiserver.v1.ReinstallProjectSlackAppResponse`
+  - changed: `1 outcome -> outcome`
+- `aiserver.v1.ListProjectSubtreesResponse`
+  - changed: `1 subtrees -> subtrees`
+- `aiserver.v1.CloudAgentDashboardRunSort`
+  - changed: `2 direction -> direction`
+- `aiserver.v1.BackgroundComposer`
+  - changed: `61 cloud_subagent_parent -> cloud_subagent_parent`
+- `aiserver.v1.DevcontainerStartingPoint`
+  - added: `21 run_target`
+  - changed: `14 starting_refs -> starting_refs`
+- `aiserver.v1.StartBackgroundComposerFromSnapshotRequest`
+  - changed: `99 cloud_subagent_parent -> cloud_subagent_parent`
+  - changed: `119 project_details -> project_details`
+- `aiserver.v1.StreamConversationResponse`
+  - changed: `15 interaction_settled_with_offset -> interaction_settled_with_offset`
+- `aiserver.v1.DetailedBackgroundComposer`
+  - changed: `29 cloud_subagent_parent -> cloud_subagent_parent`
+- `aiserver.v1.EnvironmentBuildRow`
+  - changed: `14 requested_refs -> requested_refs`
+- `aiserver.v1.TriggerEnvironmentBuildRequest`
+  - changed: `3 refs -> refs`
+- `aiserver.v1.GetEnvironmentHistoryResponse`
+  - changed: `1 effective_events -> effective_events`
+- `aiserver.v1.GetDetailedPullRequestStatusResponse`
+  - changed: `27 merge_queue -> merge_queue`
+- `aiserver.v1.MergePullRequestResponse`
+  - changed: `5 merge_queue -> merge_queue`
+- `aiserver.v1.CloudAgentState`
+  - changed: `39 optimized_diff -> optimized_diff`
+  - changed: `54 project_details -> project_details`
+- `aiserver.v1.PrivateWorkerPoolAccess`
+  - changed: `5 entries -> entries`
+- `aiserver.v1.UpdatePrivateWorkerPoolAccessRequest`
+  - changed: `3 entries -> entries`
+- `aiserver.v1.WriteCanvasRequest`
+  - changed: `5 write_kind -> write_kind`
+- `aiserver.v1.CmdKDebugInfo`
+  - changed: `11 past_thoughts -> past_thoughts`
+- `aiserver.v1.DocumentSymbol`
+  - changed: `8 children -> children`
+- `aiserver.v1.DocumentSymbolWithText`
+  - changed: `1 symbol -> symbol`
+  - changed: `4 uri_components -> uri_components`
+- `aiserver.v1.CodeSymbolWithAction`
+  - changed: `5 action -> action`
+- `aiserver.v1.FastRepoInitHandshakeV2Request`
+  - changed: `9 local_codebase_root_info -> local_codebase_root_info`
+- `aiserver.v1.SearchRepositoryDeepContextResponse`
+  - changed: `2 reflections -> reflections`
+- `aiserver.v1.BuiltinToolResult`
+  - changed: `8 new_file_result -> new_file_result`
+- `aiserver.v1.GetSymbolsResult`
+  - changed: `1 symbols -> symbols`
+- `agent.v1.AgentConversationTurnStructure`
+  - changed: `17 run -> run`
+- `aiserver.v1.RerankDocumentsResponse`
+  - changed: `1 documents -> documents`
+- `aiserver.v1.StreamUnifiedChatRequest.RecentEdits`
+  - changed: `1 code_block_info -> code_block_info`
+- `aiserver.v1.StreamUnifiedChatResponse`
+  - changed: `12 status_updates -> status_updates`
+- `aiserver.v1.WarmStreamUnifiedChatWithToolsResponse`
+  - changed: `4 intent -> intent`
+- `aiserver.v1.CodeChunkContextInclusionInfoV2`
+  - changed: `4 intent -> intent`
+- `aiserver.v1.CodeChunkContextInclusionInfo`
+  - changed: `11 full_file_tokens_count -> full_file_tokens_count`
+- `agent.v1.WriteResult`
+  - changed: `5 error -> error`
+- `agent.v1.ExecServerMessage`
+  - changed: `10 request_context_args -> request_context_args`
+  - changed: `36 mcp_state_exec_args -> mcp_state_exec_args`
+- `agent.v1.ExecClientMessage`
+  - changed: `27 execute_hook_result -> execute_hook_result`
+- `agent.v1.ExecuteHookRequest`
+  - changed: `9 after_agent_thought -> after_agent_thought`
+- `aiserver.v1.CppSessionEvent`
+  - changed: `17 cmd_k_event -> cmd_k_event`
+  - changed: `23 tab_close_event -> tab_close_event`
+  - changed: `29 suggest_cursor_prediction_event -> suggest_cursor_prediction_event`
+- `aiserver.v1.EditHistoryAppendChangesRequest`
+  - changed: `7 events -> events`
+- `aiserver.v1.ContextItem`
+  - changed: `2 file_chunk -> file_chunk`
+  - changed: `7 cmd_k_query_history -> cmd_k_query_history`
+- `aiserver.v1.ContextItem.CmdKQueryHistory`
+  - changed: `4 query_history -> query_history`
+- `aiserver.v1.ContextItem.GoToDefinitionResult`
+  - changed: `5 definition_chunk -> definition_chunk`
+- `aiserver.v1.ContextIntent`
+  - changed: `3 code_selection -> code_selection`
+  - changed: `13 chat_history -> chat_history`
+- `aiserver.v1.GetComposerAutocompleteRequest`
+  - changed: `3 context -> context`
+- `aiserver.v1.TestTeamInferenceHookDecisionRulesResponse`
+  - changed: `5 rule_matches -> rule_matches`
+- `aiserver.v1.TaskStreamChatContextResponse`
+  - changed: `1 output -> output`
+- `aiserver.v1.ThrowErrorCheckResponse`
+  - added: `20 include_upgrade_required_models`
+- `aiserver.v1.AvailableModelsRequest`
+  - added: `20 include_upgrade_required_models`
+- `aiserver.v1.AvailableModelsResponse.AvailableModel`
+  - added: `52 requires_upgrade`
+- `aiserver.v1.AvailableModelsResponse.ModelPickerDisplayConfiguration.RoutedModelViewConfig`
+  - changed: `3 routed_model_view_to_named_view_button -> routed_model_view_to_named_view_button`
+- `aiserver.v1.ModelParameterDefinition.EnumParameterDefinition`
+  - changed: `1 values -> values`
+- `aiserver.v1.StreamChatResponse`
+  - changed: `12 status_updates -> status_updates`
+- `aiserver.v1.DoThisForMeCheckResponse`
+  - changed: `1 skip_action -> skip_action`
+- `aiserver.v1.TaskInstruction`
+  - changed: `2 attached_code_chunks -> attached_code_chunks`
+- `aiserver.v1.BugContext`
+  - changed: `4 logs -> logs`
+- `aiserver.v1.FixMarkersRequest.Marker`
+  - changed: `8 ancestor_type_definitions -> ancestor_type_definitions`
+- `aiserver.v1.ConversationReference`
+  - changed: `7 plans -> plans`
+- `aiserver.v1.GetServerConfigResponse`
+  - changed: `8 profiling_config -> profiling_config`
+  - changed: `27 agent_url_config -> agent_url_config`
+- `aiserver.v1.InferenceProviderWarning`
+  - changed: `4 trigger -> trigger`
+- `aiserver.v1.SCMPullRequestTimelineEvent`
+  - changed: `4 actor -> actor`
+- `aiserver.v1.GetNoticesResponse`
+  - changed: `4 extension_checks -> extension_checks`
+- `aiserver.v1.ScmConnectIntentTarget`
+  - changed: `1 user -> user`
+- `aiserver.v1.CreateBackgroundComposerSecretResponse`
+  - changed: `6 app_scope -> app_scope`
+- `aiserver.v1.CreateBackgroundComposerSecretBatchRequest`
+  - changed: `6 app_scope -> app_scope`
+- `aiserver.v1.RevokeBackgroundComposerSecretResponse`
+  - changed: `9 app_scope -> app_scope`
+- `aiserver.v1.UpdateBackgroundComposerSecretRequest`
+  - changed: `9 app_scope -> app_scope`
+- `aiserver.v1.ListGrokAdminOnboardingPromptsResponse`
+  - changed: `2 prompts -> prompts`
+- `aiserver.v1.CreateGrokAdminOnboardingPromptResponse`
+  - changed: `2 prompt -> prompt`
+- `aiserver.v1.UpdateGrokAdminOnboardingPromptResponse`
+  - changed: `2 prompt -> prompt`
+- `aiserver.v1.ResolvePrCreationForgeResponse`
+  - changed: `1 forge -> forge`
+- `aiserver.v1.AutoRunSandboxingControls`
+  - changed: `4 sandbox_read_boundary -> sandbox_read_boundary`
+- `aiserver.v1.SlackIntegrationSettings`
+  - changed: `3 inbound_install_policy -> inbound_install_policy`
+- `aiserver.v1.LlmGatewaySettings`
+  - changed: `14 model_reasoning_efforts -> model_reasoning_efforts`
+- `aiserver.v1.GetTeamAdminSettingsResponse`
+  - changed: `7 background_agent_settings -> background_agent_settings`
+  - changed: `25 cursor_blame_settings -> cursor_blame_settings`
+  - changed: `51 bitbucket_integration_settings -> bitbucket_integration_settings`
+  - changed: `125 mcp_group_rules_mode -> mcp_group_rules_mode`
+- `aiserver.v1.GrokBotPagesConnectorControls`
+  - changed: `1 mode -> mode`
+- `aiserver.v1.UpdateTeamAdminSettingsRequest`
+  - changed: `8 background_agent_settings -> background_agent_settings`
+  - changed: `26 cursor_blame_settings -> cursor_blame_settings`
+  - changed: `51 bitbucket_integration_settings -> bitbucket_integration_settings`
+  - changed: `99 mcp_group_rules_mode -> mcp_group_rules_mode`
+- `aiserver.v1.GetUsageLimitPolicyStatusRequest`
+  - changed: `3 parameters -> parameters`
+- `aiserver.v1.AllowedModelSelection`
+  - changed: `3 parameters -> parameters`
+- `aiserver.v1.ReportXaiBillingChangeResponse`
+  - changed: `1 outcome -> outcome`
+- `aiserver.v1.ChangeXaiTeamPlanResponse`
+  - changed: `1 outcome -> outcome`
+- `aiserver.v1.GetScmConnectionStatusResponse`
+  - changed: `6 reason -> reason`
+- `aiserver.v1.UpdateSelfGithubAllowlistRequest`
+  - changed: `2 operation -> operation`
+- `aiserver.v1.GetOrganizationSlackInboundInstallPolicyResponse`
+  - changed: `1 inbound_install_policy -> inbound_install_policy`
+- `aiserver.v1.UpdateOrganizationSlackInboundInstallPolicyResponse`
+  - changed: `1 inbound_install_policy -> inbound_install_policy`
+- `aiserver.v1.PreviewAttachGroupToDirectoryResponse`
+  - changed: `1 changes -> changes`
+- `aiserver.v1.UpdateTeamInferenceHookConfigRequest`
+  - changed: `5 headers -> headers`
+- `aiserver.v1.UpdateTeamSharedConversationSettingsResponse`
+  - changed: `2 optimize_for -> optimize_for`
+- `aiserver.v1.SmartAutoSettings`
+  - changed: `2 optimize_for -> optimize_for`
+- `aiserver.v1.GetTeamBackgroundAgentSettingsResponse`
+  - changed: `1 settings -> settings`
+- `aiserver.v1.UpdateTeamBackgroundAgentSettingsRequest`
+  - changed: `2 settings -> settings`
+- `aiserver.v1.Plugin`
+  - changed: `49 backend_content -> backend_content`
+- `aiserver.v1.PluginMcpServerLink`
+  - changed: `8 ambiguous -> ambiguous`
+- `aiserver.v1.TeamPluginsTableServerAccess`
+  - changed: `2 rule -> rule`
+- `aiserver.v1.GetBitbucketForgeStatusResponse`
+  - changed: `7 workspaces -> workspaces`
+- `aiserver.v1.ListGrokBatchRequestsResponse`
+  - changed: `1 batch_request_metadata -> batch_request_metadata`
+- `aiserver.v1.ListGrokCustomVoicesResponse`
+  - changed: `3 voices -> voices`
+- `aiserver.v1.UpdateGrokCustomVoiceResponse`
+  - changed: `1 voice -> voice`
+- `aiserver.v1.CloneGrokCustomVoiceResponse`
+  - changed: `1 voice -> voice`
+- `aiserver.v1.GrokCollectionChunkConfiguration`
+  - changed: `1 tokens_configuration -> tokens_configuration`
+- `aiserver.v1.ListGrokCollectionsRequest`
+  - changed: `5 sort_by -> sort_by`
+- `aiserver.v1.GrokTeamZdr`
+  - changed: `1 status -> status`
+- `aiserver.v1.PrivateInferencePolicy`
+  - changed: `1 enrolled -> enrolled`
+- `aiserver.v1.UpdateXaiProfileNameResponse`
+  - changed: `4 refusals -> refusals`
+- `aiserver.v1.AdmittedCustomModeState`
+  - changed: `5 source -> source`
+- `agent.v1.RequestContextDecoration`
+  - changed: `1000 repository_info -> repository_info`
+- `agent.v1.ListQueuedAgentHostTurnsResponse`
+  - changed: `1 turns -> turns`
+- `agent.v1.AgentHostBackgroundWork`
+  - changed: `3 state -> state`
+- `agent.v1.WatchAgentHostSessionBackgroundWorkRequest`
+  - changed: `3 state -> state`
+- `agent.v1.AbortAllAgentHostBackgroundWorkRequest`
+  - changed: `3 state -> state`
+- `agent.v1.WatchAgentHostDaemonReportsEvent`
+  - changed: `2 report -> report`
+- `agent.v1.UpdateAgentHostMcpServerRequest`
+  - changed: `5 tool_group -> tool_group`
+- `agent.v1.AgentHostSessionEvent`
+  - changed: `1002 history_revision -> history_revision`
+- `agent.v1.AgentHostInteractionResolved`
+  - changed: `4 cancelled -> cancelled`
+- `aiserver.v1.Trigger`
+  - changed: `2 git -> git`
+  - changed: `18 slack_reaction_added -> slack_reaction_added`
+- `aiserver.v1.CronTrigger`
+  - changed: `4 exact -> exact`
+- `aiserver.v1.DeclarativeSource.StateOp`
+  - changed: `5 transition -> transition`
+- `aiserver.v1.AutomationWithOwner`
+  - changed: `1 workflow -> workflow`
+  - changed: `4 mcp_auth_states -> mcp_auth_states`
+- `aiserver.v1.ListHostedFlaggedVulnerabilitiesResponse`
+  - changed: `2 repositories -> repositories`
+- `aiserver.v1.CreateWorkflowFromTemplateResponse`
+  - changed: `1 workflow -> workflow`
+- `aiserver.v1.GetKnownServersRequest`
+  - changed: `1 servers -> servers`
+- `aiserver.v1.GetKnownServersResponse`
+  - changed: `1 servers -> servers`
+- `aiserver.v1.ConnectorSettingsChange`
+  - changed: `1 op -> op`
+- `aiserver.v1.ConnectorAccessAnswerNotFound`
+  - changed: `6 not_checked -> not_checked`
+- `aiserver.v1.ConnectorAccessAnswer`
+  - changed: `6 not_checked -> not_checked`
+- `origin.v1.TransitionRepoMirrorStatusRequest`
+  - changed: `2 transition -> transition`
+- `origin.v1.RepoMirrorTransitionJob`
+  - changed: `3 transition -> transition`
+- `git_forge.v1.GetTreeResponse`
+  - changed: `1 tree -> tree`
+- `git_forge.v1.GrepMatch`
+  - changed: `5 submatches -> submatches`
+- `origin.v1.CreateChangeRequest`
+  - changed: `7 parent_change -> parent_change`
+- `origin.v1.RevertPullRequestRequest`
+  - changed: `1 change -> change`
+- `origin.v1.UpdateChangeRequest`
+  - changed: `1 change -> change`
+  - changed: `4 parent_change -> parent_change`
+- `origin.v1.UpdateChangeBranchRequest`
+  - changed: `1 change -> change`
+- `origin.v1.DeleteChangeHeadBranchRequest`
+  - changed: `1 change -> change`
+- `origin.v1.RestorePullRequestBranchRequest`
+  - changed: `1 change -> change`
+- `origin.v1.RetargetChangeRequest`
+  - changed: `1 change -> change`
+- `origin.v1.FoldChangeRequest`
+  - changed: `1 change -> change`
+- `origin.v1.FoldChangeResponse`
+  - changed: `1 tree -> tree`
+  - changed: `2 leaf -> leaf`
+- `origin.v1.LandChangeTreePathRequest`
+  - changed: `1 tree -> tree`
+  - changed: `2 leaf -> leaf`
+- `origin.v1.SplitChangeIntoStackRequest`
+  - changed: `1 change -> change`
+- `origin.v1.UpdateChangeMetadataRequest`
+  - changed: `1 change -> change`
+- `origin.v1.UpdateChangeStatusRequest`
+  - changed: `1 change -> change`
+- `origin.v1.CommandeerChangeRequest`
+  - changed: `1 change -> change`
+- `origin.v1.Review`
+  - changed: `8 created_at -> created_at`
+  - changed: `12 submitted_at -> submitted_at`
+- `origin.v1.CreateReviewRequest`
+  - changed: `1 change -> change`
+- `origin.v1.CreateReviewResponse`
+  - changed: `1 review -> review`
+- `origin.v1.SetPullRequestBotReviewStatusRequest`
+  - changed: `1 change -> change`
+- `origin.v1.SetPullRequestBotReviewStatusResponse`
+  - changed: `1 change -> change`
+- `origin.v1.UpdateReviewRequest`
+  - changed: `1 change -> change`
+- `origin.v1.UpdateReviewResponse`
+  - changed: `1 review -> review`
+- `origin.v1.DismissReviewRequest`
+  - changed: `1 change -> change`
+- `origin.v1.DismissReviewResponse`
+  - changed: `1 review -> review`
+- `origin.v1.ListReviewsRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ListReviewsResponse`
+  - changed: `1 reviews -> reviews`
+- `origin.v1.ListChangeTimelineEventsRequest`
+  - changed: `1 change -> change`
+- `origin.v1.CreateCommentRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ListCommentsRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ListReviewRequestEventsRequest`
+  - changed: `1 change -> change`
+- `origin.v1.RequestReviewRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ApplyReviewRequestChangesRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ApplyReviewRequestChangesResponse`
+  - changed: `1 change -> change`
+- `origin.v1.RequestReviewsRequest`
+  - changed: `1 change -> change`
+- `origin.v1.CloseReviewRequestRequest`
+  - changed: `1 change -> change`
+- `origin.v1.CloseReviewRequestResponse`
+  - changed: `1 change -> change`
+- `origin.v1.AddAssigneeRequest`
+  - changed: `1 change -> change`
+- `origin.v1.RemoveAssigneeRequest`
+  - changed: `1 change -> change`
+- `origin.v1.GetChangeRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ChangeMergeWhenReadySummary`
+  - changed: `15 merge_mode -> merge_mode`
+- `origin.v1.GetChangeResponse`
+  - changed: `18 significant_lines -> significant_lines`
+- `origin.v1.GetChangeCodeownersApplicationRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ChangeCodeownersMatchPath`
+  - changed: `2 reason -> reason`
+- `origin.v1.GetChangeStackRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ListChangeCommitsRequest`
+  - changed: `1 change -> change`
+- `origin.v1.GetFocusedGroupsOfChangesResponse`
+  - changed: `1 groups -> groups`
+- `origin.v1.SectionOfChangesFilter`
+  - changed: `19 num_files_changed -> num_files_changed`
+- `origin.v1.StartReviewRequest`
+  - changed: `1 change -> change`
+- `origin.v1.StartReviewResponse`
+  - changed: `1 review -> review`
+- `origin.v1.SubmitReviewRequest`
+  - changed: `1 change -> change`
+- `origin.v1.SubmitReviewResponse`
+  - changed: `1 review -> review`
+- `origin.v1.DiscardPendingReviewRequest`
+  - changed: `1 change -> change`
+- `origin.v1.DiscardPendingReviewResponse`
+  - changed: `1 change -> change`
+- `origin.v1.GetPendingReviewRequest`
+  - changed: `1 change -> change`
+- `origin.v1.GetPendingReviewResponse`
+  - changed: `1 review -> review`
+- `origin.v1.CheckChangeCreationAccessResponse`
+  - changed: `1 change -> change`
+- `origin.v1.CreateOwnershipExemptionRequest`
+  - changed: `1 change -> change`
+- `origin.v1.SubmitPullRequestGateReportRequest`
+  - changed: `1 change -> change`
+- `origin.v1.StartPullRequestGateRunRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ReportPullRequestGateProgressRequest`
+  - changed: `1 change -> change`
+- `origin.v1.UploadPullRequestGateTranscriptRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ResolvePullRequestAttachmentRequest`
+  - changed: `1 change -> change`
+- `origin.v1.GetPullRequestGateTranscriptRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ListPullRequestGateReportsRequest`
+  - changed: `1 change -> change`
+- `origin.v1.GetGateReportAuditInputRequest`
+  - changed: `1 change -> change`
+- `origin.v1.GetGateReportAuditInputResponse`
+  - changed: `1 input -> input`
+- `origin.v1.CompleteGateReportAuditRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ExemptPullRequestPersonalGateRequest`
+  - changed: `1 change -> change`
+- `origin.v1.RemovePullRequestPersonalGateExemptionRequest`
+  - changed: `1 change -> change`
+- `origin.v1.RecordAgenticOwnersRiskRatingRequest`
+  - changed: `1 change -> change`
+- `aiserver.v1.CollapseCandidate`
+  - changed: `7 last_sign_in_at -> last_sign_in_at`
+- `aiserver.v1.ListCollapseCandidatesResponse`
+  - changed: `1 candidates -> candidates`
+- `aiserver.v1.CursorAccountChecks`
+  - changed: `2 paid_plan -> paid_plan`
+- `aiserver.v1.GetUnificationIntentResponse`
+  - changed: `3 merge_status -> merge_status`
+- `aiserver.v1.FinalizeIndividualUnificationResponse`
+  - changed: `1 merge_status -> merge_status`
+- `aiserver.v1.GetXaiUnificationIntentResponse`
+  - changed: `2 merge_status -> merge_status`
+- `aiserver.v1.AdvanceXaiUnificationIntentResponse`
+  - changed: `2 merge_status -> merge_status`
+  - changed: `3 merged_at -> merged_at`
+- `aiserver.v1.GetTeamUnifiedStatusInternalResponse`
+  - changed: `1 status -> status`
+- `origin.v1.GetRepoTarballClientResponse`
+  - changed: `5 state -> state`
+- `origin.v1.GetCiFailureInsightsClientResponse`
+  - changed: `10 checks -> checks`
+- `aiserver.v1.InferenceStreamRequest`
+  - changed: `27 compaction_trigger -> compaction_trigger`
+- `aiserver.v1.InferenceRequestedModel`
+  - changed: `3 parameters -> parameters`
+- `aiserver.v1.InferenceTextPart`
+  - changed: `2 provider_options -> provider_options`
+- `aiserver.v1.InferenceImagePart`
+  - changed: `3 provider_options -> provider_options`
+- `aiserver.v1.InferenceFilePart`
+  - changed: `4 provider_options -> provider_options`
+- `aiserver.v1.InferenceToolResultPart`
+  - changed: `6 provider_options -> provider_options`
+- `aiserver.v1.InferenceProviderOptions`
+  - changed: `1 anthropic -> anthropic`
+- `aiserver.v1.RunInferenceClientMessage`
+  - changed: `4 finish_run -> finish_run`
+- `aiserver.v1.RunInferenceDeltaBaseSeed`
+  - changed: `2 request -> request`
+- `aiserver.v1.RunInferenceInvokeModel`
+  - changed: `2 request -> request`
+  - changed: `4 tool_call_batches -> tool_call_batches`
+- `aiserver.v1.RunInferenceSubagentModelConfig`
+  - changed: `8 parent_model_parameters -> parent_model_parameters`
+- `aiserver.v1.RescrapeDocsRequestV2`
+  - changed: `1 new_doc_req -> new_doc_req`
+- `aiserver.v1.GrokBotTransferWarning`
+  - changed: `1 kind -> kind`
+- `aiserver.v1.TeamGrokBotAdminAgentFilter`
+  - changed: `1 state -> state`
+- `aiserver.v1.GetTeamGrokBotConnectorAudiencesResponse`
+  - changed: `1 connectors -> connectors`
+- `aiserver.v1.GrokBotAttributeWallRule`
+  - changed: `4 effect -> effect`
+- `aiserver.v1.SetOrganizationGrokBotAttributeWallRuleRequest`
+  - changed: `3 effect -> effect`
+- `aiserver.v1.TransferTeamGrokBotAgentsResponse`
+  - changed: `1 items -> items`
+- `aiserver.v1.GetSandAccessStatusResponse`
+  - changed: `15 unified_access_paywall -> unified_access_paywall`
+- `aiserver.v1.ListTeamGrokBotInsightGroupsRequest`
+  - changed: `2 group_by -> group_by`
+- `aiserver.v1.GetTeamTailnetResponse`
+  - changed: `19 exit_nodes -> exit_nodes`
+- `aiserver.v1.SetActiveTailnetResponse`
+  - changed: `19 exit_nodes -> exit_nodes`
+- `aiserver.v1.TeamTailnetTeamView`
+  - changed: `19 exit_nodes -> exit_nodes`
+- `aiserver.v1.OpenRsiPullRequestResponse`
+  - changed: `1 status -> status`
+- `origin.v1.AddReviewerGroupMembersResponse`
+  - changed: `2 results -> results`
+- `origin.v1.UpsertOriginUserEmailNotificationResponse`
+  - changed: `1 notification -> notification`
+- `origin.v1.GetOriginUserEmailNotificationResponse`
+  - changed: `1 notification -> notification`
+- `origin.v1.OriginCommitEmailVerification`
+  - changed: `5 state -> state`
+- `origin.v1.ImportGithubPullRequestRequest`
+  - changed: `2 pull_request -> pull_request`
+- `origin.v1.CreateCommentThreadRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ListCommentThreadsRequest`
+  - changed: `1 change -> change`
+- `origin.v1.AddCommentToThreadRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ResolveCommentThreadRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ReopenCommentThreadRequest`
+  - changed: `1 change -> change`
+- `origin.v1.MarkFileAsViewedRequest`
+  - changed: `1 change -> change`
+- `origin.v1.MarkFileAsViewedResponse`
+  - changed: `1 change -> change`
+- `origin.v1.UnmarkFileAsViewedRequest`
+  - changed: `1 change -> change`
+- `origin.v1.UnmarkFileAsViewedResponse`
+  - changed: `1 change -> change`
+- `origin.v1.MarkDirectoryAsViewedRequest`
+  - changed: `1 change -> change`
+- `origin.v1.MarkDirectoryAsViewedResponse`
+  - changed: `1 change -> change`
+- `origin.v1.MarkAllFilesAsViewedRequest`
+  - changed: `1 change -> change`
+- `origin.v1.MarkAllFilesAsViewedResponse`
+  - changed: `1 change -> change`
+- `origin.v1.UnmarkAllFilesAsViewedRequest`
+  - changed: `1 change -> change`
+- `origin.v1.UnmarkAllFilesAsViewedResponse`
+  - changed: `1 change -> change`
+- `origin.v1.ListFileViewedStatesRequest`
+  - changed: `1 change -> change`
+- `origin.v1.MarkPullRequestAsViewedRequest`
+  - changed: `1 change -> change`
+- `origin.v1.GetGeneratedCodeTourRequest`
+  - changed: `1 change -> change`
+- `origin.v1.UpsertGeneratedCodeTourRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ChangeMergeWhenReady`
+  - changed: `15 merge_mode -> merge_mode`
+- `origin.v1.EnableChangeMergeWhenReadyRequest`
+  - changed: `1 change -> change`
+  - changed: `5 merge_mode -> merge_mode`
+- `origin.v1.GetChangeMergeWhenReadyRequest`
+  - changed: `1 change -> change`
+- `origin.v1.DisableChangeMergeWhenReadyRequest`
+  - changed: `1 change -> change`
+- `origin.v1.RerequestCheckRunRequest`
+  - changed: `1 change -> change`
+- `origin.v1.GetChangesetMergeabilityResponse`
+  - changed: `12 default_merge_mode -> default_merge_mode`
+  - changed: `19 merge_conflict_state -> merge_conflict_state`
+  - changed: `20 allowed_merge_modes -> allowed_merge_modes`
+- `origin.v1.MergeStackRequest`
+  - changed: `3 mode -> mode`
+- `origin.v1.EnqueueForMergeRequest`
+  - changed: `1 change -> change`
+- `origin.v1.CancelMergeQueueEntryRequest`
+  - changed: `1 change -> change`
+- `origin.v1.GetMergeQueueStatusRequest`
+  - changed: `1 change -> change`
+- `origin.v1.MergeQueueTimelineEntry`
+  - changed: `10 attempts -> attempts`
+- `origin.v1.MergeQueueTimelineAttempt`
+  - changed: `3 published_at -> published_at`
+  - changed: `6 verdict_at -> verdict_at`
+  - changed: `8 ended_at -> ended_at`
+- `origin.v1.MergeQueueConfig`
+  - changed: `7 validation_checks -> validation_checks`
+- `origin.v1.EnableMergeQueueRequest`
+  - changed: `6 validation_checks -> validation_checks`
+- `origin.v1.UpdateMergeQueueConfigRequest`
+  - changed: `6 validation_checks -> validation_checks`
+- `origin.v1.MergeQueueView`
+  - changed: `4 entries -> entries`
+- `origin.v1.MergeQueueEntry`
+  - changed: `2 change -> change`
+- `origin.v1.GetChangeStackPageDataRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ChangeStackPageItem`
+  - changed: `4 reviews -> reviews`
+- `origin.v1.GetReviewRequirementsRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ListRepoInstallationsResponse`
+  - changed: `1 installations -> installations`
+- `origin.v1.CreateLabelResponse`
+  - changed: `1 label -> label`
+- `origin.v1.UpdateLabelResponse`
+  - changed: `1 label -> label`
+- `origin.v1.ListLabelsResponse`
+  - changed: `1 labels -> labels`
+- `origin.v1.GetLabelByNameResponse`
+  - changed: `1 label -> label`
+- `origin.v1.AddLabelToChangeRequest`
+  - changed: `1 change -> change`
+- `origin.v1.AddLabelToChangeResponse`
+  - changed: `1 change -> change`
+- `origin.v1.RemoveLabelFromChangeRequest`
+  - changed: `1 change -> change`
+- `origin.v1.WatchChangeSyncEventsV2Response`
+  - changed: `5 nack -> nack`
+- `origin.v1.ChangeSyncViewerState`
+  - changed: `2 pending_reviews -> pending_reviews`
+- `agent.v1.AgentHostSurfaceMcpServer`
+  - changed: `3 tools -> tools`
+- `agent.v1.AgentHostSurfacePluginsRequest`
+  - changed: `1 snapshot -> snapshot`
+- `agent.v1.AgentHostSurfaceMcpWriterRequest`
+  - changed: `5 mcp_state -> mcp_state`
+- `agent.v1.AgentHostSurfaceRequiredGlobalCommandsResult`
+  - changed: `1 commands -> commands`
+- `agent.v1.AgentHostSurfaceRequestContextRequest`
+  - changed: `1 args -> args`
+- `aiserver.v1.ConversationPlan`
+  - changed: `4 updated_at -> updated_at`
+- `aiserver.v1.UpdateOrganizationSlackInboundInstallPolicyRequest`
+  - changed: `2 inbound_install_policy -> inbound_install_policy`
+- `origin.v1.MergeQueueViewEntry`
+  - changed: `4 status -> status`
+  - changed: `5 enqueued_at -> enqueued_at`
+- `origin.v1.ListNamespaceInstallationsResponse`
+  - changed: `3 installation_references -> installation_references`
+- `aiserver.v1.RunInferenceFinishRun`
+  - changed: `3 tool_call_batches -> tool_call_batches`
+
+## Added enums (1)
+- `aiserver.v1.CloudAgentPlatform`
