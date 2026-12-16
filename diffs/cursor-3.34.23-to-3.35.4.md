@@ -1,0 +1,5390 @@
+# Catalog diff: 3.34.23 -> 3.35.4
+
+- **services**: +0 / -7 / ~42
+- **messages**: +410 / -84 / ~847
+- **enums**: +100 / -16 / ~17
+- **ipc_channels**: +2 / -5 / ~0
+- **endpoint_hosts**: +0 / -3 / ~0
+
+## Removed services (7)
+- `aiserver.v1.GitIndexService`
+- `aiserver.v1.MetricsService`
+- `aiserver.v1.ToolCallEventService`
+- `aiserver.v1.ChatRequestEventService`
+- `aiserver.v1.UploadService`
+- `aiserver.v1.ChatService`
+- `aiserver.v1.FileSyncService`
+
+## Changed services (42)
+- `aiserver.v1.McpToolService`
+  - removed: `ListMcpTools`
+  - removed: `CallMcpTool`
+  - removed: `RespondToMcpElicitation`
+  - removed: `MigrateMcpOAuthGrant`
+  - removed: `SetMcpServerPlacement`
+  - removed: `AddMcpServer`
+  - removed: `UpdateMcpServer`
+  - removed: `DeleteMcpServer`
+  - removed: `SetMcpServerEnabled`
+- `aiserver.v1.BackgroundComposerService`
+  - removed: `ListBackgroundComposers`
+  - removed: `ListPrBackgroundComposers`
+  - removed: `GetPrAgentAttribution`
+  - removed: `PinBackgroundComposers`
+  - removed: `UnpinBackgroundComposers`
+  - removed: `MuteBackgroundComposers`
+  - removed: `UnmuteBackgroundComposers`
+  - removed: `GetProjectSections`
+  - removed: `UpdateProjectSections`
+  - removed: `SetMessageReaction`
+  - removed: `AttachBackgroundComposer`
+  - removed: `StreamConversation`
+  - removed: `GetLatestAgentConversationState`
+  - removed: `GetBlobForAgentKV`
+  - removed: `GetConversationPage`
+  - removed: `AttachBackgroundComposerLogs`
+  - removed: `AttachAgentStartupTrace`
+  - removed: `AttachCloudAgentTurnProgress`
+  - removed: `StartBackgroundComposerFromSnapshot`
+  - removed: `StartCloudOnboarding`
+  - removed: `StartChangeMonitorOnboarding`
+  - removed: `EnsureMainBot`
+  - removed: `DeliverMainBotEvalEvent`
+  - removed: `StartCloudOnboardingHeuristicEnvSetup`
+  - removed: `ForkBackgroundComposer`
+  - removed: `StartSideChatBackgroundComposer`
+  - removed: `ListBackgroundComposerChildren`
+  - removed: `MakePRBackgroundComposer`
+  - removed: `OpenPRBackgroundComposer`
+  - removed: `GetBackgroundComposerStatus`
+  - removed: `AddAsyncFollowupBackgroundComposer`
+  - removed: `InjectBackgroundComposerContext`
+  - removed: `SubmitInteractionResponseBackgroundComposer`
+  - removed: `GetAdminSettingApprovalStatus`
+  - removed: `RevokeAdminSettingApproval`
+  - removed: `RedeemSlackSignInLink`
+  - removed: `CompleteSlackSignIn`
+  - removed: `ListPendingFollowups`
+  - removed: `UpdatePendingFollowup`
+  - removed: `DeletePendingFollowup`
+  - removed: `ReorderPendingFollowup`
+  - removed: `SubmitPendingFollowupNow`
+  - removed: `MarkFollowupEditing`
+  - removed: `GetCursorServerUrl`
+  - removed: `GetCursorFilesUrl`
+  - removed: `WarmCursorServerDownload`
+  - removed: `PreWarmPod`
+  - removed: `WakeBackgroundComposer`
+  - removed: `PauseBackgroundComposer`
+  - removed: `CancelBackgroundComposerToolCall`
+  - removed: `ResumeBackgroundComposer`
+  - removed: `ArchiveBackgroundComposer`
+  - removed: `ArchiveRepoBackgroundComposers`
+  - removed: `DeleteBackgroundComposer`
+  - removed: `GetBackgroundComposerInfo`
+  - removed: `GetBackgroundComposerEnvironmentVersion`
+  - removed: `GetEnvironmentHistory`
+  - removed: `GetBackgroundComposerTimings`
+  - removed: `GetBackgroundComposerRepositoryInfo`
+  - removed: `GetMachine`
+  - removed: `ListWorkspaceFiles`
+  - removed: `ListMachineDirectory`
+  - removed: `ReadMachineTextFile`
+  - removed: `ReadMachineBinaryFile`
+  - removed: `WriteMachineTextFile`
+  - removed: `ExportMachineFile`
+  - removed: `OpenUrlInMachineDesktopBrowser`
+  - removed: `DesktopLease`
+  - removed: `GetMachineResourceUsage`
+  - removed: `ListDetailedBackgroundComposers`
+  - removed: `ListCloudAgentRunsForDashboard`
+  - removed: `AggregateCloudAgentRunsForDashboard`
+  - removed: `GetCloudAgentRunForDashboard`
+  - removed: `ListCloudAgentRunEventsForDashboard`
+  - removed: `ListNamedAgents`
+  - removed: `ListNamedAgentSessions`
+  - removed: `ListEventSubscriptions`
+  - removed: `CloseEventSubscription`
+  - removed: `GetGithubAccessTokenForRepos`
+  - removed: `MakeGithubRequest`
+  - removed: `GetBackgroundComposerDiffDetails`
+  - removed: `GetOptimizedDiffDetails`
+  - removed: `GetBackgroundComposerChangesHash`
+  - removed: `GetBackgroundComposerPullRequest`
+  - removed: `RefreshGithubAccessTokenInBackgroundComposer`
+  - removed: `CreateBackgroundComposerPod`
+  - removed: `AttachBackgroundComposerPod`
+  - removed: `CreateBackgroundComposerPodSnapshot`
+  - removed: `ChangeBackgroundComposerSnapshotVisibility`
+  - removed: `GetBackgroundComposerSnapshotInfo`
+  - removed: `ListBackgroundComposerSnapshotsByBcId`
+  - removed: `ListBackgroundComposerSnapshotStatusesByBcIds`
+  - removed: `GetBackgroundComposerSnapshotState`
+  - removed: `WatchBackgroundComposerSnapshotState`
+  - removed: `GetBackgroundComposerConversation`
+  - removed: `RenameBackgroundComposer`
+  - removed: `SetBackgroundComposerVisibility`
+  - removed: `SaveCloudAgentVoiceCall`
+  - removed: `ExecuteCloudAgentVoiceTool`
+  - removed: `DismissOpenSendMessageCards`
+  - removed: `UpdateProjectAppearance`
+  - removed: `UpdateProjectAvatar`
+  - removed: `UpdateProjectWorkerModel`
+  - removed: `SeedStagedProjects`
+  - removed: `ListStagedProjects`
+  - removed: `DismissStagedProject`
+  - removed: `PreviewStagedProjects`
+  - removed: `DeleteStagedProjects`
+  - removed: `SuggestProjectForChat`
+  - removed: `PublishBackgroundComposerTempRepo`
+  - removed: `ReparentBackgroundComposer`
+  - removed: `SetWorkerManager`
+  - removed: `CreateProjectWorker`
+  - removed: `JoinProject`
+  - removed: `StartProjectAgent`
+  - removed: `ListProjectSessions`
+  - removed: `InviteToProject`
+  - removed: `GetProjectInviteSeatChoice`
+  - removed: `ListMyProjectInvites`
+  - removed: `DeclineProjectInvite`
+  - removed: `RemoveFromProject`
+  - removed: `GetProjectShareLink`
+  - removed: `ResetProjectShareLink`
+  - removed: `SetProjectJoinByLink`
+  - removed: `SetProjectServiceAccounts`
+  - removed: `ListProjectServiceAccountChats`
+  - removed: `MigrateProjectJoinByLink`
+  - removed: `ResolveProjectShareLink`
+  - removed: `ResolveOwningTeam`
+  - removed: `GetProjectSlackInstallState`
+  - removed: `StartProjectSlackConnect`
+  - removed: `InstallProjectSlackApp`
+  - removed: `ReinstallProjectSlackApp`
+  - removed: `UninstallProjectSlackApp`
+  - removed: `SetProjectSlackAppIcon`
+  - removed: `SetProjectSlackPublicJoin`
+  - removed: `GetProjectTrackedTasks`
+  - removed: `ListProjectClosedTrackedTasks`
+  - removed: `MutateProjectTrackedTasks`
+  - removed: `MigrateProjectTrackedTasks`
+  - removed: `PreviewProjectTrackedTasksMigration`
+  - removed: `RunProjectProactiveHookNow`
+  - removed: `ClearWorkerManager`
+  - removed: `ListWorkersForManager`
+  - removed: `ListProjectSubtrees`
+  - removed: `StreamBackgroundComposerUpdates`
+  - removed: `UpdateBackgroundComposerExperimentalModelOptOut`
+  - removed: `CommitBackgroundComposer`
+  - removed: `SetPersonalEnvironmentJson`
+  - removed: `GetPersonalEnvironmentJson`
+  - removed: `GetEnvironmentJsonCandidates`
+  - removed: `ListPersonalEnvironments`
+  - removed: `DeletePersonalEnvironmentJson`
+  - removed: `PublishEnvironment`
+  - removed: `PublishPersonalEnvironment`
+  - removed: `ListTeamEnvironments`
+  - removed: `DeleteTeamEnvironment`
+  - removed: `SetTeamEnvironmentJson`
+  - removed: `RestoreEnvironmentVersion`
+  - removed: `ListEnvironments`
+  - removed: `GetEnvironment`
+  - removed: `RenameEnvironment`
+  - removed: `SetEnvironmentVmAccess`
+  - removed: `MigrateEnvironmentToOrigin`
+  - removed: `DuplicateEnvironment`
+  - removed: `ListEnvironmentBuilds`
+  - removed: `GetEnvironmentActiveBuild`
+  - removed: `GetEnvironmentPersistentRecurringBuildFailures`
+  - removed: `GetEnvironmentBuild`
+  - removed: `GetEnvironmentBuildConfig`
+  - removed: `UpdateEnvironmentBuild`
+  - removed: `TriggerEnvironmentBuild`
+  - removed: `AttachEnvironmentBuildLog`
+  - removed: `ReadEnvironmentBuildLog`
+  - removed: `CancelEnvironmentBuild`
+  - removed: `GetEnvironmentBuildSettings`
+  - removed: `UpdateEnvironmentBuildSettings`
+  - removed: `GetEnvironmentComposableLayer`
+  - removed: `UpdateEnvironmentComposableLayer`
+  - removed: `ListEnvironmentComposableLayerVersions`
+  - removed: `RestoreEnvironmentComposableLayerVersion`
+  - removed: `ResolveOrCreateMultiRepoEnvironment`
+  - removed: `ResolveOrCreateDraftEnvironment`
+  - removed: `SnapshotAndSaveEnvironment`
+  - removed: `ListReposWithLocalEnvironment`
+  - removed: `MarkBackgroundComposerRead`
+  - removed: `MarkBackgroundComposerUnread`
+  - removed: `AdvanceBackgroundComposerReadCursor`
+  - removed: `NotifyBackgroundComposerShown`
+  - removed: `FetchBackgroundComposer`
+  - removed: `GetTurnSummaryBackgroundComposer`
+  - removed: `GetBackgroundComposerName`
+  - removed: `GetBackgroundComposerRepoUrl`
+  - removed: `GetBackgroundComposerPrompt`
+  - removed: `ReadBinaryFile`
+  - removed: `ListBackgroundComposerArtifacts`
+  - removed: `GetBackgroundComposerArtifact`
+  - removed: `GetBackgroundComposerArtifactBytes`
+  - removed: `StreamBackgroundComposerArtifact`
+  - removed: `ListSharedBackgroundComposerArtifacts`
+  - removed: `ShareBackgroundComposerArtifact`
+  - removed: `UnshareBackgroundComposerArtifact`
+  - removed: `GetPublicBackgroundComposerArtifact`
+  - removed: `UpdateBackgroundComposerUserSettings`
+  - removed: `GetBackgroundComposerUserSettings`
+  - removed: `UpdateBackgroundComposerEnvironment`
+  - removed: `GetRepositoryBranches`
+  - removed: `GetRepositoryDefaultBranch`
+  - removed: `GetPullRequestMergeStatus`
+  - removed: `GetDetailedPullRequestStatus`
+  - removed: `CheckPullRequestMergeability`
+  - removed: `GetPullRequestDiscussions`
+  - removed: `GetPullRequestCommits`
+  - removed: `GetPullRequestTimelineEvents`
+  - removed: `ReplyToReviewThread`
+  - removed: `ResolveReviewThread`
+  - removed: `UnresolveReviewThread`
+  - removed: `DeletePullRequestReviewComment`
+  - removed: `AddPullRequestReviewComment`
+  - removed: `MergePullRequest`
+  - removed: `EnablePullRequestAutoMerge`
+  - removed: `DisablePullRequestAutoMerge`
+  - removed: `ConvertPullRequestFromDraft`
+  - removed: `UpdatePullRequestBranch`
+  - removed: `RegisterPushNotificationToken`
+  - removed: `DeletePushNotificationToken`
+  - removed: `SyncLiveActivity`
+  - removed: `DeleteLiveActivity`
+  - removed: `VerifyBackgroundComposerAccess`
+  - removed: `StartSlackStreamingForFollowup`
+  - removed: `StartGithubStreamingForFollowup`
+  - removed: `StartLinearStreamingForFollowup`
+  - removed: `GetGithubInstallations`
+  - removed: `FetchAllInstallationRepos`
+  - removed: `GetBackgroundComposerVmUsage`
+  - removed: `GetCloudAgentDebugDetails`
+  - removed: `GetCloudAgentMemoryDbLogs`
+  - removed: `CreateAgentShare`
+  - removed: `GetAgentSharePreview`
+  - removed: `ListPrivateWorkers`
+  - removed: `ListPrivateWorkerSetupManifests`
+  - removed: `ListPrivateWorkerPools`
+  - removed: `ListPlacementGrants`
+  - removed: `UpdatePlacementGrants`
+  - removed: `ListPluginConsentGrants`
+  - removed: `RevokePluginConsentGrant`
+  - removed: `ListPlacementRepoCandidates`
+  - removed: `RegisterPrivateWorkerPool`
+  - removed: `DeregisterPrivateWorkerPool`
+  - removed: `ListPrivateWorkerPoolTrusts`
+  - removed: `CreatePrivateWorkerPoolTrust`
+  - removed: `UpdatePrivateWorkerPoolTrust`
+  - removed: `DeletePrivateWorkerPoolTrust`
+  - removed: `GetPrivateWorkerPoolAccess`
+  - removed: `UpdatePrivateWorkerPoolAccess`
+  - removed: `AdminListUserPrivateWorkers`
+  - removed: `AdminKillBackgroundComposer`
+  - removed: `AdminCycleBackgroundComposerMachine`
+  - removed: `AdminListActiveBackgroundComposers`
+  - removed: `AdminKillAllActiveBackgroundComposers`
+  - removed: `ListPendingPrivateWorkerRequests`
+  - removed: `StreamPendingPrivateWorkerRequests`
+  - removed: `ClaimPendingPrivateWorkerRequest`
+  - removed: `ReleasePrivateWorkerClaim`
+  - removed: `FailPrivateWorkerClaim`
+  - removed: `GetPrivateWorkersSummary`
+  - removed: `GetPrivateWorker`
+  - removed: `BatchGetPrivateWorkers`
+  - removed: `ReleasePrivateWorker`
+  - removed: `BatchRefreshPullRequestStatus`
+  - removed: `ListAgentStores`
+  - removed: `ListAgentStoreEntries`
+  - removed: `ReadAgentStoreFile`
+  - removed: `WriteAgentStoreDocument`
+  - removed: `SetAgentStoreDocumentVisibility`
+  - removed: `MintAgentStoreToken`
+  - removed: `WriteCanvas`
+  - removed: `ReadCanvas`
+  - removed: `ListAgentStoreFiles`
+  - removed: `ListAgentStoreDirectory`
+  - removed: `CheckAgentStoreVersions`
+  - removed: `RecordAgentStoreListingVersionAudit`
+  - removed: `PresignAgentStoreReads`
+  - removed: `PresignAgentStoreWrites`
+  - removed: `CompleteAgentStoreMultipartWrites`
+  - removed: `AbortAgentStoreMultipartWrites`
+  - removed: `PresignPromptUpload`
+  - removed: `CompletePromptUpload`
+  - removed: `AbortPromptUpload`
+  - removed: `AcquireAgentStoreFileLock`
+  - removed: `RenewAgentStoreFileLock`
+  - removed: `ReleaseAgentStoreFileLock`
+  - removed: `GetAgentStoreFileLock`
+  - removed: `DeleteAgentStoreFiles`
+  - removed: `RmdirAgentStore`
+  - removed: `UndeleteAgentStoreFiles`
+  - removed: `ListAgentStoreTombstones`
+  - removed: `ShareAgentStore`
+  - removed: `UnshareAgentStore`
+  - removed: `ListSharedAgentStores`
+  - removed: `SeedAgentStoreFiles`
+  - removed: `DiscardSeededAgentStore`
+  - removed: `EnsureModelRoutingLoadTestStarted`
+  - removed: `CancelModelRoutingLoadTest`
+  - removed: `ListKeyrings`
+  - removed: `GetKeyring`
+  - removed: `CreateKeyring`
+  - removed: `CreateKeyringFromTeamSecrets`
+  - removed: `CopyTeamSecretsToKeyring`
+  - removed: `RenameKeyring`
+  - removed: `DeleteKeyring`
+  - removed: `ListKeyringSecrets`
+  - removed: `CreateKeyringSecret`
+  - removed: `UpdateKeyringSecret`
+  - removed: `RevokeKeyringSecret`
+  - removed: `ListKeyringGrants`
+  - removed: `GrantKeyringPermissions`
+  - removed: `UpdateKeyringPermissions`
+  - removed: `RevokeKeyringPermissions`
+- `aiserver.v1.AnalyticsService`
+  - removed: `TrackEvents`
+  - removed: `Batch`
+  - removed: `BootstrapStatsig`
+  - removed: `GetFirstWindowStatsigDecision`
+  - removed: `LogStatsigExposures`
+  - removed: `SubmitLogs`
+  - removed: `IngestConversation`
+  - removed: `UploadIssueTrace`
+  - removed: `DownloadIssueTraces`
+- `aiserver.v1.CppService`
+  - removed: `MarkCppForEval`
+  - removed: `StreamHoldCpp`
+  - removed: `AvailableModels`
+  - removed: `RecordCppFate`
+  - removed: `AddTabRequestToEval`
+- `aiserver.v1.MCPRegistryService`
+  - removed: `GetKnownServers`
+- `agent.v1.AgentService`
+  - removed: `Run`
+  - removed: `RunSSE`
+  - removed: `RunPoll`
+  - removed: `NameAgent`
+  - removed: `UpdateConversationMetadata`
+  - removed: `CreateTranscriptOverview`
+  - removed: `GetUsableModels`
+  - removed: `GetDefaultModelForCli`
+  - removed: `GetAllowedModelIntents`
+  - removed: `UploadConversationBlobs`
+  - removed: `UploadLocalAgentRunToPromptQuality`
+  - removed: `GetSignedUrlForAttachedMedia`
+  - removed: `NotifyConversationClone`
+  - removed: `WarmUp`
+  - removed: `GetNewChatNudgeLegacyModelPicker`
+  - removed: `GetNewChatNudgeParameterizedModelPicker`
+  - removed: `GetPromptContextUsage`
+  - removed: `ListLocalSubscriptionTools`
+  - removed: `CallLocalSubscriptionTool`
+  - removed: `StreamLocalAgentMailbox`
+- `aiserver.v1.AiService`
+  - removed: `ServerTime`
+  - removed: `HealthCheck`
+  - removed: `PrivacyCheck`
+  - removed: `TimeLeftHealthCheck`
+  - removed: `ThrowErrorCheck`
+  - removed: `AvailableModels`
+  - removed: `StreamChatTryReallyHard`
+  - removed: `RerankDocuments`
+  - removed: `StreamComposer`
+  - removed: `StreamComposerContext`
+  - removed: `WarmComposerCache`
+  - removed: `KeepComposerCacheWarm`
+  - removed: `CountTokens`
+  - removed: `StreamPotentialLocs`
+  - removed: `StreamPotentialLocsUnderneath`
+  - removed: `StreamPotentialLocsInitialQueries`
+  - removed: `GetChatTitle`
+  - removed: `GetCompletion`
+  - removed: `IsolatedTreesitter`
+  - removed: `GetSimplePrompt`
+  - removed: `GetPassthroughPrompt`
+  - removed: `SuggestQuickActions`
+  - removed: `CheckLongFilesFit`
+  - removed: `GetEvaluationPrompt`
+  - removed: `GetUserInfo`
+  - removed: `StreamChat`
+  - removed: `StreamChatWeb`
+  - removed: `WarmChatCache`
+  - removed: `StreamEdit`
+  - removed: `PreloadEdit`
+  - removed: `StreamFastEdit`
+  - removed: `StreamGenerate`
+  - removed: `StreamInlineLongCompletion`
+  - removed: `SlashEdit`
+  - removed: `SlashEditFollowUpWithPreviousEdits`
+  - removed: `StreamAiPreviews`
+  - removed: `ShouldTurnOnCppOnboarding`
+  - removed: `GetComposerAutocomplete`
+  - removed: `StreamReview`
+  - removed: `StreamReviewChat`
+  - removed: `CheckQueuePosition`
+  - removed: `CheckUsageBasedPrice`
+  - removed: `DoThisForMeCheck`
+  - removed: `StreamDoThisForMe`
+  - removed: `StreamChatToolformer`
+  - removed: `StreamChatToolformerContinue`
+  - removed: `PushAiThought`
+  - removed: `CheckDoableAsTask`
+  - removed: `ReportGroundTruthCandidate`
+  - removed: `ReportCmdKFate`
+  - removed: `ShowWelcomeScreen`
+  - removed: `InterfaceAgentInit`
+  - removed: `StreamInterfaceAgentStatus`
+  - removed: `TaskGetInterfaceAgentStatus`
+  - removed: `UpdateVscodeProfile`
+  - removed: `TaskInit`
+  - removed: `TaskPause`
+  - removed: `TaskInfo`
+  - removed: `TaskStreamLog`
+  - removed: `TaskSendMessage`
+  - removed: `TaskProvideResult`
+  - removed: `CreateExperimentalIndex`
+  - removed: `ListExperimentalIndexFiles`
+  - removed: `ListenExperimentalIndex`
+  - removed: `RegisterFileToIndex`
+  - removed: `SetupIndexDependencies`
+  - removed: `ComputeIndexTopoSort`
+  - removed: `StreamChatDeepContext`
+  - removed: `ChooseCodeReferences`
+  - removed: `RegisterCodeReferences`
+  - removed: `ExtractPaths`
+  - removed: `SummarizeWithReferences`
+  - removed: `AvailableDocs`
+  - removed: `RunWebSearch`
+  - removed: `RunWebFetch`
+  - removed: `RunGenerateImage`
+  - removed: `RunGenerateVideo`
+  - removed: `RunXSearch`
+  - removed: `ClassifyAgentAutoReview`
+  - removed: `RunDescribeImage`
+  - removed: `DetectShellHang`
+  - removed: `ReportFeedback`
+  - removed: `ReportBug`
+  - removed: `StreamChatContext`
+  - removed: `GenerateTldr`
+  - removed: `TaskStreamChatContext`
+  - removed: `RerankResults`
+  - removed: `ModelQuery`
+  - removed: `ModelQueryV2`
+  - removed: `IntentPrediction`
+  - removed: `GetChatSuggestions`
+  - removed: `GetUserInstructions`
+  - removed: `StreamCursorTutor`
+  - removed: `CheckFeatureStatus`
+  - removed: `CheckFeaturesStatus`
+  - removed: `CheckFeatureStatusUnauthenticated`
+  - removed: `GetEffectiveTokenLimit`
+  - removed: `GetContextScores`
+  - removed: `StreamCpp`
+  - removed: `CppConfig`
+  - removed: `CppEditHistoryStatus`
+  - removed: `CppAppend`
+  - removed: `RefreshTabContext`
+  - removed: `CheckNumberConfig`
+  - removed: `CheckNumberConfigUnauthenticated`
+  - removed: `CheckNumberConfigs`
+  - removed: `StreamTerminalAutocomplete`
+  - removed: `StreamPseudocodeGenerator`
+  - removed: `StreamPseudocodeMapper`
+  - removed: `AcknowledgeGracePeriodDisclaimer`
+  - removed: `StreamAiLintBug`
+  - removed: `StreamAiCursorHelp`
+  - removed: `LogUserLintReply`
+  - removed: `LogLinterExplicitUserFeedback`
+  - removed: `StreamFixMarkers`
+  - removed: `ReportInlineAction`
+  - removed: `StreamPriomptPrompt`
+  - removed: `StreamLint`
+  - removed: `StreamNewLintRule`
+  - removed: `AiProject`
+  - removed: `ToCamelCase`
+  - removed: `ReportGenerationFeedback`
+  - removed: `ReportAgentFeedback`
+  - removed: `ReportAgentMessageFeedback`
+  - removed: `ReportAutoRoutingResultFeedback`
+  - removed: `GetThoughtAnnotation`
+  - removed: `StreamWebCmdKV1`
+  - removed: `StreamNextCursorPrediction`
+  - removed: `IsCursorPredictionEnabled`
+  - removed: `GetCppEditClassification`
+  - removed: `GetTerminalCompletion`
+  - removed: `TakeNotesOnCommitDiff`
+  - removed: `BulkEmbed`
+  - removed: `BackgroundCmdKEval`
+  - removed: `BackgroundCmdK`
+  - removed: `CalculateAutoSelection`
+  - removed: `GetAtSymbolSuggestions`
+  - removed: `GetCodebaseQuestions`
+  - removed: `CppEditHistoryAppend`
+  - removed: `DevOnlyGetPastRequestIds`
+  - removed: `GetFilesForComposer`
+  - removed: `TryParseTypeScriptTreeSitter`
+  - removed: `NameTab`
+  - removed: `KeepTaskList`
+  - removed: `IsTerminalFinishedV2`
+  - removed: `TestModelStatus`
+  - removed: `FindBugs`
+  - removed: `ContextReranking`
+  - removed: `AutoContext`
+  - removed: `WriteGitCommitMessage`
+  - removed: `WriteGitBranchName`
+  - removed: `StreamBugBot`
+  - removed: `StreamBugBotAgentic`
+  - removed: `StreamBugBotAgenticSSE`
+  - removed: `StreamBugBotAgenticPoll`
+  - removed: `StreamUiBestOfNJudge`
+  - removed: `StreamUiBestOfNJudgeSSE`
+  - removed: `StreamUiBestOfNJudgePoll`
+  - removed: `CheckBugBotPrice`
+  - removed: `CheckBugBotTelemetryHealthy`
+  - removed: `RecordIdeBugReaction`
+  - removed: `GetSuggestedBugBotIterations`
+  - removed: `GetEditorBugbotAutoRunStatus`
+  - removed: `TestBidi`
+  - removed: `StreamDiffReview`
+  - removed: `StreamDiffReviewByFile`
+  - removed: `GetModelLabels`
+  - removed: `GetLastDefaultModelNudge`
+  - removed: `GetDefaultModelNudgeData`
+  - removed: `GetDefaultModel`
+  - removed: `ReportCommitAiAnalytics`
+  - removed: `TestBedrockCredentials`
+  - removed: `ReportAiCodeChangeMetrics`
+  - removed: `ReportProcessMetrics`
+  - removed: `ReportProcessMetricsV2`
+  - removed: `ReportSandProcessMetrics`
+  - removed: `ReportClientNumericMetrics`
+  - removed: `PotentiallyGenerateMemory`
+  - removed: `KnowledgeBaseAdd`
+  - removed: `KnowledgeBaseList`
+  - removed: `KnowledgeBaseRemove`
+  - removed: `KnowledgeBaseUpdate`
+  - removed: `FetchRelevantKnowledgeForConversation`
+  - removed: `InferBackgroundComposerScripts`
+  - removed: `GetBackgroundComposerFeedbackLink`
+  - removed: `GetUsableModels`
+  - removed: `GetDefaultModelForCli`
+  - removed: `StreamComposerEnhancer`
+  - removed: `StreamComposerEnhancerSSE`
+  - removed: `StreamComposerEnhancerPoll`
+  - removed: `StreamStt`
+  - removed: `StreamSttSSE`
+  - removed: `StreamSttPoll`
+  - removed: `TranscribeAudio`
+  - removed: `LlmGatewayConnectionTester`
+  - removed: `TestTeamInferenceHookConnection`
+  - removed: `TestTeamInferenceHookDecisionRules`
+  - removed: `TextToSpeech`
+  - removed: `MintRealtimeVoiceSecret`
+  - removed: `SetRealtimeVoice`
+  - removed: `GetRealtimeVoice`
+  - removed: `SetVoiceChatEnabled`
+  - removed: `ReportRealtimeVoiceFeedback`
+  - removed: `NameAgent`
+  - removed: `EvaluatePromptHook`
+  - removed: `GetCloudSetupBlockers`
+- `aiserver.v1.AppPublishService`
+  - removed: `PublishApp`
+  - removed: `GetPublishStatus`
+  - removed: `ListApps`
+  - removed: `GetAppsEligibility`
+  - removed: `UnpublishApp`
+  - removed: `KeepApp`
+  - removed: `UpdateApp`
+  - removed: `CreateAppsGateTicket`
+  - removed: `ResolvePublishedApp`
+  - removed: `MarkAppPreviewGone`
+  - removed: `RecordAppVisit`
+  - removed: `ResolvePublishedPage`
+  - removed: `GetPublishedPagePayload`
+  - removed: `RefreshPublishedPageSources`
+  - removed: `ResolvePublishedPageReplyLine`
+  - removed: `GetPublishedPageShare`
+  - removed: `UpdatePublishedPageShare`
+  - removed: `RunPublishedPageConnectorAction`
+  - removed: `RunPublishedPageRoutine`
+  - removed: `StartPageOwnerCode`
+  - removed: `CheckPageGrantOwner`
+  - removed: `StartFormLinkOwnerCode`
+  - removed: `SubmitTextedFormLink`
+  - removed: `SubmitGiftAnswer`
+  - removed: `ProposePublish`
+  - removed: `ProposeAgentPublish`
+  - removed: `ListPublishProposals`
+  - removed: `ListProjectPublishState`
+  - removed: `ConfirmPublishProposal`
+  - removed: `DismissPublishProposal`
+  - removed: `RebuildProposalPreview`
+  - removed: `PrepareDefaultBranchPublish`
+  - removed: `ArmMergeRepublish`
+  - removed: `DisarmMergeRepublish`
+  - removed: `PublishMerge`
+  - removed: `RequestReviewOverride`
+  - removed: `CancelReviewOverride`
+  - removed: `SetAppSecrets`
+  - removed: `DeleteAppSecrets`
+  - removed: `ListAppSecrets`
+  - removed: `SyncAppSecrets`
+  - removed: `ApplyAppSecrets`
+  - removed: `RequestAppSecrets`
+  - removed: `ResolveDraftApp`
+  - removed: `ListAvailableAppSecrets`
+  - removed: `BindAppSecrets`
+  - removed: `UnbindAppSecrets`
+  - removed: `CreateAppSecret`
+  - removed: `WidenAppSecretScope`
+  - removed: `DeclineAppSecrets`
+  - removed: `GetAppAccessList`
+  - removed: `UpdateAppAccessList`
+- `aiserver.v1.InAppAdService`
+  - removed: `HasSeenAd`
+  - removed: `MarkAdAsSeen`
+  - removed: `ResetUserAdViews`
+  - removed: `GetNotices`
+  - removed: `GetCampaignCreditEligibility`
+- `scmapi.v0.ScmService`
+  - removed: `GetPullRequest`
+  - removed: `GetPrAgentContext`
+  - removed: `GetPullRequestStack`
+  - removed: `BatchGetPullRequestStacks`
+  - removed: `BatchGetPullRequests`
+  - removed: `BatchGetPullRequestStatus`
+  - removed: `GetPullRequestDiff`
+  - removed: `StreamPullRequestDiff`
+  - removed: `GetPullRequestFileContents`
+  - removed: `GetPullRequestChecks`
+  - removed: `GetSCMPullRequestCommits`
+  - removed: `GetSCMPullRequestTimelineEvents`
+  - removed: `InternalGetPullRequest`
+  - removed: `InternalGetPullRequestDiff`
+  - removed: `InternalGetPullRequestChecks`
+  - removed: `InternalGetSCMPullRequestCommits`
+  - removed: `GetPullRequestCheckLogExcerpt`
+  - removed: `GetBranchComparison`
+  - removed: `GetPullRequestForBranch`
+  - removed: `BatchGetPullRequestForBranch`
+  - removed: `MergePullRequest`
+  - removed: `UpdatePullRequestTitle`
+  - removed: `MakePullRequestReady`
+  - removed: `ClosePullRequest`
+  - removed: `ReopenPullRequest`
+  - removed: `EnablePullRequestAutoMerge`
+  - removed: `DisablePullRequestAutoMerge`
+  - removed: `RemovePullRequestFromMergeQueue`
+  - removed: `GetPullRequestCodeowners`
+  - removed: `StreamPullRequestUpdates`
+- `aiserver.v1.RemoteAgentHostPresenceService`
+  - removed: `ConnectTarget`
+  - removed: `ListSharedTargets`
+  - removed: `RevokeSharedTarget`
+  - removed: `GetSharedTargetRegistrationState`
+  - removed: `EnableSharedTarget`
+  - removed: `CallAgentHost`
+  - removed: `StreamAgentHost`
+  - removed: `TrustController`
+  - removed: `GetControllerTrustStatus`
+  - removed: `ListPendingControllerApprovals`
+  - removed: `ApproveController`
+  - removed: `RejectController`
+  - removed: `ListControllers`
+  - removed: `RevokeController`
+  - removed: `UnpairController`
+  - removed: `GetRemoteControlV2UserSettings`
+  - removed: `UpdateRemoteControlV2UserSettings`
+- `agent.v1.PtyHostService`
+  - removed: `SpawnPty`
+  - removed: `AttachPty`
+  - removed: `SendInput`
+  - removed: `ResizePty`
+  - removed: `ListPtys`
+  - removed: `TerminatePty`
+- `agent.v1.TmuxSessionService`
+  - removed: `CreateSession`
+  - removed: `ListSessions`
+  - removed: `KillSession`
+  - removed: `AttachSession`
+- `origin.v1.OriginService`
+  - removed: `ListHostedRepos`
+  - removed: `CreateRepo`
+  - removed: `CreateRepoAndEnsureUserNamespace`
+  - removed: `PublishAgentTempRepo`
+  - removed: `CreateMirroredRepo`
+  - removed: `FilterMirrorableGithubRepos`
+  - removed: `DeleteRepo`
+  - removed: `DeleteMirroredRepo`
+  - removed: `GetRepo`
+  - removed: `GetRepoWithMirrorInfo`
+  - removed: `GetRepoByGithubMirror`
+  - removed: `BatchGetRepoAdmissions`
+  - removed: `RecordCloneKitUsage`
+  - removed: `UpdateRepoMergeSettings`
+  - removed: `UpdateRepoBranchDeletionSetting`
+  - removed: `GetRepoDriveModeSetting`
+  - removed: `UpdateRepoDriveModeSetting`
+  - removed: `PrepareDriveUpload`
+  - removed: `FinalizeDriveUpload`
+  - removed: `GetRepoSecretScanningPushProtectionSetting`
+  - removed: `UpdateRepoSecretScanningPushProtectionSetting`
+  - removed: `GetRepoCloneHiddenRefPatterns`
+  - removed: `UpdateRepoCloneHiddenRefPatterns`
+  - removed: `GetNamespaceSecretScanningSetting`
+  - removed: `UpdateNamespaceSecretScanningSetting`
+  - removed: `ListRepoSecretScanningAlerts`
+  - removed: `ListNamespaceSecretScanningAlerts`
+  - removed: `UpdateRepoSecretScanningAlert`
+  - removed: `ListRepoOwnerNoticeTeamSlackChannels`
+  - removed: `SetRepoOwnerNoticeTeamSlackChannel`
+  - removed: `DeleteRepoOwnerNoticeTeamSlackChannel`
+  - removed: `GetRepoOwnerNoticeDefaultSlackChannel`
+  - removed: `SetRepoOwnerNoticeDefaultSlackChannel`
+  - removed: `DeleteRepoOwnerNoticeDefaultSlackChannel`
+  - removed: `ListRepoOwnerNoticeMappableGroups`
+  - removed: `GetPullRequestBypassActions`
+  - removed: `CreatePullRequestBypassRequest`
+  - removed: `GetPullRequestBypassRequest`
+  - removed: `CancelPullRequestBypassRequest`
+  - removed: `ResolvePullRequestBypassRequest`
+  - removed: `ListRepoCloneKits`
+  - removed: `UpdateRepoVisibility`
+  - removed: `RenameRepo`
+  - removed: `TransferRepos`
+  - removed: `UpdateRepoDefaultBranch`
+  - removed: `DetachRepoMirror`
+  - removed: `TransitionRepoMirrorStatus`
+  - removed: `ForceRepoMirrorCutover`
+  - removed: `SyncMirror`
+  - removed: `CreateRepoMirrorDeployKey`
+  - removed: `GetRepoMirrorDeployKey`
+  - removed: `DeleteRepoMirrorDeployKey`
+  - removed: `GetMirrorTransitionJob`
+  - removed: `GetActiveMirrorTransitionJob`
+  - removed: `GetRepoNamespace`
+  - removed: `DoesNamespaceExistForTeam`
+  - removed: `GetAuthorizedNamespaces`
+  - removed: `CreateOriginNamespace`
+  - removed: `SetupTeamNamespace`
+  - removed: `SetupUserNamespace`
+  - removed: `SuggestOriginNamespace`
+  - removed: `ListRepoAssignablePolicies`
+  - removed: `GetRepoTeamAccess`
+  - removed: `ListRepoGrants`
+  - removed: `SetRepoTeamAccess`
+  - removed: `SetRepoUserAccess`
+  - removed: `CreateRepoShareInvite`
+  - removed: `CreateRepoShareBatchInvites`
+  - removed: `UpdateRepoShareInvite`
+  - removed: `RevokeRepoShareInvite`
+  - removed: `ListRepoShareInvites`
+  - removed: `GetShareInviteByToken`
+  - removed: `DeclineShareInvite`
+  - removed: `AcceptShareInvite`
+  - removed: `ListMyShareInvites`
+  - removed: `ListMyExternalRepositories`
+  - removed: `LeaveMyExternalRepository`
+  - removed: `SetRepoGroupAccess`
+  - removed: `HasOriginPermission`
+  - removed: `HasOriginPermissionForUsers`
+  - removed: `GetNamespaceTeamAccess`
+  - removed: `SetNamespaceTeamAccess`
+  - removed: `ListNamespaceGrants`
+  - removed: `SetNamespaceUserAccess`
+  - removed: `SetNamespaceGroupAccess`
+  - removed: `ListNamespaceAssignablePolicies`
+  - removed: `CreateNamespaceAccessPolicy`
+  - removed: `UpdateNamespaceAccessPolicy`
+  - removed: `DeleteNamespaceAccessPolicy`
+  - removed: `ListGroupGrantsInNamespace`
+  - removed: `GetNamespaceSshCertificateAuthorities`
+  - removed: `AddNamespaceSshCertificateAuthority`
+  - removed: `RemoveNamespaceSshCertificateAuthority`
+  - removed: `SetNamespaceSshRequireCertificates`
+  - removed: `ListRepoOriginCiSecrets`
+  - removed: `ListNamespaceOriginCiSecrets`
+  - removed: `SetRepoOriginCiSecret`
+  - removed: `SetNamespaceOriginCiSecret`
+  - removed: `SetRepoOriginCiSecretPullRequestRelease`
+  - removed: `SetNamespaceOriginCiSecretPullRequestRelease`
+  - removed: `SetRepoOriginCiHttpSecret`
+  - removed: `SetNamespaceOriginCiHttpSecret`
+  - removed: `SetNamespaceOriginCiSecretRepositoryAccess`
+  - removed: `DeleteRepoOriginCiSecret`
+  - removed: `DeleteNamespaceOriginCiSecret`
+  - removed: `AddNamespaceOriginCiSecretRepositories`
+  - removed: `RemoveNamespaceOriginCiSecretRepositories`
+  - removed: `ListNamespaceOriginCiSecretRepositories`
+  - removed: `SetNamespaceOriginCiSecretRepositories`
+  - removed: `ListNamespaceAuditEvents`
+  - removed: `GetNamespaceInboundIpAllowlist`
+  - removed: `SetNamespaceAppDeclaredIpsTrust`
+  - removed: `ListReviewerGroups`
+  - removed: `GetReviewerGroup`
+  - removed: `CreateReviewerGroup`
+  - removed: `UpdateReviewerGroup`
+  - removed: `RenameReviewerGroup`
+  - removed: `DeleteReviewerGroup`
+  - removed: `RestoreReviewerGroup`
+  - removed: `SetReviewerGroupMemberRole`
+  - removed: `RemoveReviewerGroupMember`
+  - removed: `AddReviewerGroupMembers`
+  - removed: `CheckReviewerGroupMemberEligibility`
+  - removed: `AddSshPublicKey`
+  - removed: `ListSshPublicKeys`
+  - removed: `DeleteSshPublicKey`
+  - removed: `AddUserSigningKey`
+  - removed: `ListUserSigningKeys`
+  - removed: `DeleteUserSigningKey`
+  - removed: `BatchGetCommitSignatureStatus`
+  - removed: `GetCliFeatureFlags`
+  - removed: `SubmitCliFeedback`
+  - removed: `RecordCliUsage`
+  - removed: `UpsertOriginUserSlackNotification`
+  - removed: `DeleteOriginUserSlackNotification`
+  - removed: `GetOriginUserSlackNotification`
+  - removed: `UpsertOriginUserEmailNotification`
+  - removed: `DeleteOriginUserEmailNotification`
+  - removed: `GetOriginUserEmailNotification`
+  - removed: `GetOriginUserNotificationPreferences`
+  - removed: `UpdateOriginUserNotificationPreferences`
+  - removed: `GetNamespaceAccessChangeEmailsSetting`
+  - removed: `UpdateNamespaceAccessChangeEmailsSetting`
+  - removed: `GetOriginCommitEmailVerification`
+  - removed: `StartOriginCommitEmailVerification`
+  - removed: `CreateOriginUserSlackReviewReminder`
+  - removed: `UpdateOriginUserSlackReviewReminder`
+  - removed: `ListOriginUserSlackReviewReminders`
+  - removed: `GetOriginUserSlackReviewReminder`
+  - removed: `DeleteOriginUserSlackReviewReminder`
+  - removed: `SubscribeOriginSlackChannel`
+  - removed: `UnsubscribeOriginSlackChannel`
+  - removed: `ListOriginSlackChannelSubscriptions`
+  - removed: `GetCommit`
+  - removed: `GetBlob`
+  - removed: `GetTag`
+  - removed: `GetTree`
+  - removed: `ResolveRepoPath`
+  - removed: `GetRepoContent`
+  - removed: `MintRawRepoFileLink`
+  - removed: `GetRepoTarball`
+  - removed: `GetRepoContentAtSha`
+  - removed: `GetRepoContentDetailsAtSha`
+  - removed: `BatchGetRepoContentAtSha`
+  - removed: `ResolveCodeIntelligenceSymbolAtPosition`
+  - removed: `FindCodeIntelligenceReferencesAtPosition`
+  - removed: `GetRepoCodeowners`
+  - removed: `GetGithubRepoCodeowners`
+  - removed: `GetFileHistory`
+  - removed: `GetFileHistoryPage`
+  - removed: `GetFileHistoryPageWithDiffStats`
+  - removed: `GetFuzzyPaths`
+  - removed: `ListRepoPaths`
+  - removed: `GrepRepo`
+  - removed: `GetPullRequestDiff`
+  - removed: `GetCommitDiff`
+  - removed: `GetCommitDiff2`
+  - removed: `GetCommitChangedPaths`
+  - removed: `GetCommitDiffStats`
+  - removed: `GetBlame`
+  - removed: `GetTreeBlame`
+  - removed: `ListRefs`
+  - removed: `SearchRefs`
+  - removed: `LookupCommits`
+  - removed: `GetCommitActivity`
+  - removed: `GetConflictInsights`
+  - removed: `GetCiFailureInsights`
+  - removed: `GetAgenticSdlcInsights`
+  - removed: `CompareCommits`
+  - removed: `ListCommitsInRange`
+  - removed: `ListCommits`
+  - removed: `CanMerge`
+  - removed: `CreateCommitFromFiles`
+  - removed: `GetCollectedPullRequestDiff`
+  - removed: `GetDiffListing`
+  - removed: `StreamDiffFiles`
+  - removed: `GetDiffFile`
+  - removed: `GetDiffEngineInfo`
+  - removed: `PortAnchors`
+  - removed: `CreateChange`
+  - removed: `ImportGithubPullRequest`
+  - removed: `UpdateChange`
+  - removed: `UpdateChangeBranch`
+  - removed: `DeleteChangeHeadBranch`
+  - removed: `RestorePullRequestBranch`
+  - removed: `RetargetChange`
+  - removed: `FoldChange`
+  - removed: `LandChangeTreePath`
+  - removed: `SplitChangeIntoStack`
+  - removed: `UpdateChangeMetadata`
+  - removed: `UpdateChangeStatus`
+  - removed: `CommandeerChange`
+  - removed: `CreateReview`
+  - removed: `SetPullRequestBotReviewStatus`
+  - removed: `UpdateReview`
+  - removed: `DismissReview`
+  - removed: `ListReviews`
+  - removed: `ListChangeTimelineEvents`
+  - removed: `StartReview`
+  - removed: `SubmitReview`
+  - removed: `DiscardPendingReview`
+  - removed: `GetPendingReview`
+  - removed: `RequestReview`
+  - removed: `ApplyReviewRequestChanges`
+  - removed: `RequestReviews`
+  - removed: `CloseReviewRequest`
+  - removed: `ListReviewRequestEvents`
+  - removed: `AddAssignee`
+  - removed: `RemoveAssignee`
+  - removed: `ListOriginRepoReviewerCandidates`
+  - removed: `CreateComment`
+  - removed: `ListComments`
+  - removed: `CreateCommentThread`
+  - removed: `CreateOwnershipExemption`
+  - removed: `SubmitPullRequestGateReport`
+  - removed: `SubmitPersonalPullRequestGateReport`
+  - removed: `StartPullRequestGateRun`
+  - removed: `ReportPullRequestGateProgress`
+  - removed: `ListPullRequestGateReports`
+  - removed: `UploadPullRequestGateTranscript`
+  - removed: `GetPullRequestGateTranscript`
+  - removed: `UploadPullRequestAttachment`
+  - removed: `ResolvePullRequestAttachment`
+  - removed: `GetGateReportAuditInput`
+  - removed: `CompleteGateReportAudit`
+  - removed: `GetRepoAgentSdkSummary`
+  - removed: `ListPersonalGates`
+  - removed: `SetPersonalGate`
+  - removed: `RemovePersonalGate`
+  - removed: `ExemptPullRequestPersonalGate`
+  - removed: `RemovePullRequestPersonalGateExemption`
+  - removed: `RecordAgenticOwnersRiskRating`
+  - removed: `ListCommentThreads`
+  - removed: `AddCommentToThread`
+  - removed: `ResolveCommentThread`
+  - removed: `ReopenCommentThread`
+  - removed: `UpdateComment`
+  - removed: `DeleteComment`
+  - removed: `SetCommentReaction`
+  - removed: `ListCommentReactions`
+  - removed: `MarkFileAsViewed`
+  - removed: `UnmarkFileAsViewed`
+  - removed: `MarkDirectoryAsViewed`
+  - removed: `MarkAllFilesAsViewed`
+  - removed: `UnmarkAllFilesAsViewed`
+  - removed: `ListFileViewedStates`
+  - removed: `MarkPullRequestAsViewed`
+  - removed: `MarkPullRequestsAsViewed`
+  - removed: `GetViewerReadStateHead`
+  - removed: `GetGeneratedCodeTour`
+  - removed: `UpsertGeneratedCodeTour`
+  - removed: `EnableChangeMergeWhenReady`
+  - removed: `GetChangeMergeWhenReady`
+  - removed: `DisableChangeMergeWhenReady`
+  - removed: `EnqueueForMerge`
+  - removed: `CancelMergeQueueEntry`
+  - removed: `GetMergeQueueStatus`
+  - removed: `GetMergeQueue`
+  - removed: `GetMergeQueueTimeline`
+  - removed: `GetMergeQueueActivity`
+  - removed: `GetMergeQueueConfig`
+  - removed: `EnableMergeQueue`
+  - removed: `DisableMergeQueue`
+  - removed: `UpdateMergeQueueConfig`
+  - removed: `GetChange`
+  - removed: `GetChangeCodeownersApplication`
+  - removed: `GetProjectedLatestVersions`
+  - removed: `GetChangeStackPageData`
+  - removed: `GetChangeStack`
+  - removed: `ListChangeCommits`
+  - removed: `ListChanges`
+  - removed: `ListChangesByHeadRef`
+  - removed: `GetCommitReferences`
+  - removed: `BatchGetChanges`
+  - removed: `SearchChanges`
+  - removed: `GetSectionOfChanges`
+  - removed: `ListChangeStacks`
+  - removed: `ListChangeStackMembers`
+  - removed: `CountSectionsOfChanges`
+  - removed: `GetFocusedGroupsOfChanges`
+  - removed: `ListCursorInboxSections`
+  - removed: `GetInboxBuckets`
+  - removed: `GetCiState`
+  - removed: `BatchGetCommitCheckRollups`
+  - removed: `GetCheckRun`
+  - removed: `ListRepoCheckSources`
+  - removed: `GetOriginCiJobLog`
+  - removed: `GetOriginCiJobTrace`
+  - removed: `GetOriginCiRun`
+  - removed: `ListOriginCiJobs`
+  - removed: `CancelOriginCiRun`
+  - removed: `CancelOriginCiJob`
+  - removed: `PostCheckRun`
+  - removed: `CreateCheckRunAnnotations`
+  - removed: `ListCheckRunAnnotations`
+  - removed: `RerequestCheckRun`
+  - removed: `GetChangesetMergeability`
+  - removed: `GetChangesetOwnerRules`
+  - removed: `GetReviewRequirements`
+  - removed: `MergeStack`
+  - removed: `RevertPullRequest`
+  - removed: `RestackStack`
+  - removed: `GetApp`
+  - removed: `CreateApp`
+  - removed: `AddAppSigningKey`
+  - removed: `RevokeAppSigningKey`
+  - removed: `GetAppEgressIpRanges`
+  - removed: `UpdateAppWithEgressIpRanges`
+  - removed: `GetAppMetadata`
+  - removed: `ListNamespaceApps`
+  - removed: `ListPublicApps`
+  - removed: `CreateInstallation`
+  - removed: `GetInstallation`
+  - removed: `ListNamespaceInstallations`
+  - removed: `ListRepoInstallations`
+  - removed: `UpdateApp`
+  - removed: `SetAppWebhookDeliveryEnabled`
+  - removed: `SendAppWebhookTestDelivery`
+  - removed: `GetAppWebhookReliabilityMetrics`
+  - removed: `SubmitAppForMarketplaceReview`
+  - removed: `CheckMarketplaceListingSlug`
+  - removed: `SetAppVisibility`
+  - removed: `DeleteApp`
+  - removed: `SetAppIcon`
+  - removed: `ListAppCustomEmoji`
+  - removed: `UpsertAppCustomEmoji`
+  - removed: `DeleteAppCustomEmoji`
+  - removed: `DeleteInstallation`
+  - removed: `SuspendInstallation`
+  - removed: `UnsuspendInstallation`
+  - removed: `ListReposForAppInstall`
+  - removed: `PreviewAppInstallation`
+  - removed: `RequestAppInstall`
+  - removed: `GetMyAppInstallRequest`
+  - removed: `CancelMyAppInstallRequest`
+  - removed: `ListAppInstallRequests`
+  - removed: `DenyAppInstallRequests`
+  - removed: `ListRulesets`
+  - removed: `GetRuleset`
+  - removed: `UpsertRuleset`
+  - removed: `DeleteRuleset`
+  - removed: `CreateLabel`
+  - removed: `UpdateLabel`
+  - removed: `DeleteLabel`
+  - removed: `ListLabels`
+  - removed: `GetLabelByName`
+  - removed: `AddLabelToChange`
+  - removed: `RemoveLabelFromChange`
+  - removed: `CheckChangeCreationAccess`
+  - removed: `WatchChangeSyncEvents`
+  - removed: `GetChangeSyncSnapshot`
+  - removed: `WatchChangeSyncEventsV2`
+  - removed: `UpdateWatchChangeSyncSubscriptions`
+  - removed: `FastForwardBranch`
+  - removed: `DeleteBranch`
+  - removed: `CreateBranch`
+  - removed: `ListRepoExternalCollaborators`
+  - removed: `SetRepoExternalCollaboratorAccess`
+  - removed: `PreviewAppUserConfirmation`
+  - removed: `ListAppUserConfirmationInstallations`
+  - removed: `ConfirmAppUserConfirmation`
+  - removed: `DeclineAppUserConfirmation`
+  - removed: `GithubOutageDrillProbe`
+  - removed: `ClaimCursorInboxPrAction`
+  - removed: `ResolveCursorInboxPrAction`
+  - removed: `GetCursorInboxPrAction`
+  - removed: `GetOriginContributionCalendar`
+- `aiserver.v1.BugbotService`
+  - removed: `LogDeeplinkEvent`
+  - removed: `GetEncryptedBugData`
+  - removed: `GetEncryptedBugDataMultiple`
+  - removed: `AddBugbotFeedback`
+  - removed: `GetBugBotRunEta`
+- `aiserver.v1.RecommendedActionsService`
+  - removed: `ListRecommendedActions`
+  - removed: `DismissRecommendedAction`
+  - removed: `CompleteRecommendedAction`
+- `aiserver.v1.ShadowWorkspaceService`
+  - removed: `GetLintsForChange`
+  - removed: `ShadowHealthCheck`
+  - removed: `SwSyncIndex`
+  - removed: `SwProvideTemporaryAccessToken`
+  - removed: `SwCompileRepoIncludeExcludePatterns`
+  - removed: `SwCallClientSideV2Tool`
+  - removed: `SwGetExplicitContext`
+  - removed: `SwWriteTextFileWithLints`
+  - removed: `SwGetEnvironmentInfo`
+  - removed: `SwGetLinterErrors`
+  - removed: `SwGetMcpTools`
+  - removed: `SwTrackModel`
+  - removed: `SwCallDiagnosticsExecutor`
+- `aiserver.v1.PerformanceEventService`
+  - removed: `SubmitPerformanceEvents`
+- `aiserver.v1.ProfilingService`
+  - removed: `SubmitProfile`
+- `aiserver.v1.WebProfilingService`
+  - removed: `SubmitInteractionWindow`
+- `aiserver.v1.TraceService`
+  - removed: `SubmitSpans`
+- `aiserver.v1.AutomationsService`
+  - removed: `CreateAutomation`
+  - removed: `ListAutomations`
+  - removed: `GetAutomation`
+  - removed: `UpdateAutomation`
+  - removed: `CreateSandAutomation`
+  - removed: `ListSandAutomations`
+  - removed: `GetSandAutomation`
+  - removed: `UpdateSandAutomation`
+  - removed: `DeleteSandAutomation`
+  - removed: `ReassignAutomationOwner`
+  - removed: `SetAutomationProject`
+  - removed: `UpdateAutomationAuthoringMode`
+  - removed: `ValidateAutomationSpec`
+  - removed: `ApplyAutomationSpec`
+  - removed: `DeleteAutomation`
+  - removed: `ListAutomationServiceAccounts`
+  - removed: `TestAutomation`
+  - removed: `RerunGrokBotAutomationFromCard`
+  - removed: `TestAutomationFilter`
+  - removed: `ListAutomationRuns`
+  - removed: `GetAutomationRun`
+  - removed: `ListAllRuns`
+  - removed: `ListAgentSdkAutomationRuns`
+  - removed: `ListAgentSdkApplications`
+  - removed: `GetAgentSdkApplicationIcon`
+  - removed: `GetAutomationRunHistograms`
+  - removed: `GetRunSummary`
+  - removed: `GetSecuritybotResolutionStats`
+  - removed: `GetApprovalAgentAnalytics`
+  - removed: `GetManagedAutomationTeamSettings`
+  - removed: `UpdateManagedAutomationTeamSettings`
+  - removed: `GetChangeMonitorTeamSettings`
+  - removed: `GetDebugBotTeamSettings`
+  - removed: `CancelAutomationRun`
+  - removed: `CancelAllAutomationRuns`
+  - removed: `RetryAutomationRun`
+  - removed: `ListAutomationMemories`
+  - removed: `GetAutomationMemory`
+  - removed: `UpdateAutomationMemory`
+  - removed: `DeleteAutomationMemory`
+  - removed: `ListHostedFlaggedVulnerabilities`
+  - removed: `UpdateHostedFlaggedVulnerability`
+  - removed: `ListFactoryVulnerabilityVerifications`
+  - removed: `RequestFactoryVulnerabilityReverification`
+  - removed: `RequestFactoryVulnerabilityPatch`
+  - removed: `RequestFactoryVulnerabilityVerification`
+  - removed: `RefuteFactoryVulnerabilities`
+  - removed: `MarkFactoryVulnerabilitiesFixed`
+  - removed: `ListFactoryVulnerabilityFindingEvents`
+  - removed: `ListWorkflowTemplates`
+  - removed: `GetWorkflowTemplate`
+  - removed: `CreateWorkflowFromTemplate`
+  - removed: `ValidateAutomationTools`
+  - removed: `BuilderCompletion`
+  - removed: `DisableAutomationForTeamShutdown`
+  - removed: `GetSentryAuthUrl`
+  - removed: `ConnectSentryCallback`
+  - removed: `GetSentryStatus`
+  - removed: `GetSentryProjects`
+  - removed: `DisconnectSentry`
+- `aiserver.v1.CustomerEvalsService`
+  - removed: `CreateCustomerEvalDefinition`
+  - removed: `UpdateCustomerEvalDefinitionSchedule`
+  - removed: `TriggerCustomerEvalRun`
+  - removed: `GetCustomerEvalRunAggregates`
+  - removed: `GetCustomerEvalDefinition`
+  - removed: `ListCustomerEvalDefinitions`
+  - removed: `ListCustomerEvalRuns`
+- `aiserver.v1.DashboardService`
+  - removed: `GetTeams`
+  - removed: `GetMe`
+  - removed: `GetUnificationLegacySuperGrokPlan`
+  - removed: `GetUnifyEligibility`
+  - removed: `GetUnifyPendingMerge`
+  - removed: `GetPostPurchaseMergeOffer`
+  - removed: `GetUnifyMergeNowBanner`
+  - removed: `GetUnifyWaitlistStatus`
+  - removed: `JoinUnifyWaitlist`
+  - removed: `ListCollapseCandidates`
+  - removed: `GetUnificationIntent`
+  - removed: `GetStoreSubscriptionsToCancel`
+  - removed: `GetIndividualUnificationPrepaidPreview`
+  - removed: `UpsertUnificationIntent`
+  - removed: `StartUnifyGrokOAuth`
+  - removed: `CompleteUnifyGrokOAuth`
+  - removed: `ConfirmUnifyGrokUnlinkAtConflict`
+  - removed: `StartTeamInviteGrokBind`
+  - removed: `GetTeamInviteGrokBindStatus`
+  - removed: `ParkUnifyGrokOAuthForAppSheet`
+  - removed: `CompleteUnifyGrokOAuthFromAppSheet`
+  - removed: `GetUnifyAlreadyUnifiedMergeOffer`
+  - removed: `StartUnifyAlreadyUnifiedMerge`
+  - removed: `CancelUnifyAlreadyUnifiedMerge`
+  - removed: `StartUnifyXLogin`
+  - removed: `CompleteUnifyXLogin`
+  - removed: `VerifyUnifyXLoginEmail`
+  - removed: `ParkUnifyXLoginForAppSheet`
+  - removed: `CompleteUnifyXLoginFromAppSheet`
+  - removed: `StartCollapseSourceProof`
+  - removed: `CompleteCollapseSourceProof`
+  - removed: `RevokeCollapseSourceProof`
+  - removed: `ProvisionUnifyGrokAccount`
+  - removed: `FinalizeIndividualUnification`
+  - removed: `GetUnifyCta`
+  - removed: `StartUnifiedCheckout`
+  - removed: `ResolveUnifiedTeamStart`
+  - removed: `StartUnifiedTeamCheckout`
+  - removed: `CreateGrokSignInLink`
+  - removed: `GetOrCreateXaiUnificationIntent`
+  - removed: `GetXaiUnificationIntent`
+  - removed: `SelectXaiUnificationCursorAccount`
+  - removed: `DeselectXaiUnificationCursorAccount`
+  - removed: `UnlinkXaiUnificationCursorAccount`
+  - removed: `ListXaiUnificationCollapseCandidates`
+  - removed: `StartXaiUnificationCursorAccountProof`
+  - removed: `CompleteXaiUnificationCursorAccountProof`
+  - removed: `AdvanceXaiUnificationIntent`
+  - removed: `StartXaiCursorAccountLink`
+  - removed: `CompleteXaiCursorAccountLink`
+  - removed: `PeekXaiCursorAccountLinkContinuation`
+  - removed: `GetAgenticOnboardingConfig`
+  - removed: `GetUserOrganizations`
+  - removed: `GetTeamLinkedOrganization`
+  - removed: `SetUserDefaultTeam`
+  - removed: `GetOrganizationMembers`
+  - removed: `GetOrganizationMember`
+  - removed: `ListOrganizationIdentityProviders`
+  - removed: `UpdateOrganizationIdentityProviderSsoSettings`
+  - removed: `SetOrganizationIdentityProviderAllowDomainJoin`
+  - removed: `AddOrganizationIdentityProviderDomainJoin`
+  - removed: `RemoveOrganizationIdentityProviderDomainJoin`
+  - removed: `MergeOrganizationIdentityProvider`
+  - removed: `PreflightMergeOrganizationIdentityProvider`
+  - removed: `GetOrganizationMergeIdpRequest`
+  - removed: `ListOrganizationMergeIdpRequests`
+  - removed: `SetOrganizationMemberTeams`
+  - removed: `RemoveOrganizationMember`
+  - removed: `BulkMoveOrganizationMembers`
+  - removed: `StartBulkMoveOrganizationMembers`
+  - removed: `GetBackgroundJob`
+  - removed: `SetOrganizationMemberRole`
+  - removed: `UpdateOrganization`
+  - removed: `UploadOrganizationIcon`
+  - removed: `UpdateOrganizationIcon`
+  - removed: `UpdateOrganizationTeam`
+  - removed: `CreateOrganizationTeam`
+  - removed: `StartEnterpriseGrokMigration`
+  - removed: `GetEnterpriseGrokMigrationStatus`
+  - removed: `GetOrganizationScimSource`
+  - removed: `SetOrganizationScimSource`
+  - removed: `CheckEnterpriseGrokMigrationEligibility`
+  - removed: `PreviewOrganizationTeamSettingsCopy`
+  - removed: `CopyOrganizationTeamSettingsToTeam`
+  - removed: `ListOrganizationTeamSettingsCopySources`
+  - removed: `GetOrganizationTeamAdminCandidates`
+  - removed: `GetDirectoryGroups`
+  - removed: `UpdateDirectoryGroupSettings`
+  - removed: `GetOrganizationGroups`
+  - removed: `GetOrganizationGroup`
+  - removed: `GetOrganizationGroupMembers`
+  - removed: `CreateOrganizationGroup`
+  - removed: `UpdateOrganizationGroup`
+  - removed: `DeleteOrganizationGroup`
+  - removed: `AddOrganizationGroupMembers`
+  - removed: `RemoveOrganizationGroupMembers`
+  - removed: `UpdateOrganizationGroupMember`
+  - removed: `GetOrganizationGroupServiceAccountMembers`
+  - removed: `GetOrganizationServiceAccounts`
+  - removed: `AddOrganizationGroupServiceAccounts`
+  - removed: `RemoveOrganizationGroupServiceAccounts`
+  - removed: `GetOrganizationGroupAutorunSettings`
+  - removed: `UpdateOrganizationGroupAutorunSettings`
+  - removed: `GetOrganizationGroupMcpSettings`
+  - removed: `UpdateOrganizationGroupMcpSettings`
+  - removed: `ExportOrganizationGroupMcpAllowlist`
+  - removed: `ImportOrganizationGroupMcpAllowlist`
+  - removed: `ExportTeamMcpAllowlist`
+  - removed: `ImportTeamMcpAllowlist`
+  - removed: `GetTeamCloudAgentMcpAllowlist`
+  - removed: `UpdateTeamCloudAgentMcpAllowlist`
+  - removed: `ListMcpAllowlistRuleMatches`
+  - removed: `GetTeamConnectorSettingsPreview`
+  - removed: `GetTeamConnectorSettings`
+  - removed: `SaveTeamConnectorSettings`
+  - removed: `AddTeamConnector`
+  - removed: `RemoveTeamConnector`
+  - removed: `GetConnectorAccessAnswer`
+  - removed: `ResetOrganizationGroupAgentRunModeToAutoReview`
+  - removed: `GetOrganizationGroupModelAllowlist`
+  - removed: `UpdateOrganizationGroupModelAllowlist`
+  - removed: `GetOrganizationGroupAutoReviewSettings`
+  - removed: `UpdateOrganizationGroupAutoReviewSettings`
+  - removed: `GetOrganizationGroupSmartAutoSettings`
+  - removed: `UpdateOrganizationGroupSmartAutoSettings`
+  - removed: `CreateOrganizationGroupAnthropicCyberEnrollmentUrl`
+  - removed: `RequestOrganizationGroupAnthropicEfs`
+  - removed: `RequestOrganizationAnthropicEfs`
+  - removed: `GetOrganizationAnthropicEfsStatus`
+  - removed: `ReviewAnthropicEfsRequestInternal`
+  - removed: `GetTeamGroups`
+  - removed: `GetTeamGroup`
+  - removed: `GetTeamGroupMembers`
+  - removed: `GetTeamGroupServiceAccountMembers`
+  - removed: `CreateTeamGroup`
+  - removed: `UpdateTeamGroup`
+  - removed: `DeleteTeamGroup`
+  - removed: `AddTeamGroupMembers`
+  - removed: `RemoveTeamGroupMembers`
+  - removed: `AddTeamGroupServiceAccounts`
+  - removed: `RemoveTeamGroupServiceAccounts`
+  - removed: `UpdateTeamGroupMember`
+  - removed: `GetTeamGroupAutorunSettings`
+  - removed: `UpdateTeamGroupAutorunSettings`
+  - removed: `GetTeamGroupMcpSettings`
+  - removed: `UpdateTeamGroupMcpSettings`
+  - removed: `GetTeamMemberEffectiveMcpPolicy`
+  - removed: `ListBuiltinMcpServerTools`
+  - removed: `ExportTeamGroupMcpAllowlist`
+  - removed: `ImportTeamGroupMcpAllowlist`
+  - removed: `ResetTeamGroupAgentRunModeToAutoReview`
+  - removed: `GetTeamGroupModelAllowlist`
+  - removed: `UpdateTeamGroupModelAllowlist`
+  - removed: `GetTeamGroupAutoReviewSettings`
+  - removed: `UpdateTeamGroupAutoReviewSettings`
+  - removed: `GetTeamSandNetworkSettings`
+  - removed: `GetTeamGrokBotTrial`
+  - removed: `ListTeamGrokBotAgentsAdmin`
+  - removed: `GetTeamGrokBotRoiPreview`
+  - removed: `GetTeamGrokBotRoiBot`
+  - removed: `GetTeamGrokBotRoiBotOutcomes`
+  - removed: `ListTeamGrokBotRoutineSpend`
+  - removed: `ListTeamGrokBotBotRoutines`
+  - removed: `ListTeamGrokBotSpendByAttribute`
+  - removed: `ListTeamGrokBotInsightGroups`
+  - removed: `ListTeamGrokBotInsights`
+  - removed: `DismissTeamGrokBotInsight`
+  - removed: `UpdateTeamSandNetworkSettings`
+  - removed: `GetTeamSandTrustedCaCertificates`
+  - removed: `UpdateTeamSandTrustedCaCertificates`
+  - removed: `GetTeamSandLocalEgressPrivateDestinations`
+  - removed: `UpdateTeamSandLocalEgressPrivateDestinations`
+  - removed: `GetTeamIngressIpAllowlist`
+  - removed: `UpdateTeamIngressIpAllowlist`
+  - removed: `GetOrganizationIngressIpAllowlist`
+  - removed: `UpdateOrganizationIngressIpAllowlist`
+  - removed: `GetOrganizationNetworkBlocklist`
+  - removed: `CreateOrganizationNetworkBlocklistUpload`
+  - removed: `CommitOrganizationNetworkBlocklistUpload`
+  - removed: `CreateOrganizationNetworkBlocklistExport`
+  - removed: `SetOrganizationNetworkBlocklistEnabled`
+  - removed: `GetTeamSandEgressHttpRules`
+  - removed: `UpdateTeamSandEgressHttpRules`
+  - removed: `GetTeamTailnet`
+  - removed: `UpdateTeamTailnet`
+  - removed: `UpdateTeamTailnetCompanyCa`
+  - removed: `UpdateTeamTailnetBoxAccess`
+  - removed: `UpdateTeamTailnetExitNode`
+  - removed: `ListTeamTailnetExitNodes`
+  - removed: `GetPersonalTailnetExitNode`
+  - removed: `SetPersonalTailnetExitNode`
+  - removed: `UpdateTeamTailnetSharedDevice`
+  - removed: `DiscoverTeamTailnetSuffix`
+  - removed: `SetActiveTailnet`
+  - removed: `UpdatePersonalTailnetCompanyCa`
+  - removed: `GetTeamGroupSandNetworkSettings`
+  - removed: `UpdateTeamGroupSandNetworkSettings`
+  - removed: `GetTeamGrokBotAgentNetworkSettings`
+  - removed: `UpdateTeamGrokBotAgentNetworkSettings`
+  - removed: `GetTeamGroupGrokBotCapabilities`
+  - removed: `UpdateTeamGroupGrokBotCapabilities`
+  - removed: `GetTeamGroupSmartAutoSettings`
+  - removed: `UpdateTeamGroupSmartAutoSettings`
+  - removed: `CreateTeamGroupAnthropicCyberEnrollmentUrl`
+  - removed: `RequestTeamGroupAnthropicEfs`
+  - removed: `GetTeamAnthropicEfsStatus`
+  - removed: `ListTeamGroupScimDirectories`
+  - removed: `ListTeamGroupScimGroupsFromUpstream`
+  - removed: `ListTeamGroupScimTargetMappings`
+  - removed: `CreateTeamGroupScimTargetMapping`
+  - removed: `DeleteTeamGroupScimTargetMapping`
+  - removed: `GetGroups`
+  - removed: `GetGroupMembers`
+  - removed: `CreateGroup`
+  - removed: `UpdateGroup`
+  - removed: `DeleteGroup`
+  - removed: `AddGroupMembers`
+  - removed: `RemoveGroupMembers`
+  - removed: `BulkAssignGroupMembers`
+  - removed: `PreviewAttachGroupToDirectory`
+  - removed: `DetachGroupFromDirectory`
+  - removed: `GetScimConflicts`
+  - removed: `ListScimDirectories`
+  - removed: `GetOrganizationScimConfigurationLinks`
+  - removed: `CreateScimDirectory`
+  - removed: `UpdateScimDirectorySyncSettings`
+  - removed: `DeleteScimDirectory`
+  - removed: `ListScimGroupsFromUpstream`
+  - removed: `ListScimTargetMappings`
+  - removed: `ListOrganizationGroupTargetMappings`
+  - removed: `CreateScimTargetMapping`
+  - removed: `DeleteScimTargetMapping`
+  - removed: `GetActivationCheckoutUrl`
+  - removed: `CheckPromotionEligibility`
+  - removed: `ActivatePromotion`
+  - removed: `GetTeamCustomerPortalUrl`
+  - removed: `CancelPendingTeamSubscriptionNow`
+  - removed: `CreatePendingTeamProCheckout`
+  - removed: `GetTeamPrepaidBilling`
+  - removed: `SetTeamPrepaidAutoTopUp`
+  - removed: `CreatePrepaidTopUp`
+  - removed: `GetUserPrepaidBilling`
+  - removed: `SetUserPrepaidAutoTopUp`
+  - removed: `CreateUserPrepaidTopUp`
+  - removed: `GetTeamMembers`
+  - removed: `SendTeamInvite`
+  - removed: `SendTeamInvites`
+  - removed: `GetTeamInviteLink`
+  - removed: `GetTeamInviteSeatOptions`
+  - removed: `AcceptInvite`
+  - removed: `GetTeamInviteMetadata`
+  - removed: `ListContactImportConnections`
+  - removed: `GetGoogleContactImportAuthUrl`
+  - removed: `ConnectGoogleContactImportCallback`
+  - removed: `ListContactImportContacts`
+  - removed: `GetContactImportAvatar`
+  - removed: `DisconnectContactImportConnection`
+  - removed: `CreateTeam`
+  - removed: `GetJoinableTeamsByDomain`
+  - removed: `JoinTeamByDomain`
+  - removed: `UpdateTeamDomainJoinSetting`
+  - removed: `GetTeamMemberDomains`
+  - removed: `GetTeamIdForReactivation`
+  - removed: `ChangeSeat`
+  - removed: `ConnectGithubCallback`
+  - removed: `RegisterGithubCursorCode`
+  - removed: `PrepareGithubConnectFlow`
+  - removed: `CompleteGithubConnectFlow`
+  - removed: `DisconnectGithub`
+  - removed: `PrepareSetupGithubEnterpriseApp`
+  - removed: `FinishSetupGithubEnterpriseApp`
+  - removed: `ListGithubEnterpriseApps`
+  - removed: `DeleteGithubEnterpriseApp`
+  - removed: `SetupGitlabEnterpriseInstance`
+  - removed: `ListGitlabEnterpriseInstances`
+  - removed: `SetGitlabEnterpriseHostControlledServiceAccountToken`
+  - removed: `RotateGitlabEnterpriseWebhookSecret`
+  - removed: `DeleteGitlabEnterpriseInstance`
+  - removed: `SetupBitbucketServerInstance`
+  - removed: `ListBitbucketServerInstances`
+  - removed: `UpdateBitbucketServerInstanceToken`
+  - removed: `DeleteBitbucketServerInstance`
+  - removed: `SyncGitlabRepos`
+  - removed: `GetGitlabReposSyncStatus`
+  - removed: `UpdateRole`
+  - removed: `RemoveMember`
+  - removed: `RetryTeamXaiMembershipHold`
+  - removed: `GetMemberRemovalInsights`
+  - removed: `GetSignUpType`
+  - removed: `GetHardLimit`
+  - removed: `SetHardLimit`
+  - removed: `GetSpendLimitPolicy`
+  - removed: `SetSpendLimitPolicy`
+  - removed: `GetOrgTeamBudgets`
+  - removed: `SetOrgTeamBudget`
+  - removed: `GetOrgDailySpendByCategory`
+  - removed: `EnableOnDemandSpend`
+  - removed: `DeleteAccount`
+  - removed: `GetAccountSettings`
+  - removed: `GetAccountDeletionSummary`
+  - removed: `CreateAccountHandoff`
+  - removed: `GetLinkedXAccount`
+  - removed: `StartConnectX`
+  - removed: `FinishConnectX`
+  - removed: `StartAccountCollapseRun`
+  - removed: `GetAccountCollapseRun`
+  - removed: `StartAccountCollapseRunInternal`
+  - removed: `GetAccountCollapseRunInternal`
+  - removed: `StartCursorAccountCollapse`
+  - removed: `GetCursorAccountCollapseByTarget`
+  - removed: `StartCursorSessionAccountCollapse`
+  - removed: `GetCursorSessionAccountCollapse`
+  - removed: `ListCursorSessionAccountCollapseCandidates`
+  - removed: `StartCursorSessionAccountCollapseProof`
+  - removed: `CompleteCursorSessionAccountCollapseProof`
+  - removed: `SendDownloadEmail`
+  - removed: `GetMonthlyInvoice`
+  - removed: `ListInvoiceCycles`
+  - removed: `GetDailySpendByCategory`
+  - removed: `GetUsageFilterGroups`
+  - removed: `ListBackgroundComposerSecrets`
+  - removed: `CreateBackgroundComposerSecret`
+  - removed: `CreateBackgroundComposerSecretBatch`
+  - removed: `RevokeBackgroundComposerSecret`
+  - removed: `UpdateBackgroundComposerSecret`
+  - removed: `GetMcpConfig`
+  - removed: `GetEffectiveMcpConfigForUser`
+  - removed: `GetAvailableMcpServers`
+  - removed: `GetMcpServerUsageSummary`
+  - removed: `SetMcpConfig`
+  - removed: `UpdateUserDefaultMcpSettings`
+  - removed: `SetGrokConnectorEnabled`
+  - removed: `SetUserMcpToolChoices`
+  - removed: `MarkMcpServersSeen`
+  - removed: `StoreMcpOAuthToken`
+  - removed: `GetMcpOAuthTokens`
+  - removed: `ListSandMcpTools`
+  - removed: `PreviewTeamMcpTools`
+  - removed: `ExecuteSandMcpTool`
+  - removed: `ReadSandMcpResource`
+  - removed: `ClassifySandAutoReview`
+  - removed: `RecordSandAuditEvents`
+  - removed: `McpOAuthRefreshLockBegin`
+  - removed: `McpOAuthRefreshLockRelease`
+  - removed: `DeleteMcpOAuthToken`
+  - removed: `ValidateMcpOAuthTokens`
+  - removed: `CheckHttpMcpStatus`
+  - removed: `StoreMcpOAuthPendingState`
+  - removed: `GetMcpOAuthPendingState`
+  - removed: `RenameMcpOAuthAccount`
+  - removed: `DeleteMcpOAuthAccount`
+  - removed: `CompleteMcpOAuth`
+  - removed: `HandOffMcpOAuthCode`
+  - removed: `GetPluginMcpConfig`
+  - removed: `BatchGetPluginMcpConfig`
+  - removed: `AddMcpServersFromPlugin`
+  - removed: `MoveUserMcpServerToTeam`
+  - removed: `GetTeamMcpPlacementDefault`
+  - removed: `UpdateTeamMcpPlacementDefault`
+  - removed: `MigrateTeamMcpServersToDefaultMarketplace`
+  - removed: `ProbeMcpUrl`
+  - removed: `GetMcpBackendAccessToken`
+  - removed: `CreateTeamWithFreeTrial`
+  - removed: `CreateTeamWithOrg`
+  - removed: `CreateTeamWithSignedContractOrg`
+  - removed: `GetTeamHasValidPaymentMethod`
+  - removed: `GetTeamPrivacyModeForced`
+  - removed: `GetTeamXaiDataRetention`
+  - removed: `SwitchTeamPrivacyMode`
+  - removed: `GetFastRequests`
+  - removed: `GetDownloadLink`
+  - removed: `GetCliDownloadUrl`
+  - removed: `GetSsoConfigurationLinks`
+  - removed: `GetScimConfigurationLinks`
+  - removed: `SetAdminOnlyUsagePricing`
+  - removed: `GetYearlyUpgradeEligibility`
+  - removed: `UpgradeToYearly`
+  - removed: `GetEnterpriseCTAEligibility`
+  - removed: `GetUsageBasedPremiumRequests`
+  - removed: `SetUsageBasedPremiumRequests`
+  - removed: `GetReferrals`
+  - removed: `GetReferralCodes`
+  - removed: `CreateP2PReferralLink`
+  - removed: `GetP2PReferralStatus`
+  - removed: `SendP2PReferralInvites`
+  - removed: `GetP2PReferralHistory`
+  - removed: `CheckReferralAllowlist`
+  - removed: `CheckReferralCode`
+  - removed: `RedeemGiftCode`
+  - removed: `GetGiftCodeInfo`
+  - removed: `GetEventCodeInfo`
+  - removed: `RedeemEventCode`
+  - removed: `GetTeamRepos`
+  - removed: `GetTeamReposOrEmptyIfNotInTeam`
+  - removed: `GetTeamRules`
+  - removed: `CreateTeamRule`
+  - removed: `UpdateTeamRule`
+  - removed: `DeleteTeamRule`
+  - removed: `GetTeamGroupRules`
+  - removed: `CreateTeamGroupRule`
+  - removed: `UpdateTeamGroupRule`
+  - removed: `DeleteTeamGroupRule`
+  - removed: `GetTeamHooks`
+  - removed: `CreateTeamHook`
+  - removed: `UpdateTeamHook`
+  - removed: `DeleteTeamHook`
+  - removed: `GetTeamCommands`
+  - removed: `CreateTeamCommand`
+  - removed: `UpdateTeamCommand`
+  - removed: `DeleteTeamCommand`
+  - removed: `GetGlobalCommands`
+  - removed: `GetRepoSlashCommands`
+  - removed: `GetBackgroundComposerSlashCommands`
+  - removed: `GetCloudAgentPluginsSnapshot`
+  - removed: `GetBugbotTeamRules`
+  - removed: `CreateBugbotTeamRule`
+  - removed: `UpdateBugbotTeamRule`
+  - removed: `DeleteBugbotTeamRule`
+  - removed: `GetBugbotLearnedRules`
+  - removed: `UpdateBugbotLearnedRule`
+  - removed: `DeleteBugbotLearnedRule`
+  - removed: `CreateBugbotManualRepositoryRule`
+  - removed: `GetBugbotManualRepositoryRules`
+  - removed: `UpdateBugbotManualRepositoryRule`
+  - removed: `DeleteBugbotManualRepositoryRule`
+  - removed: `RunDiamondToBugbotMigration`
+  - removed: `GetBugbotRuleAnalytics`
+  - removed: `GetBugbotRuleById`
+  - removed: `CreateTeamRepo`
+  - removed: `DeleteTeamRepo`
+  - removed: `AddRepoPattern`
+  - removed: `RemoveRepoPattern`
+  - removed: `GetTeamAdminSettings`
+  - removed: `GetTeamAdminSettingsOrEmptyIfNotInTeam`
+  - removed: `GetBaseTeamAdminSettings`
+  - removed: `GetTeamOriginDisabled`
+  - removed: `ListUnlistedMemberServers`
+  - removed: `UpdateTeamAdminSettings`
+  - removed: `GetCloudAgentStartupScript`
+  - removed: `UpdateCloudAgentStartupScript`
+  - removed: `GetTeamCustomerTelemetryDestinations`
+  - removed: `CreateTeamCustomerTelemetryDestination`
+  - removed: `UpdateTeamCustomerTelemetryDestination`
+  - removed: `DeleteTeamCustomerTelemetryDestination`
+  - removed: `TestTeamCustomerTelemetryDestinationConnection`
+  - removed: `GetTeamCustomerTelemetryDestinationHealth`
+  - removed: `GetTeamCustomerTelemetryContentExportOptIn`
+  - removed: `UpdateTeamCustomerTelemetryContentExportOptIn`
+  - removed: `GetTeamInferenceHookConfig`
+  - removed: `UpdateTeamInferenceHookConfig`
+  - removed: `RotateTeamInferenceHookSigningSecret`
+  - removed: `GetTeamInferenceHookHealth`
+  - removed: `ResetTeamInferenceHookBreaker`
+  - removed: `GetTeamGrokBotIdpConnection`
+  - removed: `UpdateTeamGrokBotIdpConnection`
+  - removed: `DeleteTeamGrokBotIdpConnection`
+  - removed: `GenerateTeamGrokBotXaaSetupLink`
+  - removed: `GetTeamGrokBotScimDirectory`
+  - removed: `EnableTeamGrokBotScimDirectory`
+  - removed: `DisableTeamGrokBotScimDirectory`
+  - removed: `CreateTeamGrokBotScimToken`
+  - removed: `RevokeTeamGrokBotScimToken`
+  - removed: `UpdateTeamGrokBotScimIpAllowlist`
+  - removed: `ListTeamGrokBotScimBots`
+  - removed: `DeleteTeamGrokBotScimBot`
+  - removed: `GetTeamGrokBotScimIdpIdentity`
+  - removed: `GetTeamGrokBotScimIdJagActivity`
+  - removed: `UpdateTeamGrokBotScimIdpIdentity`
+  - removed: `GenerateTeamGrokBotScimIdpSigningKey`
+  - removed: `SetTeamGrokBotScimBotPasskeyProvisioning`
+  - removed: `DisableTeamGrokBotScimBotPasskeyProvisioning`
+  - removed: `CheckTeamGrokBotScimBotPasskeySetup`
+  - removed: `DeleteTeamGrokBotScimIdpIdentity`
+  - removed: `SetTeamGrokBotScimOktaProvisioningApp`
+  - removed: `DisconnectTeamGrokBotScimOktaProvisioningApp`
+  - removed: `CreateTeamGrokBotScimOktaBot`
+  - removed: `GetTeamGrokBotIdentityBotCreatorGroups`
+  - removed: `SetTeamGrokBotIdentityBotCreatorGroups`
+  - removed: `GetTeamLlmGatewayCredentialStatus`
+  - removed: `SetTeamLlmGatewayCredential`
+  - removed: `ReplaceTeamLlmGatewayCredential`
+  - removed: `ClearTeamLlmGatewayCredential`
+  - removed: `UpdateTeamLlmGatewayModelDiscovery`
+  - removed: `UpdateTeamLlmGatewayProviderEndpoints`
+  - removed: `SetTeamNoZdrModelConsent`
+  - removed: `SetOrganizationNoZdrModelConsent`
+  - removed: `GetOrganizationPrivateInferencePolicy`
+  - removed: `UpdateOrganizationPrivateInferencePolicy`
+  - removed: `GetOrganizationPrivateInferenceTeamGroups`
+  - removed: `GetTeamPrivateInferencePolicy`
+  - removed: `UpdateTeamPrivateInferencePolicy`
+  - removed: `EnrollEveryoneInPrivateInferenceInternal`
+  - removed: `GetOrganizationOnDemandSpendDisabled`
+  - removed: `SetOrganizationOnDemandSpendDisabled`
+  - removed: `GetOrganizationCreditRequestButtonHidden`
+  - removed: `SetOrganizationCreditRequestButtonHidden`
+  - removed: `GetOrganizationSsoJitAutoEnrollment`
+  - removed: `SetOrganizationSsoJitAutoEnrollment`
+  - removed: `GetTeamSsoJitAutoEnrollment`
+  - removed: `SetTeamSsoJitAutoEnrollment`
+  - removed: `GetTeamXAccountLinking`
+  - removed: `SetTeamXAccountLinking`
+  - removed: `GetTeamGrokApiKeyAdminsOnly`
+  - removed: `SetTeamGrokApiKeyAdminsOnly`
+  - removed: `GetOrganizationRemoteControlSettings`
+  - removed: `UpdateOrganizationRemoteControlSettings`
+  - removed: `GetOrganizationSlackManagedWorkspaces`
+  - removed: `UpdateOrganizationSlackManagedWorkspaces`
+  - removed: `GetOrganizationSlackInboundInstallPolicy`
+  - removed: `UpdateOrganizationSlackInboundInstallPolicy`
+  - removed: `GetOrganizationSlackMcpWorkspaceOwnership`
+  - removed: `UpdateOrganizationSlackMcpWorkspaceOwnership`
+  - removed: `GetOrganizationGrokBotWallSnapshotControls`
+  - removed: `UpdateOrganizationGrokBotWallSnapshotControls`
+  - removed: `GetOrganizationGrokBotChannelControls`
+  - removed: `UpdateOrganizationGrokBotChannelControls`
+  - removed: `GetOrganizationGoogleDriveBlockedSharedDrives`
+  - removed: `UpdateOrganizationGoogleDriveBlockedSharedDrives`
+  - removed: `GetOrganizationConnectorAccountOwnership`
+  - removed: `UpdateOrganizationConnectorAccountOwnership`
+  - removed: `GetTeamRemoteControlSettings`
+  - removed: `UpdateTeamRemoteControlSettings`
+  - removed: `ListOrganizationRemoteControlDevices`
+  - removed: `RevokeOrganizationRemoteControlDevice`
+  - removed: `ListTeamRemoteControlDevices`
+  - removed: `RevokeTeamRemoteControlDevice`
+  - removed: `SetUserNoZdrModelConsent`
+  - removed: `GetNoZdrModelConsentStatus`
+  - removed: `UpdateTeamInviteLinkTTLSetting`
+  - removed: `UpdateTeamMemberInviteSetting`
+  - removed: `UpdateTeamInviteLinkJoinApprovalSetting`
+  - removed: `UpdateTeamPersonalApiKeyCreationSetting`
+  - removed: `UpdateTeamVoiceChatSetting`
+  - removed: `UpdateTeamUsageLimitRequestControls`
+  - removed: `UpdateTeamDefaultMemberBillingTier`
+  - removed: `UpdateTeamSandOnboardingCompleted`
+  - removed: `UpdateTeamSandSetupChecklistItem`
+  - removed: `GetTeamGrokBotEligibleUserIds`
+  - removed: `GetTeamGrokBotOwnerUserIds`
+  - removed: `SendTeamSandOnboardingInvites`
+  - removed: `GetProtectedGitScopes`
+  - removed: `CreateProtectedGitScope`
+  - removed: `DeleteProtectedGitScope`
+  - removed: `CreateTeamFreeTrialCode`
+  - removed: `CreateTeamFreeTrialCodeInternal`
+  - removed: `SetTrialSpendLimitOverrideInternal`
+  - removed: `GetTrialSpendLimitInternal`
+  - removed: `GetOrganizationEnterpriseTrialExtendContextInternal`
+  - removed: `ApplyOrganizationEnterpriseTrialEndInternal`
+  - removed: `GetTeamUnifiedStatusInternal`
+  - removed: `StartUnifiedTeamTrialInternal`
+  - removed: `ExtendUnifiedTeamTrialInternal`
+  - removed: `EndUnifiedTeamTrialInternal`
+  - removed: `ConvertUnifiedTeamTrialInternal`
+  - removed: `GetUnifiedTeamTrialInternal`
+  - removed: `GetEnterpriseGrokBotTeamTrialInternal`
+  - removed: `SetEnterpriseGrokBotTeamTrialExpirationInternal`
+  - removed: `StartEnterpriseGrokBotTeamTrialInternal`
+  - removed: `GetTeamEnterpriseStatusInternal`
+  - removed: `GetXaiUserUsageSnapshot`
+  - removed: `GetXaiUserPrepaidBilling`
+  - removed: `SetXaiUserPrepaidAutoTopUp`
+  - removed: `GetXaiCommerceBearerToken`
+  - removed: `GetTeamOffboardingConfigInternal`
+  - removed: `UpdateTeamOffboardingConfigInternal`
+  - removed: `CreateTeamCreditGrantInternal`
+  - removed: `ListTeamCreditGrantsInternal`
+  - removed: `CreateTeamsTrialV2ReferralCode`
+  - removed: `GetTeamAnalytics`
+  - removed: `GetUserAnalytics`
+  - removed: `GetTeamRawData`
+  - removed: `GetClientUsageData`
+  - removed: `GetCurrentPeriodUsage`
+  - removed: `UseSandBankedReset`
+  - removed: `ListSandBankedResets`
+  - removed: `GetSandUsageStatus`
+  - removed: `GetSandUpgradeOffer`
+  - removed: `GetSandCurrentUsageEvent`
+  - removed: `GetGrokBotUsageBreakdown`
+  - removed: `GetSandEnterpriseSpendLimit`
+  - removed: `RequestSandSeatTierUpgrade`
+  - removed: `ListBankedUsageResets`
+  - removed: `RedeemTeamBankedUsageReset`
+  - removed: `RedeemUserBankedUsageReset`
+  - removed: `StartSandTrial`
+  - removed: `ClaimSandTrialWithDeviceAttestation`
+  - removed: `ResetSandTrialDeviceAttestation`
+  - removed: `IsEligibleForSandTrial`
+  - removed: `GetSandTrialClaimStatus`
+  - removed: `CancelSandTrial`
+  - removed: `GetSandAccessStatus`
+  - removed: `ShouldShowGrokBotTrainingOptInPopup`
+  - removed: `MarkGrokBotTrainingOptInPromptSeen`
+  - removed: `GetSandMarketingIdentity`
+  - removed: `GetBonfireStatus`
+  - removed: `CreateBonfireInvite`
+  - removed: `SendBonfireInvite`
+  - removed: `RegisterSandMachine`
+  - removed: `ListSandMachines`
+  - removed: `UpdateSandMachineLabel`
+  - removed: `UpdateSandMachineLocalToolPermission`
+  - removed: `GetSandMachineMessagesEnabled`
+  - removed: `UpdateSandMachineMessagesEnabled`
+  - removed: `RetrySandMessagesPermission`
+  - removed: `RemoveSandMachine`
+  - removed: `RequestSandTeamAccess`
+  - removed: `ListPendingUserAccessRequests`
+  - removed: `GetUsageSignalsProjectionSnapshot`
+  - removed: `GetPlanInfo`
+  - removed: `VerifyAppleTransaction`
+  - removed: `VerifyGooglePlayPurchase`
+  - removed: `GetGooglePlayBillingAccountId`
+  - removed: `InventoryGooglePlayPurchaseTokens`
+  - removed: `RestoreCommerceStorePurchases`
+  - removed: `GetGrokCreditPackPurchaseAccount`
+  - removed: `ReportGrokCreditPackPurchase`
+  - removed: `InspectGooglePlaySubscriptionInternal`
+  - removed: `InspectGooglePlayTransactionsInternal`
+  - removed: `SendTestPushNotificationInternal`
+  - removed: `ListTeamInviteLinksInternal`
+  - removed: `RevokeTeamInviteLinksInternal`
+  - removed: `GetCursorReviewEntitlement`
+  - removed: `SearchOriginReviewPeople`
+  - removed: `GetOriginReviewPreferences`
+  - removed: `SetOriginReviewPreferences`
+  - removed: `GetMergeBotSettings`
+  - removed: `SetMergeBotConsent`
+  - removed: `SyncClientSettings`
+  - removed: `ListRepoLearnedRules`
+  - removed: `RemoveRepoLearnedRule`
+  - removed: `AppendRsiRecord`
+  - removed: `GetRsiRecord`
+  - removed: `ListRsiRecords`
+  - removed: `GetRsiSnapshot`
+  - removed: `OpenRsiPullRequest`
+  - removed: `GetRsiAdminStatusInternal`
+  - removed: `RunRsiLoopNowInternal`
+  - removed: `SetRsiLoopPausedInternal`
+  - removed: `GetUsageLimitPolicyStatus`
+  - removed: `GetUsageLimitStatusAndActiveGrants`
+  - removed: `GetCreditGrantsBalance`
+  - removed: `GetClientVisibleCreditGrants`
+  - removed: `GetTokenUsage`
+  - removed: `ValidateBedrockIamRole`
+  - removed: `GetTeamSpend`
+  - removed: `GetTeamSeatUpgradeRecommendations`
+  - removed: `GetPendingSeatTierUpgradeRequests`
+  - removed: `GetTeamSeatCapacity`
+  - removed: `StartMergedTeamSeatChange`
+  - removed: `ChangeMergedTeamSeat`
+  - removed: `GetMergedTeamSeatChanges`
+  - removed: `GetXaiTeamPlanManagement`
+  - removed: `ChangeXaiTeamPlan`
+  - removed: `ReportXaiBillingChange`
+  - removed: `GetCurrentBillingCycle`
+  - removed: `GetMonthlyBillingCycle`
+  - removed: `GetBugbotSettings`
+  - removed: `GetBugbotAnalyticsV2`
+  - removed: `GetBugBotPRAnalytics`
+  - removed: `GetGithubInstallations`
+  - removed: `GetGithubInstallationTenantGrants`
+  - removed: `GrantGithubInstallationTenant`
+  - removed: `RevokeGithubInstallationTenant`
+  - removed: `GetBitbucketWorkspaceCoverage`
+  - removed: `GetBugbotSuggestedRepos`
+  - removed: `GetSecurityAgentSuggestedRepos`
+  - removed: `GetScmConnectionStatus`
+  - removed: `GetGithubRepoAccessStatus`
+  - removed: `GetScmConnectionStatuses`
+  - removed: `GetTeamPopularScmProvider`
+  - removed: `GetInstallationRepos`
+  - removed: `FetchAllInstallationRepos`
+  - removed: `GetInstallationGithubUsers`
+  - removed: `GetUserAdminOrganizations`
+  - removed: `GetTeamGithubUsers`
+  - removed: `AddGithubUsersToTeam`
+  - removed: `ResolveGithubIdentities`
+  - removed: `GetUserPullRequests`
+  - removed: `GetUserReviewRequests`
+  - removed: `GetPullRequestForBranch`
+  - removed: `UpdateGithubRepoSettings`
+  - removed: `UpdateGithubInstallationSettings`
+  - removed: `UpdateAllGithubRepoSettings`
+  - removed: `UpdateGithubInstallationTeamScope`
+  - removed: `UpdateSelfGithubAllowlist`
+  - removed: `GetTeamBugbotSettings`
+  - removed: `UpdateTeamBugbotSettings`
+  - removed: `MigrateTeamBugbotToUsageBasedBilling`
+  - removed: `GetBugbotMergedPrScanSummary`
+  - removed: `GetBugbotMode`
+  - removed: `UpdateBugbotMode`
+  - removed: `GetBugBotProUserMode`
+  - removed: `UpdateBugBotProUserMode`
+  - removed: `GetBugbotUserSettings`
+  - removed: `UpdateBugbotUserSettings`
+  - removed: `GetBugBotProUserSettings`
+  - removed: `UpdateBugBotProUserSettings`
+  - removed: `MigrateBugBotProUserToUsageBasedBilling`
+  - removed: `GetGlassEarlyPreviewEnrollment`
+  - removed: `RecordBugbotDeeplinkEvent`
+  - removed: `RevokeBugBotLicenses`
+  - removed: `RevokeUserBugbotLicense`
+  - removed: `StartBugbotBackfillLearning`
+  - removed: `GetBugbotBackfillStatus`
+  - removed: `SetSlackAuth`
+  - removed: `GetSlackTeamSettings`
+  - removed: `UpdateSlackTeamSettings`
+  - removed: `GetSlackSettings`
+  - removed: `GetDeploymentIntegrationAvailability`
+  - removed: `GetSlackModelOptions`
+  - removed: `GetSlackInstallUrl`
+  - removed: `GetSlackInstallUrlPublic`
+  - removed: `GetSlackInstallUrlPublicWithUserScopes`
+  - removed: `GetFilteredUsageEvents`
+  - removed: `GetAggregatedUsageEvents`
+  - removed: `GetAuditLogs`
+  - removed: `GetOrganizationAuditLogs`
+  - removed: `ListTeamDataExports`
+  - removed: `CreateTeamDataExportDownloadUrl`
+  - removed: `GetUserPrivacyMode`
+  - removed: `SetUserPrivacyMode`
+  - removed: `WebAcknowledgeGracePeriodDisclaimer`
+  - removed: `SkipPrivacyModeGracePeriod`
+  - removed: `UpdateTeamPrivacyModeMigrationOptOut`
+  - removed: `ShareConversation`
+  - removed: `GetSharedConversation`
+  - removed: `GetPublicSharedConversation`
+  - removed: `ListSharedConversations`
+  - removed: `DeleteSharedConversation`
+  - removed: `UpdateSharedConversationVisibility`
+  - removed: `ShareCanvas`
+  - removed: `GetSharedCanvas`
+  - removed: `GetPublicSharedCanvas`
+  - removed: `ListSharedCanvases`
+  - removed: `DeleteSharedCanvas`
+  - removed: `LookupSharedCanvasByKey`
+  - removed: `ListUserCanvases`
+  - removed: `GetCanvasMetadata`
+  - removed: `GetCanvasPayload`
+  - removed: `ResolvePageAddress`
+  - removed: `RefreshCanvasSources`
+  - removed: `RunCanvasConnectorAction`
+  - removed: `GetCanvasPageBrand`
+  - removed: `GetDocumentPayload`
+  - removed: `SetCanvasVisibility`
+  - removed: `GetCanvasShareAccess`
+  - removed: `UpdateCanvasShareAccess`
+  - removed: `SetPageAddress`
+  - removed: `DeleteCanvas`
+  - removed: `RenameCanvas`
+  - removed: `GetTeamSharedConversationSettings`
+  - removed: `UpdateTeamSharedConversationSettings`
+  - removed: `GetTeamSharedCanvasSettings`
+  - removed: `UpdateTeamSharedCanvasSettings`
+  - removed: `GetTeamProjectsSettings`
+  - removed: `UpdateTeamProjectsSettings`
+  - removed: `GetTeamAppsSettings`
+  - removed: `UpdateTeamAppsSettings`
+  - removed: `GetTeamAppsReviewRules`
+  - removed: `ListTeamAppsReviewRulesVersions`
+  - removed: `GetTeamAppsReviewRulesVersion`
+  - removed: `SaveTeamAppsReviewRules`
+  - removed: `ActivateTeamAppsReviewRulesVersion`
+  - removed: `GetTeamPublicProfileSettings`
+  - removed: `UpdateTeamPublicProfileSettings`
+  - removed: `GetTeamSandShareBotExportSettings`
+  - removed: `UpdateTeamSandShareBotExportSettings`
+  - removed: `UpdateTeamGrokBotCapabilities`
+  - removed: `GetTeamGrokBotConnectorAudiences`
+  - removed: `UpdateTeamGrokBotConnectorAudience`
+  - removed: `GetTeamGrokBotPagesConnectorRules`
+  - removed: `UpdateTeamGrokBotPagesConnectorRule`
+  - removed: `GetTeamDataRetentionPolicy`
+  - removed: `UpdateTeamDataRetentionPolicy`
+  - removed: `GetTeamGrokBotSlackWorkspaceAccess`
+  - removed: `SetTeamGrokBotSlackWorkspaceAccess`
+  - removed: `ListTeamGrokBotDefaultAgents`
+  - removed: `SetTeamGrokBotDefaultAudience`
+  - removed: `SetTeamGrokBotAgentTeamApproved`
+  - removed: `SetTeamGrokBotAgentBilling`
+  - removed: `ListTeamGrokBotAgentAccess`
+  - removed: `SetTeamGrokBotAgentAccess`
+  - removed: `ListTeamGrokBotAccessTeams`
+  - removed: `ListTeamGrokBotAttributes`
+  - removed: `CreateTeamGrokBotAttribute`
+  - removed: `RenameTeamGrokBotAttribute`
+  - removed: `DeleteTeamGrokBotAttribute`
+  - removed: `ListTeamGrokBotAgentsWithAttribute`
+  - removed: `ListTeamGrokBotAgentAttributes`
+  - removed: `AddTeamGrokBotAgentAttribute`
+  - removed: `RemoveTeamGrokBotAgentAttribute`
+  - removed: `ListOrganizationGrokBotAgentsWithAttribute`
+  - removed: `RemoveOrganizationGrokBotAgentAttribute`
+  - removed: `ListOrganizationGrokBotAttributeAccessRules`
+  - removed: `SetOrganizationGrokBotAttributeAccessRule`
+  - removed: `DeleteOrganizationGrokBotAttributeAccessRule`
+  - removed: `ListOrganizationGrokBotAttributeWallRules`
+  - removed: `SetOrganizationGrokBotAttributeWallRule`
+  - removed: `DeleteOrganizationGrokBotAttributeWallRule`
+  - removed: `PreviewTeamGrokBotAgentTransfer`
+  - removed: `TransferTeamGrokBotAgents`
+  - removed: `GetTeamGrokBotAgentTransfers`
+  - removed: `ListTeamGrokBotTransferDestinations`
+  - removed: `StartTeamGrokBotOwnershipTransfer`
+  - removed: `GetTeamSmartAutoSettings`
+  - removed: `UpdateTeamSmartAutoSettings`
+  - removed: `GetTeamPromptCachingSettings`
+  - removed: `UpdateTeamPromptCachingSettings`
+  - removed: `ResetTeamAgentRunModeToAutoReview`
+  - removed: `GetUserSmartAutoSettings`
+  - removed: `UpdateUserSmartAutoSettings`
+  - removed: `GetTeamBackgroundAgentSettings`
+  - removed: `GetTeamGrokBotPublishedWorkerImage`
+  - removed: `UpdateTeamBackgroundAgentSettings`
+  - removed: `ListTeamGrokBotCustomerHostedWorkers`
+  - removed: `ListTeamGrokBotCustomerHostedComputersInUse`
+  - removed: `ReleaseTeamGrokBotCustomerHostedComputer`
+  - removed: `RevokeTeamGrokBotCustomerHostedComputerSessions`
+  - removed: `MoveTeamGrokBotComputerOffCloud`
+  - removed: `ResolvePrCreationForge`
+  - removed: `GetRepoSourcePreference`
+  - removed: `UpdateUserRepoSourcePreference`
+  - removed: `UpdateTeamRepoSourcePreference`
+  - removed: `RevokeTeamInviteLink`
+  - removed: `ListTeamInviteLinks`
+  - removed: `ListTeamPendingInvites`
+  - removed: `RevokeTeamPendingInvite`
+  - removed: `ResendTeamPendingInvite`
+  - removed: `ListTeamJoinRequests`
+  - removed: `ApproveTeamJoinRequest`
+  - removed: `DenyTeamJoinRequest`
+  - removed: `UpdateUserName`
+  - removed: `UploadUserProfilePicture`
+  - removed: `UpdateUserProfilePicture`
+  - removed: `ListInvoices`
+  - removed: `ListUnifiedInvoices`
+  - removed: `GetComplatCreditBalance`
+  - removed: `ListBlockingCheckoutInvoices`
+  - removed: `ListPayableTeamInvoices`
+  - removed: `ListUnpaidUsageInvoices`
+  - removed: `GetRemainingRefunds`
+  - removed: `GetServiceAccountSpendLimit`
+  - removed: `SetServiceAccountSpendLimit`
+  - removed: `SetServiceAccountBudget`
+  - removed: `AddServiceAccountsToBudget`
+  - removed: `ListBudgetEligibleServiceAccounts`
+  - removed: `GetTeamGrokBotAgentSpend`
+  - removed: `ListServiceAccountBudgets`
+  - removed: `GetServiceAccountBudget`
+  - removed: `CreateServiceAccountBudget`
+  - removed: `UpdateServiceAccountBudget`
+  - removed: `ArchiveServiceAccountBudget`
+  - removed: `SetUserHardLimit`
+  - removed: `SetUserMonthlyLimit`
+  - removed: `ToggleMarketingEmailOpt`
+  - removed: `GetMarketingEmailOpt`
+  - removed: `GetGlobalLeaderboardOptIn`
+  - removed: `SetGlobalLeaderboardOptIn`
+  - removed: `CreateTeamApiKey`
+  - removed: `RevokeTeamApiKey`
+  - removed: `ListTeamApiKeys`
+  - removed: `ListGrokApiKeys`
+  - removed: `GetPersonalGrokApiKeyTeam`
+  - removed: `ListGrokApiKeyAclOptions`
+  - removed: `ListGrokModels`
+  - removed: `ListGrokBatches`
+  - removed: `GetGrokBatch`
+  - removed: `ListGrokBatchRequests`
+  - removed: `GetGrokBatchRequestResult`
+  - removed: `CreateGrokBatch`
+  - removed: `CancelGrokBatch`
+  - removed: `ListGrokBuiltInVoices`
+  - removed: `ListGrokCustomVoices`
+  - removed: `UpdateGrokCustomVoice`
+  - removed: `DeleteGrokCustomVoice`
+  - removed: `GetGrokVoiceCloningAccess`
+  - removed: `GetGrokVoiceClonePassphrase`
+  - removed: `CloneGrokCustomVoice`
+  - removed: `ListGrokFiles`
+  - removed: `GetGrokFile`
+  - removed: `UpdateGrokFile`
+  - removed: `DeleteGrokFile`
+  - removed: `CreateGrokFilePublicUrl`
+  - removed: `RevokeGrokFilePublicUrl`
+  - removed: `ListGrokCollections`
+  - removed: `GetGrokCollection`
+  - removed: `CreateGrokCollection`
+  - removed: `UpdateGrokCollection`
+  - removed: `DeleteGrokCollection`
+  - removed: `CloneGrokCollection`
+  - removed: `GenerateGrokCollectionDescription`
+  - removed: `ListRelatedGrokCollections`
+  - removed: `ListGrokCollectionEmbeddingModels`
+  - removed: `ListGrokCollectionDocuments`
+  - removed: `BatchGetGrokCollectionDocuments`
+  - removed: `AddGrokCollectionDocument`
+  - removed: `UpdateGrokCollectionDocument`
+  - removed: `RemoveGrokCollectionDocument`
+  - removed: `ReindexGrokCollectionDocument`
+  - removed: `GetGrokApiKeyAccess`
+  - removed: `GetGrokTeamWatermarking`
+  - removed: `SetGrokTeamWatermarking`
+  - removed: `GetGrokTeamZdr`
+  - removed: `SetGrokTeamZdr`
+  - removed: `GetGrokApiKeyPropagation`
+  - removed: `CreateGrokApiKey`
+  - removed: `DeleteGrokApiKey`
+  - removed: `UpdateGrokApiKey`
+  - removed: `SetGrokApiKeyAcls`
+  - removed: `RotateGrokApiKey`
+  - removed: `GetGrokAdminFeatureControls`
+  - removed: `UpdateGrokAdminFeatureControls`
+  - removed: `GetGrokUserDataControls`
+  - removed: `UpdateGrokUserDataControls`
+  - removed: `ListGrokRequestLogs`
+  - removed: `ListGrokRequestLogBodies`
+  - removed: `ListGrokVoiceConversations`
+  - removed: `GetGrokAdminTeamSettings`
+  - removed: `UpdateGrokAdminTeamSettings`
+  - removed: `GetGrokAdminOrganizationControls`
+  - removed: `UpdateGrokAdminOrganizationControls`
+  - removed: `ListGrokAdminGuardrails`
+  - removed: `GetGrokAdminGuardrail`
+  - removed: `CreateGrokAdminGuardrail`
+  - removed: `UpdateGrokAdminGuardrail`
+  - removed: `RemoveGrokAdminGuardrail`
+  - removed: `SetGrokAdminGuardrailActive`
+  - removed: `DeactivateGrokAdminGuardrail`
+  - removed: `GetGrokAdminBlockedUrls`
+  - removed: `UploadGrokAdminBlockedUrls`
+  - removed: `DeleteGrokAdminBlockedUrls`
+  - removed: `ListGrokAdminOnboardingPrompts`
+  - removed: `CreateGrokAdminOnboardingPrompt`
+  - removed: `UpdateGrokAdminOnboardingPrompt`
+  - removed: `DeleteGrokAdminOnboardingPrompt`
+  - removed: `ListXaiManagementApiKeys`
+  - removed: `CreateXaiManagementApiKey`
+  - removed: `UpdateXaiManagementApiKey`
+  - removed: `DeleteXaiManagementApiKey`
+  - removed: `ListXaiManagementApiKeyEndpointAcls`
+  - removed: `CreateOrganizationApiKey`
+  - removed: `RevokeOrganizationApiKey`
+  - removed: `ListOrganizationApiKeys`
+  - removed: `CreateAutomationWebhookApiKey`
+  - removed: `CreateTeamServiceAccount`
+  - removed: `CreateAutomationServiceAccount`
+  - removed: `ListTeamServiceAccounts`
+  - removed: `ListServiceAccountAutomations`
+  - removed: `DeleteTeamServiceAccount`
+  - removed: `ArchiveTeamServiceAccount`
+  - removed: `UpdateTeamServiceAccount`
+  - removed: `SuspendTeamServiceAccount`
+  - removed: `ResumeTeamServiceAccount`
+  - removed: `RotateServiceAccountApiKey`
+  - removed: `GetTeamRepositoriesForServiceAccountScope`
+  - removed: `UpdateServiceAccountRepoScope`
+  - removed: `ListServiceAccountBudgetParties`
+  - removed: `AddServiceAccountBudgetParties`
+  - removed: `RemoveServiceAccountBudgetParty`
+  - removed: `StartStepUp`
+  - removed: `GetStepUpStatus`
+  - removed: `DescribeStepUpLink`
+  - removed: `ConfirmStepUpLink`
+  - removed: `CreateUserApiKey`
+  - removed: `RevokeUserApiKey`
+  - removed: `ListUserApiKeys`
+  - removed: `ListMemberPersonalApiKeys`
+  - removed: `RevokeMemberPersonalApiKeys`
+  - removed: `BulkRevokeMemberPersonalApiKeys`
+  - removed: `SearchApiKeys`
+  - removed: `ListTeamCredentialsFromFormerMembers`
+  - removed: `StaffSearchApiKeys`
+  - removed: `StaffRevokeApiKey`
+  - removed: `StaffSuspendServiceAccount`
+  - removed: `StaffResumeServiceAccount`
+  - removed: `StaffArchiveServiceAccount`
+  - removed: `StaffDeleteServiceAccount`
+  - removed: `StaffListOwnerApiKeys`
+  - removed: `StaffListServiceAccountApiKeys`
+  - removed: `ListTeamMemberSessions`
+  - removed: `RevokeTeamMemberSession`
+  - removed: `ListOrganizationMemberSessions`
+  - removed: `RevokeOrganizationMemberSession`
+  - removed: `SignOutEverywhere`
+  - removed: `CreateServiceToken`
+  - removed: `ListServiceTokens`
+  - removed: `ListCursorApiKeys`
+  - removed: `UpdateServiceTokenPermissions`
+  - removed: `RevokeServiceToken`
+  - removed: `RotateServiceToken`
+  - removed: `ListOAuthApplications`
+  - removed: `CreateOAuthApplication`
+  - removed: `UpdateOAuthApplication`
+  - removed: `RotateOAuthApplicationSecret`
+  - removed: `SetOAuthApplicationEnabled`
+  - removed: `DeleteOAuthApplication`
+  - removed: `UploadOAuthApplicationLogo`
+  - removed: `ListTrustedIssuers`
+  - removed: `GetAuthApplicationsOwnerGate`
+  - removed: `CreateTrustedIssuer`
+  - removed: `UpdateTrustedIssuer`
+  - removed: `SetTrustedIssuerEnabled`
+  - removed: `RevokeTrustedIssuer`
+  - removed: `RegisterTrustedIssuerPublicKey`
+  - removed: `RevokeTrustedIssuerPublicKey`
+  - removed: `RevokeTrustedIssuerGrants`
+  - removed: `GetOAuthAuthorizationRequest`
+  - removed: `ApproveOAuthAuthorizationRequest`
+  - removed: `GetGrokBotAddBotsPage`
+  - removed: `AddGrokBotsToApplication`
+  - removed: `ListAuthorizedApplications`
+  - removed: `RevokeAuthorizedApplication`
+  - removed: `ConfirmGithubInstallation`
+  - removed: `UpdateTeamName`
+  - removed: `UploadTeamIcon`
+  - removed: `UpdateTeamIcon`
+  - removed: `UpdateTeamDashboardAnalyticsSetting`
+  - removed: `UpdateTeamOriginSetting`
+  - removed: `UpdateTeamScimRequireUserDirectorySetting`
+  - removed: `GetTeamScimRequireUserDirectoryPreview`
+  - removed: `GetEffectiveUserAgentStoreSkillsSettings`
+  - removed: `UpdateUserAgentStoreSkillsSettings`
+  - removed: `GetSlackUserSettings`
+  - removed: `UpdateSlackUserSettings`
+  - removed: `SetSlackCursorTeam`
+  - removed: `GetSlackRepoRoutingRules`
+  - removed: `CreateSlackRepoRoutingRule`
+  - removed: `UpdateSlackRepoRoutingRule`
+  - removed: `DeleteSlackRepoRoutingRule`
+  - removed: `GetSlackDefaultWorkerRules`
+  - removed: `SetSlackDefaultWorkerRule`
+  - removed: `DeleteSlackDefaultWorkerRule`
+  - removed: `IsOnNewPricing`
+  - removed: `GetLinearAuthUrl`
+  - removed: `ConnectLinearCallback`
+  - removed: `GetMicrosoftTeamsLinkContext`
+  - removed: `SetMicrosoftTeamsAuth`
+  - removed: `GetLinearStatus`
+  - removed: `DisconnectLinear`
+  - removed: `GetLinearTeams`
+  - removed: `GetLinearSettings`
+  - removed: `UpdateLinearTeamSetting`
+  - removed: `UpdateLinearProjectSetting`
+  - removed: `GetLinearIssues`
+  - removed: `BatchGetLinearIssueSummaries`
+  - removed: `GetXaiTeamLinkStatus`
+  - removed: `UnlinkXaiTeam`
+  - removed: `GetXaiCursorTeamMergeStatus`
+  - removed: `GetXaiCursorTeamMembershipPreview`
+  - removed: `UpdateXaiCursorTeamMemberRoles`
+  - removed: `StartXaiCursorTeamMerge`
+  - removed: `GetXaiCursorTeamMergeGrokTeams`
+  - removed: `SelectXaiCursorTeamMergeGrokTeam`
+  - removed: `ConfirmXaiCursorTeamMerge`
+  - removed: `PrepareXaiCursorTeamMergeCheckout`
+  - removed: `UnprepareXaiCursorTeamMergeCheckout`
+  - removed: `FinalizeXaiCursorTeamMergeCheckout`
+  - removed: `EnsureXaiCursorTeamForMerge`
+  - removed: `GetXaiCursorTeamMergePrepaidPreview`
+  - removed: `CancelXaiCursorTeamMergeProposal`
+  - removed: `TransferXaiCredits`
+  - removed: `GrantXaiSubscription`
+  - removed: `GetXaiCreditTransferStatus`
+  - removed: `ListXaiCreditTransfers`
+  - removed: `GetPagerDutyAuthUrl`
+  - removed: `ConnectPagerDutyCallback`
+  - removed: `GetPagerDutyStatus`
+  - removed: `GetPagerDutyServices`
+  - removed: `DisconnectPagerDuty`
+  - removed: `GetJiraInstallUrl`
+  - removed: `LinkJiraInstallation`
+  - removed: `GetJiraStatus`
+  - removed: `ListJiraInstallations`
+  - removed: `GetBitbucketForgeStatus`
+  - removed: `DisconnectJira`
+  - removed: `DisconnectBitbucketForge`
+  - removed: `GetBitbucketForgeInstallationGrants`
+  - removed: `GrantBitbucketForgeInstallation`
+  - removed: `RevokeBitbucketForgeInstallation`
+  - removed: `GetJiraProjects`
+  - removed: `GetJiraTeamSettings`
+  - removed: `UpdateJiraTeamSettings`
+  - removed: `LinkJiraUser`
+  - removed: `ListJiraUserLinks`
+  - removed: `UnlinkJiraUser`
+  - removed: `DeleteBedrockIamRole`
+  - removed: `UnlinkSlackAccess`
+  - removed: `ListSlackLinkedWorkspaces`
+  - removed: `SetSandAutomationSlackWorkspace`
+  - removed: `GetSlackLinkPreview`
+  - removed: `ListSlackConversations`
+  - removed: `ListSlackConnectedWorkspaces`
+  - removed: `ListOrganizationSlackConnectedWorkspaces`
+  - removed: `ListMicrosoftTeamsChannels`
+  - removed: `GetTeamMicrosoftTeamsStatus`
+  - removed: `GetSlackConversationsByIds`
+  - removed: `LogSlackbotAuthConversionFunnel`
+  - removed: `LogClickedConnectSlack`
+  - removed: `CheckUserApiKeyAccess`
+  - removed: `IsAllowedFreeTrialUsage`
+  - removed: `IsNextSetupRunFree`
+  - removed: `NotifyBugbotTeamAdmins`
+  - removed: `GetAdminNotificationStatus`
+  - removed: `OptOutNewPricing`
+  - removed: `SubmitFeedback`
+  - removed: `SubmitFeedbackAnon`
+  - removed: `SubmitRepositoryProtectionClaim`
+  - removed: `ActivateRepositoryProtectionInvite`
+  - removed: `GetActiveOffboardingBanner`
+  - removed: `ClientAction`
+  - removed: `ListUsageAlerts`
+  - removed: `CreateUsageAlerts`
+  - removed: `DeleteUsageAlerts`
+  - removed: `UpdateUsageAlerts`
+  - removed: `RequestIndividualLimitsOptOut`
+  - removed: `ListMarketplacePlugins`
+  - removed: `ListPublisherPublicPlugins`
+  - removed: `GetUserProfile`
+  - removed: `UpdateUserProfile`
+  - removed: `ClaimUserProfileHandle`
+  - removed: `GetPublicProfileByHandle`
+  - removed: `GetViewableProfileByHandle`
+  - removed: `GetTeamMemberProfileByHandle`
+  - removed: `GetProfileOriginContributions`
+  - removed: `GetPlugin`
+  - removed: `StartPluginMcpConnectorSignIn`
+  - removed: `CreatePlugin`
+  - removed: `UpdatePluginMcpConfig`
+  - removed: `PublishPlugin`
+  - removed: `UnpublishPlugin`
+  - removed: `ParseGitHubRepoForPlugins`
+  - removed: `ParsePluginPublisherRepoInternal`
+  - removed: `PreviewReindexPluginRepoInternal`
+  - removed: `ApplyReindexPluginRepoInternal`
+  - removed: `SetPluginLogoInternal`
+  - removed: `PreviewMigrateReindexPluginRepoInternal`
+  - removed: `ApplyMigrateReindexPluginRepoInternal`
+  - removed: `UpdateTeamMarketplaceOriginDistributionInternal`
+  - removed: `GetXaiEmailEligibilityInternal`
+  - removed: `GetUserServedPlanInternal`
+  - removed: `LookupGrokAccountsByXUserInternal`
+  - removed: `CreateSupportImpersonationSessionInternal`
+  - removed: `MintTestAccountMobileSessionsInternal`
+  - removed: `RevokeSupportImpersonationSessionsInternal`
+  - removed: `RemoveOrganizationMemberInternal`
+  - removed: `LinkOrganizationTeamToXaiInternal`
+  - removed: `ProvisionDedicatedTenantTestUserInternal`
+  - removed: `ListUserPluginInstalls`
+  - removed: `InstallUserPlugin`
+  - removed: `UpdateUserPluginInstall`
+  - removed: `UninstallUserPlugin`
+  - removed: `GetTeamPluginPopularity`
+  - removed: `RecordConnectorPolicyBlocked`
+  - removed: `GetTeamPluginPrimitiveUsage`
+  - removed: `ListTeamAvailableMarketplacePlugins`
+  - removed: `GetTeamPinnedMarketplacePlugins`
+  - removed: `UpdateTeamPinnedMarketplacePlugins`
+  - removed: `InstallTeamPlugin`
+  - removed: `UninstallTeamPlugin`
+  - removed: `GetEffectiveUserPlugins`
+  - removed: `DownloadPluginContent`
+  - removed: `ListInstalledPlugins`
+  - removed: `GetInstalledPluginDetail`
+  - removed: `ListTeamPluginsTable`
+  - removed: `ListStorefrontPlugins`
+  - removed: `ResolvePluginsByRef`
+  - removed: `ListMarketplaces`
+  - removed: `AddMarketplace`
+  - removed: `GetOrCreateDefaultTeamMarketplace`
+  - removed: `UpdateMarketplace`
+  - removed: `RemoveMarketplace`
+  - removed: `RefreshMarketplace`
+  - removed: `ReindexAndApplyTeamMarketplaceChanges`
+  - removed: `RegisterMarketplaceAndPlugins`
+  - removed: `UpdateTeamMarketplaceConfig`
+  - removed: `SetMarketplaceOriginDistribution`
+  - removed: `GetMarketplaceOriginDistributionStatus`
+  - removed: `SetTeamMarketplacePluginPolicies`
+  - removed: `CompleteSharepointOauth`
+  - removed: `GetTeamSharepointConnector`
+  - removed: `DisconnectTeamSharepoint`
+  - removed: `SetTeamSharepointAllowedSites`
+  - removed: `SetTeamMarketplacePluginPolicyVariables`
+  - removed: `SaveTeamPluginServerSettings`
+  - removed: `PreviewTeamMarketplaceMcpImpact`
+  - removed: `GetManagedSkills`
+  - removed: `GetCursorUserState`
+  - removed: `SetJobData`
+  - removed: `ListFinancialConnections`
+  - removed: `ListFinancialAccounts`
+  - removed: `DeleteFinancialConnection`
+  - removed: `StartFinancialLink`
+  - removed: `UpdateBitbucketServerInstanceOauthApp`
+  - removed: `DisconnectBitbucketServerAccount`
+  - removed: `ListDashboardApps`
+  - removed: `GetDashboardApp`
+  - removed: `ListAppReviewOverrides`
+  - removed: `DecideAppReviewOverride`
+  - removed: `RevokeAppReviewOverride`
+  - removed: `GrantAppReviewOverride`
+  - removed: `ListServiceTokenApps`
+  - removed: `SetServiceTokenApps`
+  - removed: `ListAppMemberAppsApiKeys`
+  - removed: `ListTeamAppsApiKeys`
+  - removed: `ListXaiSessions`
+  - removed: `RevokeXaiSession`
+  - removed: `ListXaiConnectedApps`
+  - removed: `RevokeXaiConnectedApp`
+  - removed: `GetXaiProfile`
+  - removed: `UpdateXaiProfileName`
+  - removed: `UploadXaiProfilePicture`
+- `aiserver.v1.HealthService`
+  - removed: `Ping`
+  - removed: `Unary`
+  - removed: `Stream`
+  - removed: `StreamSSE`
+  - removed: `StreamBidi`
+  - removed: `StreamBidiSSE`
+  - removed: `StreamBidiPoll`
+- `aiserver.v1.InferenceService`
+  - removed: `Stream`
+  - removed: `RecordAgentFollowupClassification`
+  - removed: `RecordAgentPostTurnLabeling`
+  - removed: `RunInference`
+  - removed: `RunInferenceSSE`
+  - removed: `RunInferencePoll`
+  - removed: `StartRunInferenceImagePrecaption`
+- `aiserver.v1.ConversationsService`
+  - removed: `GetCommitMetrics`
+  - removed: `GetCommitMetricsByFilePath`
+- `aiserver.v1.ClientLoggerService`
+  - removed: `GetDebuggingDataUploadUrl`
+  - removed: `LogWhenTabTurnsOff`
+- `aiserver.v1.AgentStoreService`
+  - removed: `ListAgentStores`
+  - removed: `ListAgentStoreEntries`
+  - removed: `ReadAgentStoreFile`
+  - removed: `WriteAgentStoreDocument`
+  - removed: `SetAgentStoreDocumentVisibility`
+  - removed: `MintAgentStoreToken`
+  - removed: `GetWorkerStoreMode`
+  - removed: `ListAgentStoreFiles`
+  - removed: `ListAgentStoreDirectory`
+  - removed: `CheckAgentStoreVersions`
+  - removed: `RecordAgentStoreListingVersionAudit`
+  - removed: `PresignAgentStoreReads`
+  - removed: `PresignAgentStoreWrites`
+  - removed: `CompleteAgentStoreMultipartWrites`
+  - removed: `AbortAgentStoreMultipartWrites`
+  - removed: `AcquireAgentStoreFileLock`
+  - removed: `RenewAgentStoreFileLock`
+  - removed: `ReleaseAgentStoreFileLock`
+  - removed: `GetAgentStoreFileLock`
+  - removed: `DeleteAgentStoreFiles`
+  - removed: `RmdirAgentStore`
+  - removed: `UndeleteAgentStoreFiles`
+  - removed: `ListAgentStoreTombstones`
+  - removed: `ShareAgentStore`
+  - removed: `UnshareAgentStore`
+  - removed: `ListSharedAgentStores`
+  - removed: `SeedAgentStoreFiles`
+  - removed: `DiscardSeededAgentStore`
+- `aiserver.v1.AuthService`
+  - removed: `GetEmail`
+  - removed: `GetUserMeta`
+  - removed: `EmailValid`
+  - removed: `MarkPrivacy`
+  - removed: `SwitchCmdKFraction`
+  - removed: `GetCustomerId`
+  - removed: `SetPrivacyMode`
+  - removed: `GetSessionToken`
+  - removed: `ScorePendingSignIn`
+  - removed: `ResendPendingSignInChallenge`
+  - removed: `GetPendingSignInChallengeStatus`
+  - removed: `DescribePendingSignInLink`
+  - removed: `ConfirmPendingSignInLink`
+  - removed: `CompletePendingSignIn`
+  - removed: `CheckSessionToken`
+  - removed: `CreateMobileSession`
+  - removed: `UpgradeMobileSession`
+  - removed: `RefreshMobileSession`
+  - removed: `RevokeMobileSessionFamily`
+  - removed: `ConvertMobileSessionToRefreshPair`
+  - removed: `MigrateLegacySandMobileSession`
+  - removed: `ListActiveSessions`
+  - removed: `RevokeSession`
+  - removed: `RevokeCurrentSession`
+  - removed: `ListJwtPublicKeys`
+  - removed: `IsDomainForcedToSso`
+  - removed: `ResolveViewableResource`
+- `aiserver.v1.OnboardingChecklistService`
+  - removed: `ListOnboardingChecklistItems`
+  - removed: `CompleteOnboardingChecklistItem`
+  - removed: `DismissOnboardingChecklistItem`
+- `agent.v1.AgentHostService`
+  - removed: `CreateSession`
+  - removed: `ForkSession`
+  - removed: `CreateSideChat`
+  - removed: `ListSessions`
+  - removed: `HasSession`
+  - removed: `WatchSessions`
+  - removed: `ListWorkspaces`
+  - removed: `ListCloudRepositories`
+  - removed: `ListSkills`
+  - removed: `ListHookRuns`
+  - removed: `ClearHookRuns`
+  - removed: `ListModels`
+  - removed: `ResolveModel`
+  - removed: `SendMessage`
+  - removed: `SendAction`
+  - removed: `PrewarmTurn`
+  - removed: `PrewarmRequestContext`
+  - removed: `WarmUpNetwork`
+  - removed: `PrewarmWorkspace`
+  - removed: `DeleteSession`
+  - removed: `DeleteSessions`
+  - removed: `InterruptTurn`
+  - removed: `HoldQueuedTurn`
+  - removed: `CancelQueuedTurn`
+  - removed: `ReorderQueuedTurns`
+  - removed: `EditQueuedTurn`
+  - removed: `ListQueuedTurns`
+  - removed: `RespondToInteraction`
+  - removed: `WatchSessionInteractions`
+  - removed: `WatchSessionBackgroundWork`
+  - removed: `WatchSessionTurnLifecycle`
+  - removed: `WatchTurns`
+  - removed: `AbortBackgroundWork`
+  - removed: `AbortAllBackgroundWork`
+  - removed: `WatchAgentHostSessionShellOutput`
+  - removed: `WriteAgentHostSessionShellInput`
+  - removed: `WatchAgentHostShellServedUrls`
+  - removed: `AttachSession`
+  - removed: `GetSessionBlobs`
+  - removed: `PutSessionBlobs`
+  - removed: `ReconcileSessionHistory`
+  - removed: `MigrateSessions`
+  - removed: `ReadFile`
+  - removed: `GetDaemonInfo`
+  - removed: `ShutdownDaemon`
+  - removed: `UpdateDaemonAuth`
+  - removed: `GetAccountUsage`
+  - removed: `WatchSpaceXAccessTokenRefresh`
+  - removed: `WatchDaemonReports`
+  - removed: `SetSessionTitle`
+  - removed: `GetHistoryTree`
+  - removed: `SetHistoryTreeLabel`
+  - removed: `SetSessionArchived`
+  - removed: `SetSessionPinned`
+  - removed: `SetSessionUnread`
+  - removed: `SetMessageReaction`
+  - removed: `SetSessionMemoryEnabled`
+  - removed: `SetSessionMemoryPolicy`
+  - removed: `GetSessionMemory`
+  - removed: `PauseGoal`
+  - removed: `ResumeGoal`
+  - removed: `RestoreFileCheckpoints`
+  - removed: `OpenAgentHostSurfaceChannel`
+  - removed: `NotifyAgentHostClientQuitting`
+  - removed: `RespondAgentHostSurfaceCallback`
+  - removed: `PushAgentHostSessionPermissions`
+  - removed: `ListMcpServers`
+  - removed: `UpdateMcpServer`
+  - removed: `PushAgentHostSurfaceMcpServers`
+  - removed: `PushAgentHostSurfaceHookSteps`
+  - removed: `PushAgentHostSurfaceTeamSettings`
+  - removed: `NotifyAgentHostAgentStoreSkillsChanged`
+  - removed: `NotifyAgentHostSkillsChanged`
+  - removed: `RegisterAgentHostClient`
+  - removed: `PushAgentHostManagedSkills`
+  - removed: `ConfigureCodebaseSnapshots`
+  - removed: `PushAgentHostClientSettings`
+- `aiserver.v1.ServerConfigService`
+  - removed: `GetServerConfig`
+  - removed: `ResolveNewRepoFlowBackendProbe`
+  - removed: `GetNewRepoFlowConfig`
+- `aiserver.v1.OnlineMetricsService`
+  - removed: `ReportAgentSnapshot`
+- `aiserver.v1.RepositoryService`
+  - removed: `FastRepoInitHandshake`
+  - removed: `SyncMerkleSubtree`
+  - removed: `FastUpdateFile`
+  - removed: `SearchRepositoryV2`
+  - removed: `RemoveRepositoryV2`
+  - removed: `FastRepoInitHandshakeV2`
+  - removed: `SyncMerkleSubtreeV2`
+  - removed: `FastUpdateFileV2`
+  - removed: `FastRepoSyncComplete`
+  - removed: `SemSearchFast`
+  - removed: `SemSearch`
+  - removed: `EnsureIndexCreated`
+  - removed: `GetHighLevelFolderDescription`
+  - removed: `GetEmbeddings`
+  - removed: `GetUploadLimits`
+  - removed: `GetNumFilesToSend`
+  - removed: `GetAvailableChunkingStrategies`
+  - removed: `GetLineNumberClassifications`
+  - removed: `GetCopyStatus`
+- `aiserver.v1.CodebaseSnapshotService`
+  - removed: `RegisterCodebase`
+  - removed: `RegisterCodebaseSnapshot`
+  - removed: `GetCodebaseSnapshotStatus`
+  - removed: `CreatePackfileUpload`
+  - removed: `CompletePackfileUpload`
+  - removed: `UploadPackfileChunk`
+- `aiserver.v1.CodebaseProtectionService`
+  - removed: `ReportWorkspaceRepositories`
+  - removed: `CheckCodebaseTelemetryPolicy`
+- `aiserver.v1.BidiService`
+  - removed: `BidiAppend`
+- `aiserver.v1.PrivateInferenceService`
+  - removed: `AdmitRun`
+  - removed: `ReportUsage`
+- `agent.v1.AgentHostNetworkService`
+  - removed: `OpenAgentHostNetworkRelay`
+  - removed: `CarryAgentHostNetworkCall`
+- `cursor_files.v1.CursorFilesPtyService`
+  - removed: `OpenPty`
+  - removed: `KillPty`
+- `cursor_files.v1.CursorFilesService`
+  - removed: `Hello`
+  - removed: `Stat`
+  - removed: `Read`
+  - removed: `Write`
+  - removed: `Mkdir`
+  - removed: `Delete`
+  - removed: `DeleteStatus`
+  - removed: `Rename`
+  - removed: `Move`
+  - removed: `Create`
+  - removed: `List`
+  - removed: `OpenWatch`
+  - removed: `SetWatches`
+  - removed: `Search`
+  - removed: `DebugLog`
+  - removed: `Files`
+  - removed: `Exec`
+  - removed: `ScanPorts`
+  - removed: `TunnelTcp`
+
+## Added messages (410)
+- `agent.v1.McpCallRefusal`
+- `agent.v1.McpCallRefusalLine`
+- `agent.v1.McpCallRefusalContact`
+- `agent.v1.CompactionRequest`
+- `aiserver.v1.IssueMcpToolCallApprovalRequest`
+- `aiserver.v1.IssueMcpToolCallApprovalResponse`
+- `aiserver.v1.McpListedToolValue`
+- `aiserver.v1.SessionContextLink`
+- `aiserver.v1.SessionContextLinkInput`
+- `aiserver.v1.SessionContextLinkKey`
+- `aiserver.v1.GetSessionContextLinksRequest`
+- `aiserver.v1.GetSessionContextLinksResponse`
+- `aiserver.v1.UpdateSessionContextLinksRequest`
+- `aiserver.v1.UpdateSessionContextLinksResponse`
+- `aiserver.v1.ReadProjectRoutingProfilesRequest`
+- `aiserver.v1.ReadProjectRoutingProfilesRequest.Project`
+- `aiserver.v1.ReadProjectRoutingProfilesRequest.Search`
+- `aiserver.v1.ReadProjectRoutingProfilesResponse`
+- `aiserver.v1.ReadProjectRoutingProfilesResponse.Task`
+- `aiserver.v1.ReadProjectRoutingProfilesResponse.Unreached`
+- `aiserver.v1.ReadProjectRoutingProfilesResponse.Found`
+- `aiserver.v1.ReadProjectRoutingProfilesResponse.Read`
+- `aiserver.v1.ProjectRoutingContent`
+- `aiserver.v1.ProjectOwnershipSummary`
+- `aiserver.v1.ProjectOwnershipSummary.Area`
+- `aiserver.v1.ProjectInviteMissingRepoAccess`
+- `aiserver.v1.ResolveProjectTrackedTaskRequest`
+- `aiserver.v1.ResolveProjectTrackedTaskResponse`
+- `aiserver.v1.ProjectInsightsCustomTimeRange`
+- `aiserver.v1.GetProjectInsightsRequest`
+- `aiserver.v1.ProjectInsightsPrTypeCounts`
+- `aiserver.v1.ProjectInsightsPrBucket`
+- `aiserver.v1.ProjectInsightsPrsMerged`
+- `aiserver.v1.ProjectInsightsLeaderboardEntry`
+- `aiserver.v1.ProjectInsightsLeaderboard`
+- `aiserver.v1.ProjectInsightsPrTypeSpend`
+- `aiserver.v1.ProjectInsightsPrTypeTokens`
+- `aiserver.v1.ProjectInsightsUsageBucket`
+- `aiserver.v1.ProjectInsightsUsage`
+- `aiserver.v1.ProjectInsightsConcurrencyBucket`
+- `aiserver.v1.ProjectInsightsActivity`
+- `aiserver.v1.ProjectInsightsDuration`
+- `aiserver.v1.GetProjectInsightsResponse`
+- `aiserver.v1.GrokBotLaunchingClient`
+- `aiserver.v1.EnvironmentBuildWarning`
+- `aiserver.v1.EnvironmentBuildConfigLayer`
+- `aiserver.v1.GrokBotPrivateWorkerRefusal`
+- `aiserver.v1.GrokBotPrivateWorkerPool`
+- `aiserver.v1.ListGrokBotPrivateWorkerPoolsRequest`
+- `aiserver.v1.ListGrokBotPrivateWorkerPoolsResponse`
+- `aiserver.v1.RegisterGrokBotPrivateWorkerPoolRequest`
+- `aiserver.v1.RegisterGrokBotPrivateWorkerPoolResponse`
+- `aiserver.v1.MintPrivateWorkerIdSessionTokenRequest`
+- `aiserver.v1.MintPrivateWorkerIdSessionTokenResponse`
+- `aiserver.v1.GrokBotWorkerControllerSleepDirective`
+- `aiserver.v1.GrokBotWorkerControllerStatus`
+- `aiserver.v1.AckGrokBotWorkerSleepRequest`
+- `aiserver.v1.AckGrokBotWorkerSleepResponse`
+- `aiserver.v1.GrokBotWorkerDirectiveItem`
+- `aiserver.v1.ListGrokBotWorkerDirectivesRequest`
+- `aiserver.v1.ListGrokBotWorkerDirectivesResponse`
+- `aiserver.v1.GrokBotWorkerDirectiveStreamEvent`
+- `aiserver.v1.StreamGrokBotWorkerDirectivesRequest`
+- `aiserver.v1.StreamGrokBotWorkerDirectivesResponse`
+- `aiserver.v1.PrivateWorkerPoolTrustCliSessionDisplay`
+- `aiserver.v1.CanvasSave`
+- `aiserver.v1.ListOpenQuestionCardsRequest`
+- `aiserver.v1.ListOpenQuestionCardsResponse`
+- `aiserver.v1.OpenQuestionCard`
+- `aiserver.v1.InferenceHookDecisionQuestionTestDraft`
+- `aiserver.v1.InferenceHookDecisionRuleConditionTestDraft`
+- `aiserver.v1.InferenceHookDecisionRuleTestDraft`
+- `aiserver.v1.InferenceHookDecisionToolCallSample`
+- `aiserver.v1.RealtimeVoiceSessionPlan.InstructionTemplate`
+- `aiserver.v1.AvailableAppSecretUsedInApp`
+- `aiserver.v1.RevealGeneratedAppSecretRequest`
+- `aiserver.v1.RevealGeneratedAppSecretResponse`
+- `aiserver.v1.AppPublicReview`
+- `aiserver.v1.RenameRunAppRequest`
+- `aiserver.v1.RenameRunAppResponse`
+- `aiserver.v1.CreateBotAppCallTokenRequest`
+- `aiserver.v1.CreateBotAppCallTokenResponse`
+- `aiserver.v1.PageShareAccessRequest`
+- `aiserver.v1.PageShareAccessRequestAnswer`
+- `aiserver.v1.GetPublishedPageAccessRequestStateRequest`
+- `aiserver.v1.GetPublishedPageAccessRequestStateResponse`
+- `aiserver.v1.RequestPublishedPageAccessRequest`
+- `aiserver.v1.RequestPublishedPageAccessResponse`
+- `aiserver.v1.GetBitbucketServerWebhookSetupRequest`
+- `aiserver.v1.GetBitbucketServerWebhookSetupResponse`
+- `aiserver.v1.BitbucketServerWebhookSwitchFailure`
+- `aiserver.v1.BitbucketServerWebhookSwitch`
+- `aiserver.v1.BitbucketServerWebhookRepoDelivery`
+- `aiserver.v1.RotateBitbucketServerInstanceWebhookSecretRequest`
+- `aiserver.v1.RotateBitbucketServerInstanceWebhookSecretResponse`
+- `aiserver.v1.SetBitbucketServerInstanceWebhookModeRequest`
+- `aiserver.v1.SetBitbucketServerInstanceWebhookModeResponse`
+- `aiserver.v1.OrganizationMemberCustomRoleFilter`
+- `aiserver.v1.CustomRole`
+- `aiserver.v1.PendingCustomRole`
+- `aiserver.v1.ListOrganizationCustomRolesRequest`
+- `aiserver.v1.ListOrganizationCustomRolesResponse`
+- `aiserver.v1.GetOrganizationCustomRoleRequest`
+- `aiserver.v1.GetOrganizationCustomRoleResponse`
+- `aiserver.v1.CreateOrganizationCustomRoleRequest`
+- `aiserver.v1.CreateOrganizationCustomRoleResponse`
+- `aiserver.v1.UpdateOrganizationCustomRoleRequest`
+- `aiserver.v1.UpdateOrganizationCustomRoleResponse`
+- `aiserver.v1.DeleteOrganizationCustomRoleRequest`
+- `aiserver.v1.DeleteOrganizationCustomRoleResponse`
+- `aiserver.v1.ListTeamAssignableCustomRolesRequest`
+- `aiserver.v1.ListTeamAssignableCustomRolesResponse`
+- `aiserver.v1.SetOrganizationMemberCustomRoleRequest`
+- `aiserver.v1.SetOrganizationMemberCustomRoleResponse`
+- `aiserver.v1.SetTeamMemberCustomRoleRequest`
+- `aiserver.v1.SetTeamMemberCustomRoleResponse`
+- `aiserver.v1.MemberRoleChangeResult`
+- `aiserver.v1.OrganizationMemberRoleChange`
+- `aiserver.v1.SetOrganizationMemberRolesRequest`
+- `aiserver.v1.SetOrganizationMemberRolesResponse`
+- `aiserver.v1.TeamMemberRoleChange`
+- `aiserver.v1.SetTeamMemberRolesRequest`
+- `aiserver.v1.SetTeamMemberRolesResponse`
+- `aiserver.v1.DeleteOrganizationGroupWithMembersRequest`
+- `aiserver.v1.DeleteOrganizationGroupWithMembersResponse`
+- `aiserver.v1.ReportXaiLegacyAutoTopUpRequest`
+- `aiserver.v1.ReportXaiLegacyAutoTopUpResponse`
+- `aiserver.v1.NotifyXaiUserAutoTopUpChargedRequest`
+- `aiserver.v1.NotifyXaiUserAutoTopUpChargedResponse`
+- `aiserver.v1.ListEligibleOrganizationMembersForTeamRequest`
+- `aiserver.v1.EligibleOrganizationMember`
+- `aiserver.v1.ListEligibleOrganizationMembersForTeamResponse`
+- `aiserver.v1.AddOrganizationMembersToTeamRequest`
+- `aiserver.v1.AddOrganizationMemberResult`
+- `aiserver.v1.AddOrganizationMembersToTeamResponse`
+- `aiserver.v1.ServiceTokenSource`
+- `aiserver.v1.GetGrokBotPluginPermissionPageRequest`
+- `aiserver.v1.GetGrokBotPluginPermissionPageResponse`
+- `aiserver.v1.AnswerGrokBotPluginPermissionRequest`
+- `aiserver.v1.AnswerGrokBotPluginPermissionResponse`
+- `aiserver.v1.McpToolLimitsOfConnectorSettings`
+- `aiserver.v1.McpHostToolLimits`
+- `aiserver.v1.McpServerToolLimits`
+- `aiserver.v1.McpToolLimitSet`
+- `aiserver.v1.McpNamedToolLimit`
+- `aiserver.v1.ListBonfireReferredFriendsRequest`
+- `aiserver.v1.ListBonfireReferredFriendsResponse`
+- `aiserver.v1.BonfireReferredFriend`
+- `aiserver.v1.UpdateTeamInviteLinksSettingRequest`
+- `aiserver.v1.UpdateTeamInviteLinksSettingResponse`
+- `aiserver.v1.ListServiceAccountBudgetMembersRequest`
+- `aiserver.v1.ServiceAccountBudgetMember`
+- `aiserver.v1.ListServiceAccountBudgetMembersResponse`
+- `aiserver.v1.GetTeamAgenticSettingsRequest`
+- `aiserver.v1.SetTeamAgenticSettingsRequest`
+- `aiserver.v1.TeamAgenticSettings`
+- `aiserver.v1.GetOrganizationAgenticSettingsRequest`
+- `aiserver.v1.SetOrganizationAgenticSettingsRequest`
+- `aiserver.v1.OrganizationAgenticSettings`
+- `aiserver.v1.ReportTeamHookRuntimeEventRequest`
+- `aiserver.v1.ReportTeamHookRuntimeEventResponse`
+- `aiserver.v1.TeamHookRuntimeEvent`
+- `aiserver.v1.ReportTeamHookRuntimeEventsRequest`
+- `aiserver.v1.ReportTeamHookRuntimeEventsResponse`
+- `aiserver.v1.GetPageAccessRequestStateRequest`
+- `aiserver.v1.GetPageAccessRequestStateResponse`
+- `aiserver.v1.RequestPageAccessRequest`
+- `aiserver.v1.RequestPageAccessResponse`
+- `aiserver.v1.PageAccessRequest`
+- `aiserver.v1.ListPageAccessRequestsRequest`
+- `aiserver.v1.ListPageAccessRequestsResponse`
+- `aiserver.v1.ResolvePageAccessRequestRequest`
+- `aiserver.v1.ResolvePageAccessRequestResponse`
+- `aiserver.v1.CatalogFoldedPlugin`
+- `agent.v1.AgentHostHookContext`
+- `agent.v1.ListAgentHostLlmGatewayAvailableModelsRequest`
+- `agent.v1.ListAgentHostLlmGatewayAvailableModelsResponse`
+- `agent.v1.AgentHostPluginImportPolicy`
+- `agent.v1.SetAgentHostSessionWorkspaceRequest`
+- `agent.v1.SetAgentHostSessionWorkspaceResponse`
+- `aiserver.v1.DeclarativeSource.ProductOption`
+- `aiserver.v1.DeclarativeSource.ProductWatch`
+- `aiserver.v1.GetHostedFlaggedVulnerabilityRequest`
+- `aiserver.v1.GetHostedFlaggedVulnerabilityResponse`
+- `aiserver.v1.OpenBotMcpOAuthStartRequest`
+- `aiserver.v1.OpenBotMcpOAuthStartResponse`
+- `aiserver.v1.CompleteBotMcpOAuthRequest`
+- `aiserver.v1.CompleteBotMcpOAuthResponse`
+- `aiserver.v1.AddMcpSharedMailboxRequest`
+- `aiserver.v1.AddMcpSharedMailboxResponse`
+- `aiserver.v1.RemoveMcpSharedMailboxRequest`
+- `aiserver.v1.RemoveMcpSharedMailboxResponse`
+- `aiserver.v1.ConnectorSettingsFirstPartyPluginsLine`
+- `aiserver.v1.ConnectorSettingsFirstPartyPlugins`
+- `aiserver.v1.ConnectorSettingsPluginImportsLine`
+- `aiserver.v1.ConnectorSettingsWhereConnectorsRunLine`
+- `aiserver.v1.ConnectorSettingsPluginServers`
+- `aiserver.v1.ConnectorSettingsFirstPartyPluginsDone`
+- `aiserver.v1.ConnectorSettingsPluginImportsDone`
+- `aiserver.v1.ConnectorSettingsWhereConnectorsRunDone`
+- `aiserver.v1.GetTeamConnectorSettingsMovedRequest`
+- `aiserver.v1.GetTeamConnectorSettingsMovedResponse`
+- `aiserver.v1.ConnectorSettingsPluginRemovalReach`
+- `origin.v1.RepoCiOptimizerSetting`
+- `origin.v1.GetRepoCiOptimizerSettingRequest`
+- `origin.v1.GetRepoCiOptimizerSettingResponse`
+- `origin.v1.UpdateRepoCiOptimizerSettingRequest`
+- `origin.v1.UpdateRepoCiOptimizerSettingResponse`
+- `origin.v1.ListNamespaceCiOptimizerSettingsRequest`
+- `origin.v1.NamespaceRepoCiOptimizerSetting`
+- `origin.v1.ListNamespaceCiOptimizerSettingsResponse`
+- `origin.v1.NamespaceCiOptimizerToken`
+- `origin.v1.ListNamespaceCiOptimizerTokensRequest`
+- `origin.v1.ListNamespaceCiOptimizerTokensResponse`
+- `origin.v1.CreateNamespaceCiOptimizerTokenRequest`
+- `origin.v1.CreateNamespaceCiOptimizerTokenResponse`
+- `origin.v1.ImportGraphiteCiOptimizerSettingsRequest`
+- `origin.v1.GraphiteCiOptimizerImportRepo`
+- `origin.v1.ImportGraphiteCiOptimizerSettingsResponse`
+- `origin.v1.RevokeNamespaceCiOptimizerTokenRequest`
+- `origin.v1.RevokeNamespaceCiOptimizerTokenResponse`
+- `origin.v1.CloseNamespaceSecretScanningAlertsRequest`
+- `origin.v1.CloseNamespaceSecretScanningAlertsResponse`
+- `origin.v1.GetMirrorPullRequestStackRequest`
+- `origin.v1.MirrorPullRequestStackMember`
+- `origin.v1.GetMirrorPullRequestStackResponse`
+- `origin.v1.RenameOriginNamespaceRequest`
+- `origin.v1.RenameOriginNamespaceResponse`
+- `origin.v1.RecordGithubOrgMoveSetupRequest`
+- `origin.v1.RecordGithubOrgMoveSetupResponse`
+- `origin.v1.GetInboxMoveReadinessRequest`
+- `origin.v1.InboxMoveScopeRepo`
+- `origin.v1.InboxMoveRepo`
+- `origin.v1.GetInboxMoveReadinessResponse`
+- `origin.v1.InboxMoveLegacyPrivacyTeam`
+- `origin.v1.SetInboxMoveResumeRequest`
+- `origin.v1.SetInboxMoveResumeResponse`
+- `origin.v1.GetInboxMoveResumeRequest`
+- `origin.v1.GetInboxMoveResumeResponse`
+- `aiserver.v1.AccountMergeCandidate`
+- `aiserver.v1.GetAccountMergeCandidatesRequest`
+- `aiserver.v1.GetAccountMergeCandidatesResponse`
+- `aiserver.v1.StartAccountMergeProofRequest`
+- `aiserver.v1.StartAccountMergeProofResponse`
+- `aiserver.v1.CompleteAccountMergeProofRequest`
+- `aiserver.v1.CompleteAccountMergeProofResponse`
+- `aiserver.v1.AccountMergeProof`
+- `aiserver.v1.AccountMergePlanSummary`
+- `aiserver.v1.AccountMergeAccount`
+- `aiserver.v1.AccountMergeBillingPlan`
+- `aiserver.v1.AccountMergeDiscards`
+- `aiserver.v1.GetAccountMergePreviewRequest`
+- `aiserver.v1.GetAccountMergePreviewResponse`
+- `aiserver.v1.StartAccountMergeRequest`
+- `aiserver.v1.StartAccountMergeResponse`
+- `aiserver.v1.GetAccountMergeStatusRequest`
+- `aiserver.v1.GetAccountMergeStatusResponse`
+- `origin.v1.MintGitCredentialRequest`
+- `origin.v1.MintGitCredentialResponse`
+- `scmapi.v0.BatchGetRepoNamesRequest`
+- `scmapi.v0.RepoName`
+- `scmapi.v0.BatchGetRepoNamesResponse`
+- `scmapi.v0.BatchGetRepoInstallationsRequest`
+- `scmapi.v0.RepoInstallations`
+- `scmapi.v0.BatchGetRepoInstallationsResponse`
+- `scmapi.v0.BatchGetReposArchivedRequest`
+- `scmapi.v0.BatchGetReposArchivedResponse`
+- `aiserver.v1.GrokBotAccessRestriction`
+- `aiserver.v1.ListTeamGrokBotCreatorsRequest`
+- `aiserver.v1.TeamGrokBotCreator`
+- `aiserver.v1.ListTeamGrokBotCreatorsResponse`
+- `aiserver.v1.TeamGrokBotRoiOutcomeSlackThreadProof`
+- `aiserver.v1.TeamGrokBotRoiOutcomeInitiator`
+- `aiserver.v1.GetTeamGrokBotRoiOutputBotsRequest`
+- `aiserver.v1.TeamGrokBotRoiOutputVariant`
+- `aiserver.v1.TeamGrokBotRoiOutputMatchedNoun`
+- `aiserver.v1.TeamGrokBotRoiOverlapTierCount`
+- `aiserver.v1.TeamGrokBotRoiOutputCatalogItem`
+- `aiserver.v1.TeamGrokBotRoiOutputBotRow`
+- `aiserver.v1.GetTeamGrokBotRoiOutputBotsResponse`
+- `aiserver.v1.GetTeamGrokBotRoiSimilarBotsRequest`
+- `aiserver.v1.TeamGrokBotRoiSimilarBotOverlap`
+- `aiserver.v1.TeamGrokBotRoiSimilarBotRow`
+- `aiserver.v1.GetTeamGrokBotRoiSimilarBotsResponse`
+- `aiserver.v1.SandMcpListedToolValue`
+- `aiserver.v1.GrokBotRestrictionPrincipal`
+- `aiserver.v1.ListOrganizationGrokBotRestrictionRequest`
+- `aiserver.v1.ListOrganizationGrokBotRestrictionResponse`
+- `aiserver.v1.SetOrganizationGrokBotRestrictionRequest`
+- `aiserver.v1.SetOrganizationGrokBotRestrictionResponse`
+- `aiserver.v1.ClearOrganizationGrokBotRestrictionRequest`
+- `aiserver.v1.ClearOrganizationGrokBotRestrictionResponse`
+- `aiserver.v1.SetGrokBotTrialSalesManagedInternalRequest`
+- `aiserver.v1.SetGrokBotTrialSalesManagedInternalResponse`
+- `aiserver.v1.GetSandLocalExecutionRiskAcknowledgmentRequest`
+- `aiserver.v1.GetSandLocalExecutionRiskAcknowledgmentResponse`
+- `aiserver.v1.AcceptSandLocalExecutionRiskRequest`
+- `aiserver.v1.AcceptSandLocalExecutionRiskResponse`
+- `aiserver.v1.SandUsageWarningThreshold`
+- `aiserver.v1.SandOneTapUpgradeEligibility`
+- `aiserver.v1.SandUsageWarningConfig`
+- `aiserver.v1.SandOneTapTopUpOffer`
+- `aiserver.v1.GrokBotUsageAutomation`
+- `aiserver.v1.GrokBotUsageAutomationPpm`
+- `aiserver.v1.GrokBotUsageAutomationPpmSplit`
+- `aiserver.v1.GrokBotUsageAutomationCents`
+- `aiserver.v1.GrokBotUsageAutomationCentsSplit`
+- `aiserver.v1.GrokBotOnDemandCents`
+- `aiserver.v1.SandTeamOnDemand`
+- `aiserver.v1.DeleteTeamGrokBotScimDirectoryRequest`
+- `aiserver.v1.DeleteTeamGrokBotScimDirectoryResponse`
+- `aiserver.v1.TeamGrokBotScimInheritedIdpIdentity`
+- `aiserver.v1.CheckTeamGrokBotScimSignInRequest`
+- `aiserver.v1.TeamGrokBotScimSignInCheckFailure`
+- `aiserver.v1.TeamGrokBotScimSignInCheckStepResult`
+- `aiserver.v1.TeamGrokBotScimSignInCheckTokenResult`
+- `aiserver.v1.CheckTeamGrokBotScimSignInResponse`
+- `aiserver.v1.CheckTeamGrokBotScimConnectionRequest`
+- `aiserver.v1.CheckTeamGrokBotScimConnectionResponse`
+- `aiserver.v1.GetOrganizationGrokBotScimIdpIdentityRequest`
+- `aiserver.v1.GetOrganizationGrokBotScimIdpIdentityResponse`
+- `aiserver.v1.UpdateOrganizationGrokBotScimIdpIdentityRequest`
+- `aiserver.v1.UpdateOrganizationGrokBotScimIdpIdentityResponse`
+- `aiserver.v1.GenerateOrganizationGrokBotScimIdpSigningKeyRequest`
+- `aiserver.v1.GenerateOrganizationGrokBotScimIdpSigningKeyResponse`
+- `aiserver.v1.DeleteOrganizationGrokBotScimIdpIdentityRequest`
+- `aiserver.v1.DeleteOrganizationGrokBotScimIdpIdentityResponse`
+- `aiserver.v1.SetOrganizationGrokBotScimOktaProvisioningAppRequest`
+- `aiserver.v1.SetOrganizationGrokBotScimOktaProvisioningAppResponse`
+- `aiserver.v1.DisconnectOrganizationGrokBotScimOktaProvisioningAppRequest`
+- `aiserver.v1.DisconnectOrganizationGrokBotScimOktaProvisioningAppResponse`
+- `aiserver.v1.CheckOrganizationGrokBotScimOktaProvisioningAppRequest`
+- `aiserver.v1.CheckOrganizationGrokBotScimOktaProvisioningAppResponse`
+- `aiserver.v1.CheckOrganizationGrokBotScimSignInRequest`
+- `aiserver.v1.CheckOrganizationGrokBotScimSignInResponse`
+- `aiserver.v1.CheckOrganizationGrokBotScimConnectionRequest`
+- `aiserver.v1.CheckOrganizationGrokBotScimConnectionResponse`
+- `aiserver.v1.SetOrganizationGrokBotScimBotPasskeyProvisioningRequest`
+- `aiserver.v1.SetOrganizationGrokBotScimBotPasskeyProvisioningResponse`
+- `aiserver.v1.DisableOrganizationGrokBotScimBotPasskeyProvisioningRequest`
+- `aiserver.v1.DisableOrganizationGrokBotScimBotPasskeyProvisioningResponse`
+- `aiserver.v1.CheckOrganizationGrokBotScimBotPasskeySetupRequest`
+- `aiserver.v1.CheckOrganizationGrokBotScimBotPasskeySetupResponse`
+- `aiserver.v1.GetOrganizationGrokBotScimDirectoryRequest`
+- `aiserver.v1.GetOrganizationGrokBotScimDirectoryResponse`
+- `aiserver.v1.EnableOrganizationGrokBotScimDirectoryRequest`
+- `aiserver.v1.EnableOrganizationGrokBotScimDirectoryResponse`
+- `aiserver.v1.DisableOrganizationGrokBotScimDirectoryRequest`
+- `aiserver.v1.DisableOrganizationGrokBotScimDirectoryResponse`
+- `aiserver.v1.CreateOrganizationGrokBotScimTokenRequest`
+- `aiserver.v1.CreateOrganizationGrokBotScimTokenResponse`
+- `aiserver.v1.RevokeOrganizationGrokBotScimTokenRequest`
+- `aiserver.v1.RevokeOrganizationGrokBotScimTokenResponse`
+- `aiserver.v1.UpdateOrganizationGrokBotScimIpAllowlistRequest`
+- `aiserver.v1.UpdateOrganizationGrokBotScimIpAllowlistResponse`
+- `aiserver.v1.DeleteOrganizationGrokBotScimDirectoryRequest`
+- `aiserver.v1.DeleteOrganizationGrokBotScimDirectoryResponse`
+- `aiserver.v1.OrganizationGrokBotScimBot`
+- `aiserver.v1.ListOrganizationGrokBotScimBotsRequest`
+- `aiserver.v1.ListOrganizationGrokBotScimBotsResponse`
+- `aiserver.v1.DeleteOrganizationGrokBotScimBotRequest`
+- `aiserver.v1.DeleteOrganizationGrokBotScimBotResponse`
+- `aiserver.v1.OrganizationGrokBotScimIdJagRecentError`
+- `aiserver.v1.GetOrganizationGrokBotScimIdJagActivityRequest`
+- `aiserver.v1.GetOrganizationGrokBotScimIdJagActivityResponse`
+- `aiserver.v1.ListOrganizationGrokBotScimProvisioningScopesRequest`
+- `aiserver.v1.OrganizationGrokBotScimProvisioningTeam`
+- `aiserver.v1.ListOrganizationGrokBotScimProvisioningScopesResponse`
+- `aiserver.v1.CheckTeamGrokBotScimOktaProvisioningAppRequest`
+- `aiserver.v1.CheckTeamGrokBotScimOktaProvisioningAppResponse`
+- `aiserver.v1.GetTeamGrokBotScimOktaCreateBotAvailabilityRequest`
+- `aiserver.v1.GrokBotScimOktaCreateBotTeamOption`
+- `aiserver.v1.GetTeamGrokBotScimOktaCreateBotAvailabilityResponse`
+- `aiserver.v1.GetOrganizationGrokBotIdentityBotCreatorGroupsRequest`
+- `aiserver.v1.GetOrganizationGrokBotIdentityBotCreatorGroupsResponse`
+- `aiserver.v1.SetOrganizationGrokBotIdentityBotCreatorGroupsRequest`
+- `aiserver.v1.SetOrganizationGrokBotIdentityBotCreatorGroupsResponse`
+- `aiserver.v1.GrokBotInsightFixRequest`
+- `aiserver.v1.RequestTeamGrokBotInsightFixesRequest`
+- `aiserver.v1.RequestTeamGrokBotInsightFixesResponse`
+- `aiserver.v1.RequestTeamGrokBotInsightFixesResponse.Outcome`
+- `aiserver.v1.GrokBotScimHealthCheckValidation`
+- `aiserver.v1.GrokBotScimHealthCheckGroupResult`
+- `aiserver.v1.RunTeamGrokBotScimHealthCheckRequest`
+- `aiserver.v1.RunTeamGrokBotScimHealthCheckResponse`
+- `aiserver.v1.RunOrganizationGrokBotScimHealthCheckRequest`
+- `aiserver.v1.RunOrganizationGrokBotScimHealthCheckResponse`
+- `aiserver.v1.GetGrokBotSignInHomeTeamRequest`
+- `aiserver.v1.GetGrokBotSignInHomeTeamResponse`
+- `origin.v1.CommentThreadBotStatus`
+- `origin.v1.SetCommentThreadBotStatusRequest`
+- `origin.v1.SetCommentThreadBotStatusResponse`
+- `origin.v1.MergeBotRung`
+- `origin.v1.MergeBotSettings`
+- `origin.v1.GetMergeBotSettingsRequest`
+- `origin.v1.GetMergeBotSettingsResponse`
+- `origin.v1.SetMergeBotConsentRequest`
+- `origin.v1.SetMergeBotConsentResponse`
+- `origin.v1.ScrubDaddyRecord`
+- `origin.v1.GetScrubDaddyRecordRequest`
+- `origin.v1.GetScrubDaddyRecordResponse`
+- `origin.v1.ListScrubDaddyRecordsRequest`
+- `origin.v1.ListScrubDaddyRecordsResponse`
+- `origin.v1.AppendScrubDaddyRecordRequest`
+- `origin.v1.AppendScrubDaddyRecordResponse`
+- `origin.v1.ScrubDaddyRepository`
+- `origin.v1.ListScrubDaddyRepositoriesRequest`
+- `origin.v1.ListScrubDaddyRepositoriesResponse`
+- `origin.v1.SignMediaUrlsRequest`
+- `origin.v1.SignMediaUrlsResponse`
+
+## Removed messages (84)
+- `aiserver.v1.IndexedFile`
+- `aiserver.v1.IndexedPullRequest`
+- `aiserver.v1.RepoHistoryInitHandshakeRequest`
+- `aiserver.v1.RepoHistoryInfo`
+- `aiserver.v1.RepoHistoryInitHandshakeResponse`
+- `aiserver.v1.RepoHistorySyncOneRequest`
+- `aiserver.v1.RepoHistorySyncOneResponse`
+- `aiserver.v1.RepoHistorySyncCompleteRequest`
+- `aiserver.v1.RepoHistorySyncCompleteRequest.SyncedHistory`
+- `aiserver.v1.RepoHistorySyncCompleteResponse`
+- `aiserver.v1.SearchPRHistoryRequest`
+- `aiserver.v1.PRDiffChunkPointer`
+- `aiserver.v1.SearchPRHistoryResponse`
+- `aiserver.v1.SearchPRHistoryResponse.PRSearchResult`
+- `aiserver.v1.RemoveRepoHistoryRequest`
+- `aiserver.v1.RemoveRepoHistoryResponse`
+- `aiserver.v1.GetPRIndexingStatusRequest`
+- `aiserver.v1.GetPRIndexingStatusResponse`
+- `aiserver.v1.ReportMetricsRequest`
+- `aiserver.v1.ReportMetricsRequest.Metric`
+- `aiserver.v1.ReportMetricsRequest.NamedMetric`
+- `aiserver.v1.ReportMetricsResponse`
+- `aiserver.v1.SubmitToolCallEventsRequest`
+- `aiserver.v1.SubmitToolCallEventsResponse`
+- `aiserver.v1.ToolCallTelemetryEvent`
+- `aiserver.v1.SubmitChatRequestEventsRequest`
+- `aiserver.v1.SubmitChatRequestEventsResponse`
+- `aiserver.v1.ChatRequestTelemetryEvent`
+- `aiserver.v1.RescrapeDocsRequest`
+- `aiserver.v1.RescrapeDocsRequestV2`
+- `aiserver.v1.RescrapeDocsResponse`
+- `aiserver.v1.UploadedStatusRequest`
+- `aiserver.v1.UploadDocumentationRequest`
+- `aiserver.v1.GetPagesRequest`
+- `aiserver.v1.GetDocRequest`
+- `aiserver.v1.ProtoDoc`
+- `aiserver.v1.ProtoDocPage`
+- `aiserver.v1.Pages`
+- `aiserver.v1.MarkAsPublicRequest`
+- `aiserver.v1.NewDocumentationRequest`
+- `aiserver.v1.UploadResponse`
+- `aiserver.v1.UploadedStatus`
+- `aiserver.v1.UpsertDocsRequest`
+- `aiserver.v1.UpsertDocsResponse`
+- `aiserver.v1.ListTeamGrokBotCustomerHostedWorkersRequest`
+- `aiserver.v1.ListTeamGrokBotCustomerHostedWorkersResponse`
+- `aiserver.v1.GrokBotCustomerHostedWorkerSetupManifest`
+- `aiserver.v1.GrokBotCustomerHostedWorkerSetup`
+- `aiserver.v1.GrokBotCustomerHostedWorker`
+- `aiserver.v1.ReleaseTeamGrokBotCustomerHostedComputerRequest`
+- `aiserver.v1.ReleaseTeamGrokBotCustomerHostedComputerResponse`
+- `aiserver.v1.RevokeTeamGrokBotCustomerHostedComputerSessionsRequest`
+- `aiserver.v1.RevokeTeamGrokBotCustomerHostedComputerSessionsResponse`
+- `aiserver.v1.MoveTeamGrokBotComputerOffCloudRequest`
+- `aiserver.v1.MoveTeamGrokBotComputerOffCloudResponse`
+- `aiserver.v1.ListTeamGrokBotCustomerHostedComputersInUseRequest`
+- `aiserver.v1.GrokBotCustomerHostedComputerPerson`
+- `aiserver.v1.GrokBotCustomerHostedComputerTeamBot`
+- `aiserver.v1.GrokBotCustomerHostedComputerLiveness`
+- `aiserver.v1.GrokBotCustomerHostedComputerFlags`
+- `aiserver.v1.GrokBotCustomerHostedComputerInUse`
+- `aiserver.v1.GrokBotCustomerHostedComputerFreed`
+- `aiserver.v1.ListTeamGrokBotCustomerHostedComputersInUseResponse`
+- `aiserver.v1.RsiRecord`
+- `aiserver.v1.AppendRsiRecordRequest`
+- `aiserver.v1.AppendRsiRecordResponse`
+- `aiserver.v1.GetRsiRecordRequest`
+- `aiserver.v1.GetRsiRecordResponse`
+- `aiserver.v1.ListRsiRecordsRequest`
+- `aiserver.v1.ListRsiRecordsResponse`
+- `aiserver.v1.GetRsiSnapshotRequest`
+- `aiserver.v1.GetRsiSnapshotResponse`
+- `aiserver.v1.OpenRsiPullRequestRequest`
+- `aiserver.v1.OpenRsiPullRequestResponse`
+- `aiserver.v1.RsiAdminScheduleRun`
+- `aiserver.v1.RsiAdminLoop`
+- `aiserver.v1.CompletePackfileUploadRequest`
+- `aiserver.v1.CompletePackfileUploadResponse`
+- `aiserver.v1.UploadPackfileChunkRequest`
+- `aiserver.v1.UploadPackfileChunkResponse`
+- `aiserver.v1.ReportWorkspaceRepositoriesRequest`
+- `aiserver.v1.ReportWorkspaceRepositoriesResponse`
+- `aiserver.v1.CheckCodebaseTelemetryPolicyRequest`
+- `aiserver.v1.CheckCodebaseTelemetryPolicyResponse`
+
+## Changed messages (847)
+- `aiserver.v1.CloudAgentModelSelection`
+  - changed: `2 parameters -> parameters`
+- `aiserver.v1.CodeChunk`
+  - changed: `6 intent -> intent`
+- `agent.v1.ShellArgs`
+  - added: `27 secret_scope_ids`
+- `agent.v1.ShellOomKill`
+  - changed: `1 kind -> kind`
+- `agent.v1.RecordScreenResult`
+  - changed: `2 save_success -> save_success`
+- `agent.v1.SubagentType`
+  - changed: `3 custom -> custom`
+- `agent.v1.ComputerUseAction`
+  - changed: `5 drag -> drag`
+- `aiserver.v1.ReapplyResult`
+  - changed: `1 diff -> diff`
+- `aiserver.v1.ClientSideToolV2Call`
+  - changed: `41 gotodef_params -> gotodef_params`
+  - changed: `66 computer_use_params -> computer_use_params`
+- `aiserver.v1.ClientSideToolV2Result`
+  - changed: `9 list_dir_result -> list_dir_result`
+  - changed: `71 report_bugfix_results_result -> report_bugfix_results_result`
+- `aiserver.v1.StreamedBackToolCall`
+  - changed: `40 read_lints_stream -> read_lints_stream`
+  - changed: `60 read_project_stream -> read_project_stream`
+- `aiserver.v1.EditFileV2Params`
+  - changed: `7 diff -> diff`
+- `aiserver.v1.EditFileV2Result`
+  - changed: `3 diff -> diff`
+- `aiserver.v1.EditFileResult`
+  - changed: `1 diff -> diff`
+- `aiserver.v1.EditFileResult.FileDiff`
+  - changed: `1 chunks -> chunks`
+- `aiserver.v1.ReadFileStream`
+  - changed: `2 pattern_info -> pattern_info`
+- `aiserver.v1.RipgrepSearchParams`
+  - changed: `2 pattern_info -> pattern_info`
+- `aiserver.v1.MCPParams.Tool`
+  - changed: `5 transcript_display -> transcript_display`
+- `aiserver.v1.FixLintsResult.FileResult`
+  - changed: `2 diff -> diff`
+- `aiserver.v1.RipgrepRawSearchUnionResult`
+  - changed: `3 content -> content`
+- `aiserver.v1.ComputerUseStream`
+  - changed: `1 params -> params`
+- `agent.v1.ShellToolCallDelta`
+  - changed: `1 stdout -> stdout`
+- `agent.v1.GlobToolResult`
+  - changed: `1 success -> success`
+- `agent.v1.EditToolCall`
+  - changed: `1 args -> args`
+- `agent.v1.FileDiagnostics`
+  - changed: `2 diagnostics -> diagnostics`
+- `agent.v1.McpArgs`
+  - added: `13 allowed_under_team_auto_review`
+- `agent.v1.McpRejected`
+  - added: `3 call_refusal`
+- `agent.v1.SemSearchToolCall`
+  - changed: `2 result -> result`
+- `agent.v1.StartGrindExecutionToolCall`
+  - changed: `1 args -> args`
+- `agent.v1.UpdatePrAction`
+  - added: `12 reviewers`
+- `agent.v1.MergePrAction`
+  - changed: `5 method -> method`
+- `agent.v1.AwaitResult`
+  - changed: `4 success -> success`
+- `agent.v1.CommunicateUpdateResult`
+  - changed: `2 error -> error`
+- `agent.v1.SendMessageAnswer`
+  - changed: `2 choice -> choice`
+- `agent.v1.ConnectScmArgs`
+  - changed: `2 github -> github`
+- `agent.v1.GetAgentStatusResult`
+  - changed: `2 error -> error`
+- `agent.v1.SendToAgentArgs`
+  - added: `8 rename`
+- `agent.v1.SendToAgentSuccess`
+  - added: `6 finished`
+- `agent.v1.CreateAgentArgs`
+  - added: `19 target`
+- `agent.v1.CreateAgentSuccess`
+  - added: `5 finished`
+  - added: `6 result_suffix`
+- `agent.v1.CreateProjectResult`
+  - changed: `2 error -> error`
+- `agent.v1.ListTrackedTasksSuccess`
+  - changed: `2 statuses -> statuses`
+- `agent.v1.ListTrackedTasksResult`
+  - changed: `2 error -> error`
+- `agent.v1.UpdateTrackedTaskStatusesSuccess`
+  - changed: `1 statuses -> statuses`
+- `agent.v1.WriteCanvasArgs`
+  - added: `4 visibility`
+  - added: `5 restore`
+- `agent.v1.WriteCanvasSuccess`
+  - added: `7 visibility_notice`
+- `agent.v1.ReadCanvasArgs`
+  - added: `3 ref`
+  - added: `4 versions`
+- `agent.v1.ReadCanvasSuccess`
+  - added: `5 save`
+  - added: `6 versions`
+- `agent.v1.GenerateVideoResult`
+  - changed: `2 error -> error`
+- `agent.v1.ExecuteToolCall`
+  - changed: `1 args -> args`
+- `agent.v1.RequestContextEnv`
+  - added: `32 team_connector_settings_decide_mcp_tools`
+- `agent.v1.RequestContext`
+  - added: `56 web_search_route`
+- `agent.v1.SelectedVideo`
+  - changed: `11 signed_url -> signed_url`
+- `agent.v1.SelectedContext`
+  - changed: `24 selected_browsers -> selected_browsers`
+- `agent.v1.TaskToolCall`
+  - changed: `1 args -> args`
+- `agent.v1.ToolCall`
+  - changed: `21 read_mcp_resource_tool_call -> read_mcp_resource_tool_call`
+  - changed: `88 delete_tracked_tasks_tool_call -> delete_tracked_tasks_tool_call`
+- `agent.v1.ConversationAction`
+  - changed: `15 triggering_user_info -> triggering_user_info`
+- `agent.v1.BackgroundTaskCompletion`
+  - changed: `14 subagent_state -> subagent_state`
+- `agent.v1.UserMessageAction`
+  - added: `1000 compaction_request`
+- `agent.v1.CustomModeIntent`
+  - changed: `2 exit -> exit`
+- `agent.v1.ProjectSubagentDetails`
+  - added: `3 user_driven_since_turn`
+  - added: `4 user_driven_wake_turn`
+- `agent.v1.UserMessage`
+  - added: `43 dedupe_key`
+  - added: `1000 attached_context`
+  - added: `1001 verbatim`
+  - added: `1002 background_shell_completions`
+  - added: `1003 started_at_us`
+  - added: `1004 completed_at_us`
+  - changed: `13 triggering_user_info -> triggering_user_info`
+  - changed: `32 reply_audience -> reply_audience`
+- `agent.v1.PromptContextNode`
+  - changed: `11 source -> source`
+- `agent.v1.ConversationStateStructure`
+  - added: `57 reaction_only_turn_indices`
+  - added: `58 turns_cleared_count`
+  - added: `59 project_proof_requirements_seen`
+  - added: `60 uses_send_message`
+- `agent.v1.InteractionUpdate`
+  - changed: `11 summary_completed -> summary_completed`
+- `agent.v1.AskQuestionInteractionQuery`
+  - changed: `3 admin_setting_approval -> admin_setting_approval`
+- `aiserver.v1.ConversationMessage`
+  - added: `111 sent_by_grok_bot`
+  - changed: `15 lints -> lints`
+  - changed: `26 diff_histories -> diff_histories`
+  - changed: `38 attached_folders_list_dir_results -> attached_folders_list_dir_results`
+  - changed: `96 triggering_user_info -> triggering_user_info`
+  - changed: `104 reply_audience -> reply_audience`
+- `aiserver.v1.ConversationMessage.DiffSinceLastApply`
+  - changed: `2 diff -> diff`
+- `aiserver.v1.McpConnectorStatus`
+  - changed: `2 reason -> reason`
+- `aiserver.v1.CallMcpToolRequest`
+  - added: `11 listed_tool_value`
+- `aiserver.v1.McpElicitationResponse`
+  - changed: `1 action -> action`
+- `anyrun.v1.PodEvent`
+  - changed: `40 image_pull_completed -> image_pull_completed`
+- `anyrun.v1.PodFailureDetails`
+  - changed: `7 guest_setup_failure -> guest_setup_failure`
+- `aiserver.v1.ListAgentStoreDirectoryRequest`
+  - added: `11 allow_paginated_flat_store`
+- `aiserver.v1.PresignAgentStoreReadsRequest`
+  - added: `6 is_if_match_fallback`
+- `aiserver.v1.AgentStoreConflictWriteInstruction`
+  - changed: `5 multipart -> multipart`
+- `aiserver.v1.AgentStoreWriteInstruction`
+  - changed: `7 multipart -> multipart`
+- `aiserver.v1.SpanUpdate`
+  - changed: `2 generic_log -> generic_log`
+- `aiserver.v1.ProjectInviteeInfo`
+  - added: `7 missing_repo_access_names`
+  - added: `8 missing_repo_access`
+- `aiserver.v1.InviteToProjectResponse`
+  - added: `4 missing_repo_access_names`
+  - added: `5 missing_repo_access`
+- `aiserver.v1.ResolveProjectShareLinkResponse`
+  - added: `9 members`
+- `aiserver.v1.ReinstallProjectSlackAppResponse`
+  - changed: `1 outcome -> outcome`
+- `aiserver.v1.TrackedTask`
+  - added: `19 owner_agent_id`
+- `aiserver.v1.TrackedTaskOwnerChange`
+  - added: `2 agent_id`
+- `aiserver.v1.ListProjectSubtreesResponse`
+  - changed: `1 subtrees -> subtrees`
+- `aiserver.v1.GetBackgroundComposerDiffDetailsResponse`
+  - changed: `3 diffs -> diffs`
+- `aiserver.v1.CloudAgentDashboardRunRow`
+  - added: `10 created_by_service_account`
+- `aiserver.v1.PauseBackgroundComposerRequest`
+  - added: `7 initiated_by_coordinator`
+- `aiserver.v1.ListBackgroundComposersRequest`
+  - added: `28 include_pr_counts`
+- `aiserver.v1.BackgroundComposer`
+  - added: `93 open_pr_count`
+  - added: `94 draft_pr_count`
+  - added: `95 uses_send_message`
+  - changed: `61 cloud_subagent_parent -> cloud_subagent_parent`
+- `aiserver.v1.StartBackgroundComposerFromSnapshotRequest`
+  - added: `160 grok_bot_launching_client`
+  - added: `161 skip_tracker_kickoff`
+  - added: `162 grok_bot_review_session_id`
+  - added: `163 grok_bot_routine_launching_client`
+  - added: `164 resolved_platform`
+  - added: `165 initial_session_context_links`
+  - added: `166 fork_source_uses_send_message`
+  - changed: `99 cloud_subagent_parent -> cloud_subagent_parent`
+- `aiserver.v1.GrokBotHandoffLineage`
+  - added: `5 grok_bot_session_id`
+- `aiserver.v1.StartBackgroundComposerFromSnapshotResponse`
+  - added: `7 initial_action_not_started`
+- `aiserver.v1.StreamConversationResponse`
+  - changed: `7 prefetched_blobs -> prefetched_blobs`
+  - changed: `15 interaction_settled_with_offset -> interaction_settled_with_offset`
+- `aiserver.v1.AddAsyncFollowupBackgroundComposerRequest`
+  - added: `29 grok_bot_review_session_id`
+- `aiserver.v1.InjectBackgroundComposerContextRequest`
+  - added: `8 grok_bot_review_session_id`
+- `aiserver.v1.StartLinearStreamingForFollowupResponse`
+  - added: `7 adopt_watch`
+  - added: `8 launched_by_grok_bot_agent_id`
+- `aiserver.v1.GetBackgroundComposerInfoRequest`
+  - added: `7 adopt_watch`
+  - added: `8 launched_by_grok_bot_agent_id`
+- `aiserver.v1.DetailedBackgroundComposer`
+  - changed: `29 cloud_subagent_parent -> cloud_subagent_parent`
+- `aiserver.v1.GetBackgroundComposerInfoResponse`
+  - added: `2 launched_by_grok_bot_for_caller`
+- `aiserver.v1.GetGithubAccessTokenForReposResponse`
+  - changed: `4 error_type -> error_type`
+- `aiserver.v1.SetPersonalEnvironmentJsonRequest`
+  - added: `11 expected_current_version_id`
+- `aiserver.v1.LogicalEnvironment`
+  - added: `21 guest_os`
+- `aiserver.v1.EnvironmentBuildRow`
+  - added: `21 warnings`
+  - added: `22 config_layers`
+- `aiserver.v1.GetEnvironmentBuildConfigResponse`
+  - added: `2 config_layer_versions`
+- `aiserver.v1.EnvironmentBuildSettings`
+  - added: `8 default_macos_incremental_builds_full_refresh_interval_hours`
+  - added: `9 macos_incremental_builds_enabled`
+- `aiserver.v1.SetTeamEnvironmentJsonRequest`
+  - added: `16 expected_current_version_id`
+- `aiserver.v1.GetEnvironmentComposableLayerRequest`
+  - added: `4 linked_team_id`
+- `aiserver.v1.GetEnvironmentComposableLayerResponse`
+  - added: `2 organization_public_id`
+- `aiserver.v1.ListEnvironmentComposableLayerVersionsRequest`
+  - added: `6 linked_team_id`
+- `aiserver.v1.UpdateBackgroundComposerUserSettingsRequest`
+  - removed: `26 route_scm_tokens_through_http_rules`
+- `aiserver.v1.GetBackgroundComposerUserSettingsResponse`
+  - removed: `27 route_scm_tokens_through_http_rules`
+- `aiserver.v1.RegisterPushNotificationTokenRequest`
+  - added: `5 capabilities`
+- `aiserver.v1.DeletePushNotificationTokenResponse`
+  - added: `18 attention_kind`
+  - added: `19 attention_id`
+  - added: `20 attention_since_epoch_seconds`
+  - added: `21 attention_count`
+  - added: `22 attention_text`
+  - added: `23 is_unread`
+  - added: `24 pr_status`
+  - added: `25 attention_bc_id`
+  - added: `26 open_pr_count`
+  - added: `27 latest_text`
+- `aiserver.v1.LiveActivityAgentEntry`
+  - added: `18 attention_kind`
+  - added: `19 attention_id`
+  - added: `20 attention_since_epoch_seconds`
+  - added: `21 attention_count`
+  - added: `22 attention_text`
+  - added: `23 is_unread`
+  - added: `24 pr_status`
+  - added: `25 attention_bc_id`
+  - added: `26 open_pr_count`
+  - added: `27 latest_text`
+- `aiserver.v1.SyncLiveActivityRequest`
+  - added: `7 capabilities`
+  - added: `8 off_card_working_agents`
+  - added: `9 off_card_waiting`
+  - added: `10 off_card_working_places`
+  - added: `11 include_draft_prs`
+- `aiserver.v1.VerifyBackgroundComposerAccessResponse`
+  - added: `6 routed_project_run`
+  - added: `7 repo_access_refusal`
+- `aiserver.v1.CloudAgentState`
+  - added: `84 pr_suggested_reviewers`
+  - added: `85 last_followup_review_session_id`
+  - added: `86 pr_requests_reviewers`
+  - added: `87 away_hold_open`
+  - added: `88 uses_send_message`
+  - changed: `39 optimized_diff -> optimized_diff`
+- `aiserver.v1.ListPlacementGrantsResponse`
+  - changed: `1 view -> view`
+- `aiserver.v1.UpdatePlacementGrantsResponse`
+  - changed: `1 view -> view`
+- `aiserver.v1.PrivateWorkerPoolTrust`
+  - added: `8 cli_session_display`
+- `aiserver.v1.GetPrivateWorkerRequest`
+  - added: `2 include_grok_bot`
+- `aiserver.v1.GetPrivateWorkerResponse`
+  - added: `2 grok_bot_status_outcome`
+  - added: `3 grok_bot`
+- `aiserver.v1.BatchGetPrivateWorkersRequest`
+  - added: `2 include_grok_bot`
+- `aiserver.v1.BatchGetPrivateWorkersResponse`
+  - added: `4 grok_bot_status_outcome`
+  - added: `5 grok_bot_by_worker_id`
+- `aiserver.v1.WriteCanvasRequest`
+  - added: `6 visibility`
+  - added: `7 share_only`
+  - added: `8 store_id`
+  - added: `9 restored_from`
+  - changed: `5 write_kind -> write_kind`
+- `aiserver.v1.WriteCanvasOk`
+  - added: `7 visibility_notice`
+- `aiserver.v1.ReadCanvasRequest`
+  - added: `3 page_url`
+  - added: `4 ref`
+  - added: `5 list_versions`
+- `aiserver.v1.ReadCanvasOk`
+  - added: `6 save`
+  - added: `7 saves`
+  - added: `8 older_saves_kept`
+- `aiserver.v1.ExecuteCloudAgentVoiceToolRequest`
+  - added: `9 draft_create_spec`
+- `aiserver.v1.VoiceSendTaskDirective`
+  - added: `7 decline_code`
+- `aiserver.v1.ExecuteCloudAgentVoiceToolResponse`
+  - added: `6 created_bc_id`
+- `aiserver.v1.CmdKDebugInfo`
+  - changed: `11 past_thoughts -> past_thoughts`
+- `aiserver.v1.ExplicitContext`
+  - changed: `3 rules -> rules`
+- `aiserver.v1.DocumentSymbol`
+  - changed: `8 children -> children`
+- `aiserver.v1.DocumentSymbolWithText`
+  - changed: `1 symbol -> symbol`
+- `aiserver.v1.StreamBugBotRequest`
+  - changed: `2 model_details -> model_details`
+- `agent.v1.ShellStream`
+  - changed: `2 stderr -> stderr`
+- `agent.v1.BackgroundShellSpawnArgs`
+  - added: `20 secret_scope_ids`
+- `aiserver.v1.ListExperimentalIndexFilesResponse`
+  - changed: `2 files -> files`
+- `aiserver.v1.ListenExperimentalIndexResponse`
+  - changed: `5 summarize -> summarize`
+- `aiserver.v1.RegisterFileToIndexResponse`
+  - changed: `4 file_data -> file_data`
+- `aiserver.v1.CodeSymbolWithAction`
+  - changed: `5 action -> action`
+- `aiserver.v1.SearchRepositoryDeepContextResponse`
+  - changed: `2 reflections -> reflections`
+- `aiserver.v1.StreamedBackToolCallV2`
+  - changed: `26 web_search_params -> web_search_params`
+  - changed: `79 mcp_auth_params -> mcp_auth_params`
+- `aiserver.v1.BuiltinToolCall`
+  - changed: `19 new_edit_params -> new_edit_params`
+- `aiserver.v1.BuiltinToolResult`
+  - changed: `8 new_file_result -> new_file_result`
+- `aiserver.v1.GetSymbolsResult`
+  - changed: `1 symbols -> symbols`
+- `agent.v1.McpRuleSubjectsRequest`
+  - added: `3 subject_hash_key`
+  - added: `4 server_url_patterns_without_query`
+  - added: `5 server_url_patterns_under_the_other_scheme`
+- `agent.v1.McpRuleSubject`
+  - added: `3 subject_hash`
+  - added: `4 key_read`
+  - added: `5 query_withheld`
+- `agent.v1.McpStateServer`
+  - added: `13 tools_not_listed`
+- `agent.v1.RequestContextResult`
+  - changed: `1 success -> success`
+- `agent.v1.AgentConversationTurnStructure`
+  - added: `20 reaction_only_emoji`
+  - added: `21 send_message_and_dispatch_steps_recorded`
+  - changed: `17 run -> run`
+- `agent.v1.AgentRunRequest`
+  - changed: `2 action -> action`
+- `aiserver.v1.SwCallClientSideV2ToolRequest`
+  - changed: `1 tool_call -> tool_call`
+- `aiserver.v1.StreamUnifiedChatResponseWithTools`
+  - changed: `1 client_side_tool_v2_call -> client_side_tool_v2_call`
+- `aiserver.v1.RerankDocumentsResponse`
+  - changed: `1 documents -> documents`
+- `aiserver.v1.StreamUnifiedChatRequest`
+  - changed: `5 model_details -> model_details`
+- `aiserver.v1.StreamUnifiedChatRequest.RecentEdits`
+  - changed: `1 code_block_info -> code_block_info`
+- `aiserver.v1.StreamUnifiedChatResponse`
+  - changed: `12 status_updates -> status_updates`
+- `aiserver.v1.ConversationMessageHeader`
+  - changed: `3 type -> type`
+- `aiserver.v1.WarmStreamUnifiedChatWithToolsResponse`
+  - changed: `4 intent -> intent`
+- `aiserver.v1.CodeChunkContextInclusionInfoV2`
+  - changed: `4 intent -> intent`
+- `aiserver.v1.CodeChunkContextInclusionInfo`
+  - changed: `11 full_file_tokens_count -> full_file_tokens_count`
+- `agent.v1.ReadSuccess`
+  - added: `12 modified_time_ms`
+  - added: `13 memory_topic_modified_time_ms`
+- `agent.v1.SubagentArgs`
+  - added: `23 steer`
+  - added: `24 stop`
+  - added: `25 rename`
+- `agent.v1.SubagentError`
+  - added: `3 control_failure`
+- `agent.v1.McpAllowlistPrecheckArgs`
+  - added: `5 server_identifier`
+- `agent.v1.McpAllowlistPrecheckResult`
+  - added: `2 review_under_team_auto_review`
+- `agent.v1.ExecClientStreamClose`
+  - added: `2 received_at_unix_ms`
+  - added: `3 held_ms`
+- `agent.v1.ExecServerMessage`
+  - changed: `36 mcp_state_exec_args -> mcp_state_exec_args`
+- `agent.v1.ExecClientMessage`
+  - added: `58 local_approval_wait_ms`
+  - added: `59 local_approval_requested`
+- `agent.v1.ExecuteHookRequest`
+  - changed: `9 after_agent_thought -> after_agent_thought`
+- `agent.v1.ExecuteHookResponse`
+  - changed: `1 pre_compact -> pre_compact`
+- `aiserver.v1.StreamHoldCppRequest`
+  - changed: `10 model_details -> model_details`
+- `aiserver.v1.AddTabRequestToEvalResponse`
+  - changed: `5 range_transformation -> range_transformation`
+- `aiserver.v1.MarkCppRequest`
+  - changed: `5 range_transformation -> range_transformation`
+- `aiserver.v1.BugBotEvent`
+  - changed: `9 background_interval_started -> background_interval_started`
+- `aiserver.v1.CppSessionEvent`
+  - changed: `23 tab_close_event -> tab_close_event`
+  - changed: `29 suggest_cursor_prediction_event -> suggest_cursor_prediction_event`
+- `aiserver.v1.ContextItem`
+  - changed: `2 file_chunk -> file_chunk`
+  - changed: `10 documentation_chunk -> documentation_chunk`
+  - changed: `16 terminal_cmd_k_query_history -> terminal_cmd_k_query_history`
+  - changed: `22 project_rule -> project_rule`
+- `aiserver.v1.ContextItem.TerminalCmdKQueryHistory`
+  - changed: `2 query_history -> query_history`
+- `aiserver.v1.ContextItem.GoToDefinitionResult`
+  - changed: `5 definition_chunk -> definition_chunk`
+- `aiserver.v1.ContextIntent`
+  - changed: `3 code_selection -> code_selection`
+- `aiserver.v1.UsageEventDetails`
+  - changed: `4 terminal_cmd_k -> terminal_cmd_k`
+- `aiserver.v1.UsageEvent`
+  - changed: `2 details -> details`
+- `aiserver.v1.GetComposerAutocompleteRequest`
+  - changed: `3 context -> context`
+- `aiserver.v1.AutoContextRequest`
+  - changed: `3 model_details -> model_details`
+- `aiserver.v1.CheckBugBotPriceRequest`
+  - changed: `3 model_details -> model_details`
+- `aiserver.v1.GetSuggestedBugBotIterationsRequest`
+  - changed: `2 model_details -> model_details`
+- `aiserver.v1.TestTeamInferenceHookDecisionRulesRequest`
+  - added: `3 draft_questions`
+  - added: `4 draft_rules`
+  - added: `5 tool_call_sample`
+- `aiserver.v1.TestTeamInferenceHookDecisionRulesResponse`
+  - changed: `5 rule_matches -> rule_matches`
+- `aiserver.v1.GetAtSymbolSuggestionsRequest`
+  - changed: `5 model_details -> model_details`
+- `aiserver.v1.GetTerminalCompletionRequest`
+  - changed: `8 model_details -> model_details`
+- `aiserver.v1.CalculateAutoSelectionRequest`
+  - changed: `4 model_details -> model_details`
+- `aiserver.v1.BackgroundCmdKEvalRequest`
+  - changed: `7 proposed_change_history -> proposed_change_history`
+- `aiserver.v1.StreamWebCmdKV1Request`
+  - changed: `5 model_details -> model_details`
+- `aiserver.v1.AiProjectRequest`
+  - changed: `2 model_details -> model_details`
+- `aiserver.v1.StreamPriomptPromptRequest`
+  - changed: `4 model_details -> model_details`
+- `aiserver.v1.GetEffectiveTokenLimitRequest`
+  - changed: `1 model_details -> model_details`
+- `aiserver.v1.IntentPredictionRequest`
+  - changed: `3 model_details -> model_details`
+- `aiserver.v1.ContextOptions.AllDocumentation`
+  - changed: `1 available_docs -> available_docs`
+- `aiserver.v1.ContextOptions.GlobalContext`
+  - changed: `2 model_details -> model_details`
+- `aiserver.v1.StreamCursorTutorRequest`
+  - changed: `2 model_details -> model_details`
+- `aiserver.v1.ModelQueryRequest`
+  - changed: `7 model_details -> model_details`
+- `aiserver.v1.TaskStreamChatContextRequest`
+  - changed: `7 model_details -> model_details`
+- `aiserver.v1.TaskStreamChatContextResponse`
+  - changed: `1 output -> output`
+- `aiserver.v1.StreamChatContextRequest`
+  - changed: `7 model_details -> model_details`
+- `aiserver.v1.StreamChatDeepContextRequest`
+  - changed: `3 model_details -> model_details`
+- `aiserver.v1.AvailableModelsResponse.ModelPickerDisplayConfiguration.RoutedModelViewConfig`
+  - changed: `3 routed_model_view_to_named_view_button -> routed_model_view_to_named_view_button`
+- `aiserver.v1.StreamGenerateRequest`
+  - changed: `9 model_details -> model_details`
+- `aiserver.v1.SlashEditRequest`
+  - changed: `7 model_details -> model_details`
+- `aiserver.v1.SlashEditFollowUpWithPreviousEditsRequest`
+  - changed: `2 model_details -> model_details`
+- `aiserver.v1.StreamFastEditRequest`
+  - changed: `9 model_details -> model_details`
+- `aiserver.v1.StreamEditRequest`
+  - changed: `9 model_details -> model_details`
+  - changed: `19 rules -> rules`
+- `aiserver.v1.PreloadEditResponse`
+  - changed: `9 model_details -> model_details`
+- `aiserver.v1.StreamAiLintBugRequest`
+  - changed: `9 model_details -> model_details`
+- `aiserver.v1.StreamAiCursorHelpRequest`
+  - changed: `3 model_details -> model_details`
+- `aiserver.v1.GetChatRequest`
+  - changed: `7 model_details -> model_details`
+- `aiserver.v1.GetComposerChatRequest`
+  - changed: `5 model_details -> model_details`
+- `aiserver.v1.CheckUsageBasedPriceRequest`
+  - changed: `1 usage_event_details -> usage_event_details`
+- `aiserver.v1.CheckQueuePositionRequest`
+  - changed: `2 model_details -> model_details`
+- `aiserver.v1.CheckQueuePositionResponse`
+  - changed: `5 usage_event_details -> usage_event_details`
+- `aiserver.v1.GetEvaluationPromptRequest`
+  - changed: `7 reranking_strategy -> reranking_strategy`
+- `aiserver.v1.StreamChatResponse`
+  - changed: `12 status_updates -> status_updates`
+- `aiserver.v1.DoThisForMeCheckResponse`
+  - changed: `1 skip_action -> skip_action`
+- `aiserver.v1.PushAiThoughtResponse`
+  - changed: `2 model_details -> model_details`
+- `aiserver.v1.CheckDoableAsTaskRequest`
+  - changed: `2 model_details -> model_details`
+- `aiserver.v1.InterfaceAgentInitRequest`
+  - changed: `1 model_details -> model_details`
+- `aiserver.v1.TaskInitRequest`
+  - changed: `2 model_details -> model_details`
+- `aiserver.v1.BugContext`
+  - changed: `4 logs -> logs`
+- `aiserver.v1.ReportBugResponse`
+  - changed: `2 model_details -> model_details`
+- `aiserver.v1.FixMarkersRequest`
+  - changed: `2 model_details -> model_details`
+- `aiserver.v1.FixMarkersRequest.Marker`
+  - changed: `8 ancestor_type_definitions -> ancestor_type_definitions`
+- `aiserver.v1.StreamLintRequest`
+  - changed: `9 model_details -> model_details`
+- `aiserver.v1.ReportCmdKFateResponse`
+  - changed: `10 model_details -> model_details`
+- `aiserver.v1.GetFilesForComposerRequest`
+  - changed: `10 model_details -> model_details`
+- `aiserver.v1.FindBugsRequest`
+  - changed: `2 model_details -> model_details`
+- `aiserver.v1.SttClientMessage`
+  - changed: `3 control -> control`
+- `aiserver.v1.TextToSpeechRequest`
+  - added: `6 is_voice_preview`
+- `aiserver.v1.ReportRealtimeVoiceFeedbackResponse`
+  - added: `24 instruction_template`
+- `aiserver.v1.RealtimeVoiceSessionPlan`
+  - added: `24 instruction_template`
+- `aiserver.v1.CommitMetrics`
+  - changed: `14 commit_timestamp -> commit_timestamp`
+- `aiserver.v1.ConversationPlan`
+  - changed: `4 updated_at -> updated_at`
+- `aiserver.v1.ConversationSkill`
+  - changed: `7 last_applied_at -> last_applied_at`
+- `aiserver.v1.ConversationMcp`
+  - changed: `4 last_called_at -> last_called_at`
+- `aiserver.v1.ConversationReference`
+  - changed: `7 plans -> plans`
+- `aiserver.v1.GetServerConfigResponse`
+  - changed: `19 run_terminal_server_config -> run_terminal_server_config`
+  - changed: `27 agent_url_config -> agent_url_config`
+- `aiserver.v1.InferenceProviderWarning`
+  - changed: `4 trigger -> trigger`
+- `aiserver.v1.RemoteControlV2AdminSettings`
+  - added: `3 enabled_scope`
+  - added: `4 allowed_team_ids`
+  - added: `5 automatic_registration_scope`
+  - added: `6 automatic_registration_allowed_team_ids`
+- `aiserver.v1.PrAgentContext`
+  - changed: `7 author -> author`
+- `aiserver.v1.BatchGetPullRequestsRequest`
+  - added: `5 omit_body`
+- `aiserver.v1.AvailableAppSecret`
+  - added: `8 used_in_app_names`
+  - added: `9 used_in_other_app_count`
+  - added: `10 used_in_apps`
+  - added: `11 team_apps_may_use`
+- `aiserver.v1.BindAppSecretsRequest`
+  - added: `5 generate`
+- `aiserver.v1.CreateAppSecretRequest`
+  - added: `6 replace_secret_id`
+- `aiserver.v1.PublishProposal`
+  - changed: `6 visibility -> visibility`
+- `aiserver.v1.PublishReview`
+  - added: `7 blocked_in_a_row`
+  - changed: `5 override_visibility -> override_visibility`
+  - changed: `6 override_widest_visibility -> override_widest_visibility`
+- `aiserver.v1.PublishReviewFinding`
+  - added: `9 headline`
+  - added: `10 user_step`
+- `aiserver.v1.ProposePublishRequest`
+  - added: `11 revive_unpublished`
+- `aiserver.v1.ProposePublishResponse`
+  - added: `5 name_change_reason`
+  - added: `6 app_live`
+  - added: `7 behind_live_app`
+- `aiserver.v1.ProjectRunPublishState`
+  - added: `14 stopped`
+- `aiserver.v1.ConfirmPublishProposalRequest`
+  - changed: `3 visibility -> visibility`
+- `aiserver.v1.PublishAppRequest`
+  - changed: `8 visibility -> visibility`
+- `aiserver.v1.GetPublishStatusResponse`
+  - changed: `8 visibility -> visibility`
+- `aiserver.v1.App`
+  - changed: `3 visibility -> visibility`
+- `aiserver.v1.UpdateAppRequest`
+  - added: `9 accept_pending_public_review`
+  - changed: `3 visibility -> visibility`
+- `aiserver.v1.UpdateAppResponse`
+  - added: `2 public_review`
+- `aiserver.v1.ResolvePublishedAppResponse`
+  - changed: `7 visibility -> visibility`
+- `aiserver.v1.PublishedPageAccess`
+  - changed: `2 routines -> routines`
+- `aiserver.v1.PageSharePrincipal`
+  - added: `4 role`
+  - added: `5 on_owning_team`
+- `aiserver.v1.PageShareAccess`
+  - added: `7 assignable_roles`
+- `aiserver.v1.PublishedPageShare`
+  - added: `14 access_requests`
+- `aiserver.v1.UpdatePublishedPageShareRequest`
+  - added: `9 answer`
+- `aiserver.v1.DeleteBitbucketServerInstanceResponse`
+  - removed: `2 team_id`
+  - changed: `1 git_enterprise_uuid -> uuid`
+- `aiserver.v1.DeleteAccountRequest`
+  - added: `4 has_authorized_applications`
+- `aiserver.v1.DeleteAccountResponse`
+  - added: `4 has_authorized_applications`
+- `aiserver.v1.GetAccountSettingsRequest`
+  - added: `4 has_authorized_applications`
+- `aiserver.v1.AccountSettings`
+  - added: `4 has_authorized_applications`
+- `aiserver.v1.GetAccountDeletionSummaryRequest`
+  - changed: `1 cursor_member_since -> cursor_member_since`
+- `aiserver.v1.AccountDeletionSummary`
+  - changed: `1 cursor_member_since -> cursor_member_since`
+- `aiserver.v1.OrganizationMember`
+  - added: `9 public_user_id`
+  - added: `10 custom_role_id`
+- `aiserver.v1.GetOrganizationMembersRequest`
+  - added: `9 custom_role_filter`
+- `aiserver.v1.TeamXaiMembershipHold`
+  - changed: `10 held_since -> held_since`
+- `aiserver.v1.DeleteOrganizationGroupResponse`
+  - added: `3 confirm_group_name`
+  - changed: `2 group_public_id -> group_id`
+- `aiserver.v1.UpdateTeamGroupAutoReviewSettingsResponse`
+  - added: `7 applies_to_cloud_agents`
+- `aiserver.v1.TeamOrganizationNetworkBlocklist`
+  - added: `7 applies_to_cloud_agents`
+- `aiserver.v1.TeamIngressIpAllowlistEntry`
+  - changed: `3 last_seen_at -> last_seen_at`
+  - changed: `5 created_at -> created_at`
+- `aiserver.v1.CreateBackgroundComposerSecretResponse`
+  - added: `7 create_only`
+  - changed: `6 app_scope -> app_scope`
+- `aiserver.v1.CreateBackgroundComposerSecretBatchRequest`
+  - added: `7 create_only`
+  - changed: `6 app_scope -> app_scope`
+- `aiserver.v1.CreateBackgroundComposerSecretBatchRequest.Secret`
+  - added: `4 http_scheme`
+  - added: `5 http_host`
+  - added: `6 http_username`
+  - added: `7 http_header_name`
+  - added: `8 http_value_prefix`
+- `aiserver.v1.RevokeBackgroundComposerSecretResponse`
+  - changed: `9 app_scope -> app_scope`
+- `aiserver.v1.UpdateBackgroundComposerSecretRequest`
+  - changed: `9 app_scope -> app_scope`
+- `aiserver.v1.PrepaidAutoTopUpRule`
+  - changed: `5 provider -> provider`
+- `aiserver.v1.PrepaidTopUpEntry`
+  - added: `10 invoice_id`
+- `aiserver.v1.GetUserPrepaidBillingResponse`
+  - added: `14 supports_only_if_unset`
+  - added: `15 eligibility_unavailable`
+- `aiserver.v1.SetUserPrepaidAutoTopUpRequest`
+  - added: `4 only_if_unset`
+- `aiserver.v1.SetSlackAuthResponse`
+  - added: `3 finish_in_slack`
+- `aiserver.v1.TeamMember`
+  - added: `13 public_user_id`
+  - added: `14 custom_role_id`
+- `aiserver.v1.GetTeamMembersResponse`
+  - added: `12 organization_member_add_enabled`
+  - added: `13 team_plan_absent`
+- `aiserver.v1.SendTeamInviteRequest`
+  - added: `12 custom_role_id`
+- `aiserver.v1.SendTeamInvitesRequest`
+  - added: `11 custom_role_id`
+- `aiserver.v1.ListGrokAdminOnboardingPromptsResponse`
+  - changed: `2 prompts -> prompts`
+- `aiserver.v1.CreateGrokAdminOnboardingPromptResponse`
+  - changed: `2 prompt -> prompt`
+- `aiserver.v1.UpdateGrokAdminOnboardingPromptResponse`
+  - changed: `2 prompt -> prompt`
+- `aiserver.v1.CreateTeamServiceAccountRequest`
+  - added: `8 spend_limit_cents`
+- `aiserver.v1.ArchiveTeamServiceAccountResponse`
+  - added: `5 spend_limit_cents`
+  - added: `6 clear_spend_limit`
+- `aiserver.v1.UpdateTeamServiceAccountRequest`
+  - added: `5 spend_limit_cents`
+  - added: `6 clear_spend_limit`
+- `aiserver.v1.MemberPersonalApiKey`
+  - added: `11 source`
+- `aiserver.v1.ApiKeyInventoryKey`
+  - added: `11 source`
+- `aiserver.v1.SearchApiKeysResponse`
+  - changed: `1 rows -> rows`
+- `aiserver.v1.ListTeamCredentialsFromFormerMembersResponse`
+  - changed: `1 rows -> rows`
+- `aiserver.v1.StaffSearchApiKeysResponse`
+  - changed: `1 rows -> rows`
+- `aiserver.v1.StaffListApiKeysResponse`
+  - changed: `1 rows -> rows`
+- `aiserver.v1.ServiceToken`
+  - added: `21 source`
+  - changed: `11 created_by -> created_by`
+- `aiserver.v1.OAuthAuthorizationScope`
+  - changed: `4 resource_type -> resource_type`
+- `aiserver.v1.OAuthGrantResource`
+  - changed: `1 type -> type`
+- `aiserver.v1.UnlistedMemberServerMember`
+  - changed: `3 first_seen_at -> first_seen_at`
+- `aiserver.v1.BackgroundAgentSettings`
+  - added: `36 personal_environments_policy`
+  - added: `37 cloud_agent_chat_visibility`
+  - removed: `33 route_scm_tokens_through_http_rules`
+  - changed: `10 egress_protection_mode -> egress_protection_mode`
+- `aiserver.v1.AutoRunSandboxingControls`
+  - changed: `4 sandbox_read_boundary -> sandbox_read_boundary`
+- `aiserver.v1.LocalToolControls`
+  - added: `7 default_local_execution_off`
+- `aiserver.v1.GetTeamAdminSettingsResponse`
+  - added: `131 invite_links_disabled`
+  - added: `132 readers_follow_connector_settings`
+  - added: `137 mcp_tool_limits`
+  - changed: `7 background_agent_settings -> background_agent_settings`
+  - changed: `9 mcp_controls -> mcp_controls`
+  - changed: `51 bitbucket_integration_settings -> bitbucket_integration_settings`
+  - changed: `68 sand_group_access_mode -> sand_group_access_mode`
+  - changed: `77 sand_box_sudo_controls -> sand_box_sudo_controls`
+- `aiserver.v1.GrokBotPagesConnectorControls`
+  - changed: `1 mode -> mode`
+- `aiserver.v1.UpdateTeamAdminSettingsRequest`
+  - changed: `8 background_agent_settings -> background_agent_settings`
+  - changed: `10 mcp_controls -> mcp_controls`
+  - changed: `51 bitbucket_integration_settings -> bitbucket_integration_settings`
+  - changed: `65 sand_group_access_mode -> sand_group_access_mode`
+- `aiserver.v1.UpdateTeamDefaultMemberBillingTierResponse`
+  - added: `4 revoke_unredeemed_codes`
+  - added: `5 revoke_only`
+- `aiserver.v1.CreateTeamFreeTrialCodeRequest`
+  - added: `4 revoke_unredeemed_codes`
+  - added: `5 revoke_only`
+- `aiserver.v1.CreateTeamFreeTrialCodeResponse`
+  - added: `2 revoked_codes`
+- `aiserver.v1.UnifiedBankedUsageReset`
+  - changed: `2 created_at -> created_at`
+  - changed: `3 expires_at -> expires_at`
+- `aiserver.v1.ListUnifiedBankedUsageResetsRequest`
+  - changed: `2 next_redeem_allowed_at -> next_redeem_allowed_at`
+  - changed: `3 next_team_redeem_allowed_at -> next_team_redeem_allowed_at`
+  - changed: `4 next_user_redeem_allowed_at -> next_user_redeem_allowed_at`
+- `aiserver.v1.ListUnifiedBankedUsageResetsResponse`
+  - changed: `2 next_redeem_allowed_at -> next_redeem_allowed_at`
+  - changed: `3 next_team_redeem_allowed_at -> next_team_redeem_allowed_at`
+  - changed: `4 next_user_redeem_allowed_at -> next_user_redeem_allowed_at`
+- `aiserver.v1.RedeemUnifiedBankedUsageResetRequest`
+  - changed: `2 redeemed_at -> redeemed_at`
+  - changed: `3 next_redeem_allowed_at -> next_redeem_allowed_at`
+- `aiserver.v1.RedeemUnifiedBankedUsageResetResponse`
+  - changed: `2 redeemed_at -> redeemed_at`
+  - changed: `3 next_redeem_allowed_at -> next_redeem_allowed_at`
+- `aiserver.v1.PendingUserAccessRequest`
+  - changed: `6 requested_at -> requested_at`
+- `aiserver.v1.SendBonfireInviteResponse`
+  - changed: `2 retry_after -> retry_after`
+- `aiserver.v1.GetPlanInfoRequest`
+  - added: `4 cloud_agent_plan_restriction`
+- `aiserver.v1.GetPlanInfoResponse`
+  - added: `4 cloud_agent_plan_restriction`
+- `aiserver.v1.GetPlanInfoResponse.PlanInfo`
+  - added: `15 kept_legacy_plan_name`
+- `aiserver.v1.RestoreCommerceStorePurchasesRequest`
+  - added: `2 apple_signed_transactions`
+- `aiserver.v1.RestoredCommerceStorePurchase`
+  - added: `4 apple_signed_transaction`
+- `aiserver.v1.OriginReviewPreferences`
+  - changed: `3 updated_at -> updated_at`
+- `aiserver.v1.MergeBotSettings`
+  - changed: `5 saved_at -> saved_at`
+- `aiserver.v1.GetUsageLimitPolicyStatusRequest`
+  - changed: `3 parameters -> parameters`
+- `aiserver.v1.AllowedModelSelection`
+  - changed: `3 parameters -> parameters`
+- `aiserver.v1.MidConversationModelRecommendationContext`
+  - added: `7 supports_first_party_limit_upsell_v2`
+- `aiserver.v1.XaiTeamPlanDiscount`
+  - changed: `4 ends_at -> ends_at`
+- `aiserver.v1.GetXaiTeamPlanManagementResponse`
+  - changed: `22 enterprise_trial_ends_at -> enterprise_trial_ends_at`
+- `aiserver.v1.UpdateSelfGithubAllowlistRequest`
+  - changed: `2 operation -> operation`
+- `aiserver.v1.ResolveGithubIdentitiesResponse.Result`
+  - changed: `3 matches -> matches`
+  - changed: `4 resolved_at -> resolved_at`
+- `aiserver.v1.RecordBugbotDeeplinkEventResponse`
+  - added: `14 page_cursor`
+  - added: `15 skip_total_count`
+- `aiserver.v1.GetFilteredUsageEventsRequest`
+  - added: `14 page_cursor`
+  - added: `15 skip_total_count`
+- `aiserver.v1.GetFilteredUsageEventsResponse`
+  - added: `4 next_page_cursor`
+- `aiserver.v1.TeamPendingInvite`
+  - added: `13 custom_role`
+- `aiserver.v1.UpdateTeamInviteLinkJoinApprovalSettingResponse`
+  - changed: `1 first_name -> team_id`
+  - changed: `2 last_name -> invite_links_disabled`
+- `aiserver.v1.ServiceAccountBudgetChange`
+  - changed: `2 result -> result`
+- `aiserver.v1.ServiceAccountBudget`
+  - added: `6 member_count`
+- `aiserver.v1.UpdateOrganizationRemoteControlSettingsRequest`
+  - added: `4 enabled_scope`
+  - added: `5 allowed_team_ids`
+  - added: `6 automatic_registration_scope`
+  - added: `7 automatic_registration_allowed_team_ids`
+- `aiserver.v1.GetTeamRemoteControlSettingsResponse`
+  - added: `4 organization_policy_applied`
+  - added: `5 inherited_organization_id`
+- `aiserver.v1.SlackConnectedWorkspace`
+  - changed: `3 linked_at -> linked_at`
+- `aiserver.v1.GetDailySpendByCategoryRequest`
+  - added: `16 grok_bot_id`
+- `aiserver.v1.PreviewAttachGroupToDirectoryResponse`
+  - changed: `1 changes -> changes`
+- `aiserver.v1.ScimTargetMapping`
+  - added: `13 custom_role`
+- `aiserver.v1.CreateScimTargetMappingRequest`
+  - added: `9 custom_role_id`
+- `aiserver.v1.DeleteTeamCommandResponse`
+  - changed: `6 disabled_surfaces -> disabled_surfaces`
+- `aiserver.v1.GlobalCommand`
+  - changed: `6 disabled_surfaces -> disabled_surfaces`
+- `aiserver.v1.GetGlobalCommandsRequest`
+  - changed: `1 surface -> surface`
+- `aiserver.v1.GetBugbotLearnedRulesResponse`
+  - changed: `1 rules -> rules`
+- `aiserver.v1.UpdateBugbotLearnedRuleResponse`
+  - changed: `1 rule -> rule`
+- `aiserver.v1.GetBugbotRuleByIdResponse`
+  - changed: `2 learned_rule -> learned_rule`
+- `aiserver.v1.SharedConversationCreator`
+  - added: `3 email`
+- `aiserver.v1.CanvasAccessPrincipal`
+  - added: `4 role`
+  - added: `5 on_owning_team`
+- `aiserver.v1.CanvasShareAccessState`
+  - added: `8 assignable_roles`
+- `aiserver.v1.GetTeamBackgroundAgentSettingsResponse`
+  - changed: `1 settings -> settings`
+- `aiserver.v1.UpdateTeamBackgroundAgentSettingsRequest`
+  - changed: `2 settings -> settings`
+- `aiserver.v1.ListUsageAlertsResponse`
+  - changed: `1 alerts -> alerts`
+- `aiserver.v1.CreateUsageAlertsResponse`
+  - changed: `1 created_alerts -> created_alerts`
+- `aiserver.v1.SkillDescriptor`
+  - changed: `7 custom_mode -> custom_mode`
+- `aiserver.v1.Plugin`
+  - changed: `49 backend_content -> backend_content`
+- `aiserver.v1.ListMarketplacePluginsResponse`
+  - added: `6 catalog_folded_plugins`
+- `aiserver.v1.PluginMcpServerLink`
+  - changed: `8 ambiguous -> ambiguous`
+- `aiserver.v1.TeamPluginsTableToolAccess`
+  - added: `4 refusal_reason`
+- `aiserver.v1.GetTeamSharepointConnectorResponse`
+  - added: `9 plugin_id`
+  - added: `10 policy_marketplace_id`
+- `aiserver.v1.ManagedSkill`
+  - changed: `8 custom_mode -> custom_mode`
+- `aiserver.v1.ListFinancialConnectionsRequest`
+  - changed: `5 created_at -> created_at`
+  - changed: `6 updated_at -> updated_at`
+- `aiserver.v1.FinancialConnection`
+  - changed: `5 created_at -> created_at`
+  - changed: `6 updated_at -> updated_at`
+- `aiserver.v1.StartFinancialLinkResponse`
+  - changed: `2 expires_at -> expires_at`
+- `aiserver.v1.GrokBatch`
+  - changed: `3 create_time -> create_time`
+  - changed: `4 expire_time -> expire_time`
+  - changed: `6 cancel_time -> cancel_time`
+- `aiserver.v1.GrokBatchCostBreakdown`
+  - changed: `3 calculation_time -> calculation_time`
+- `aiserver.v1.GrokBatchRequestMetadata`
+  - changed: `5 create_time -> create_time`
+  - changed: `6 finish_time -> finish_time`
+- `aiserver.v1.GrokFile`
+  - changed: `5 created_at -> created_at`
+  - changed: `6 expires_at -> expires_at`
+  - changed: `13 public_url_expires_at -> public_url_expires_at`
+- `aiserver.v1.CreateGrokFilePublicUrlResponse`
+  - changed: `2 expires_at -> expires_at`
+- `aiserver.v1.GrokCollectionChunkConfiguration`
+  - changed: `1 tokens_configuration -> tokens_configuration`
+- `aiserver.v1.GrokCollection`
+  - changed: `3 created_at -> created_at`
+- `aiserver.v1.GrokCollectionDocument`
+  - changed: `5 last_indexed_at -> last_indexed_at`
+- `aiserver.v1.ListGrokCollectionsRequest`
+  - changed: `5 sort_by -> sort_by`
+- `aiserver.v1.GrokRelatedCollection`
+  - changed: `3 created_at -> created_at`
+- `aiserver.v1.GrokTeamZdr`
+  - changed: `1 status -> status`
+- `aiserver.v1.DashboardApp`
+  - changed: `5 visibility -> visibility`
+- `aiserver.v1.DashboardAppReviewOverride`
+  - changed: `6 visibility -> visibility`
+- `aiserver.v1.AdmittedCustomModeState`
+  - changed: `5 source -> source`
+- `aiserver.v1.BootstrapStatsigRequest`
+  - added: `20 grok_build_route`
+- `aiserver.v1.LogStatsigExposuresRequest`
+  - added: `6 grok_build_route`
+- `agent.v1.AgentClientMessage`
+  - changed: `4 conversation_action -> conversation_action`
+- `agent.v1.TtftBreakdown`
+  - changed: `9 client_prep_legs -> client_prep_legs`
+- `agent.v1.NameAgentRequest`
+  - added: `3 client_llm_gateway_credential`
+- `agent.v1.GetUsableModelsRequest`
+  - added: `2 client_llm_gateway_credential`
+- `agent.v1.GetDefaultModelForCliRequest`
+  - changed: `1 model -> client_llm_gateway_credential`
+- `agent.v1.AgentHostSessionOptions`
+  - added: `20 hook_context`
+  - added: `21 agent_tooling`
+- `agent.v1.AgentHostSession`
+  - changed: `7 updated_at -> updated_at`
+  - changed: `19 created_at -> created_at`
+- `agent.v1.AgentHostModel`
+  - changed: `4 parameters -> parameters`
+- `agent.v1.SendAgentHostMessageRequest`
+  - changed: `5 turn_options -> turn_options`
+- `agent.v1.SendAgentHostActionRequest`
+  - changed: `2 action -> action`
+  - changed: `5 turn_options -> turn_options`
+- `agent.v1.RequestContextDecoration`
+  - added: `1005 web_search_route`
+- `agent.v1.PrewarmAgentHostTurnRequest`
+  - changed: `5 turn_options -> turn_options`
+- `agent.v1.ListQueuedAgentHostTurnsResponse`
+  - changed: `1 turns -> turns`
+- `agent.v1.QueuedAgentHostTurn`
+  - changed: `2 action -> action`
+- `agent.v1.AgentHostApprovalReadDetails`
+  - added: `4 team_control`
+- `agent.v1.AgentHostApprovalResult`
+  - added: `4 answered_by_the_person`
+- `agent.v1.AttachAgentHostSessionRequest`
+  - added: `7 include_saved_conversation_state`
+- `agent.v1.GetAgentHostDaemonInfoResponse`
+  - added: `17 plugin_import_policy`
+- `agent.v1.ConfigureAgentHostCodebaseSnapshotsRequest`
+  - removed: `3 agent_dot_dirs`
+- `agent.v1.SetAgentHostSessionTitleResponse`
+  - removed: `3 kind`
+  - removed: `4 checkpoint_blob_id`
+  - removed: `5 user_preview`
+  - removed: `6 reply_preview`
+  - removed: `7 created_at`
+  - removed: `8 label`
+  - changed: `1 node_id -> session_id`
+  - changed: `2 parent_node_id -> workspace_paths`
+- `agent.v1.AgentHostHistoryTreeNode`
+  - changed: `7 created_at -> created_at`
+- `agent.v1.UpdateAgentHostMcpServerRequest`
+  - changed: `5 tool_group -> tool_group`
+- `agent.v1.AgentHostSessionEvent`
+  - added: `16 saved`
+  - changed: `1002 history_revision -> history_revision`
+- `agent.v1.AgentHostReconnectTrigger`
+  - added: `15 connect_failure_class`
+- `agent.v1.AgentHostTurnOptions`
+  - changed: `47 private_inference_admin_model_policy -> private_inference_admin_model_policy`
+- `aiserver.v1.Trigger`
+  - changed: `2 git -> git`
+- `aiserver.v1.Workflow`
+  - added: `33 grok_bot_room_id`
+- `aiserver.v1.CronTrigger`
+  - changed: `4 exact -> exact`
+- `aiserver.v1.GitPullRequestReviewRequestedEvent`
+  - added: `2 requested_reviewer`
+- `aiserver.v1.DeclarativeSource`
+  - changed: `3 filter -> filter`
+- `aiserver.v1.DeclarativeSource.Source`
+  - added: `12 product`
+- `aiserver.v1.EventFilter`
+  - changed: `1 filter -> filter`
+- `aiserver.v1.GitPrAction`
+  - added: `5 post_as`
+- `aiserver.v1.PrCommentAction`
+  - added: `5 post_as`
+- `aiserver.v1.AutomationWithOwner`
+  - changed: `1 workflow -> workflow`
+  - changed: `4 mcp_auth_states -> mcp_auth_states`
+- `aiserver.v1.ListHostedFlaggedVulnerabilitiesRequest`
+  - added: `2 summary_only`
+- `aiserver.v1.ListHostedFlaggedVulnerabilitiesResponse`
+  - added: `3 summary_only`
+- `aiserver.v1.UpdateHostedFlaggedVulnerabilityRequest`
+  - added: `8 summary_only`
+- `aiserver.v1.FactoryVulnerabilityVerification`
+  - added: `28 verdict_kind`
+  - added: `29 patch_outcome`
+- `aiserver.v1.GetManagedAutomationTeamSettingsResponse`
+  - changed: `1 settings -> settings`
+- `aiserver.v1.UpdateManagedAutomationTeamSettingsResponse`
+  - changed: `1 settings -> settings`
+- `aiserver.v1.CreateWorkflowFromTemplateResponse`
+  - changed: `1 workflow -> workflow`
+- `aiserver.v1.MCPServerRegistration`
+  - changed: `2 info -> info`
+- `aiserver.v1.GetAvailableMcpServersResponse.McpServerInfo`
+  - added: `38 grok_oauth_sign_out`
+- `aiserver.v1.GetAvailableMcpServersResponse.McpAccountInfo`
+  - added: `7 enabled_bundle_rows`
+  - added: `8 microsoft_account_type`
+  - added: `9 shared_mailboxes`
+- `aiserver.v1.McpOAuthRefreshLockBeginRequest`
+  - changed: `2 executor_kind -> executor_kind`
+- `aiserver.v1.ConnectorSuiteSelection`
+  - added: `3 bundle_row_ids`
+- `aiserver.v1.DeleteMcpOAuthAccountResponse`
+  - added: `2 account_key`
+  - added: `3 address`
+  - changed: `1 plugin_id -> server_url`
+- `aiserver.v1.ConnectorSettingsChange`
+  - added: `14 plugins_first_party`
+  - added: `15 plugins_third_party_imports`
+  - added: `16 plugins_local_imports`
+  - added: `17 where_connectors_run`
+  - changed: `1 op -> op`
+- `aiserver.v1.ConnectorSettingsEntryAddedLine`
+  - changed: `1 entry -> entry`
+- `aiserver.v1.ConnectorSettingsEntryAccessLine`
+  - changed: `1 entry -> entry`
+- `aiserver.v1.ConnectorSettingsAllowedToolsLine`
+  - changed: `1 entry -> entry`
+- `aiserver.v1.ConnectorSettingsToolValueLine`
+  - added: `5 locked`
+  - changed: `1 entry -> entry`
+- `aiserver.v1.ConnectorSettingsLimitLine`
+  - changed: `1 entry -> entry`
+- `aiserver.v1.ConnectorSettingsSaved`
+  - added: `7 plugin_servers`
+- `aiserver.v1.ConnectorSettingsChangeDone`
+  - added: `13 plugins_first_party`
+  - added: `14 plugins_third_party_imports`
+  - added: `15 plugins_local_imports`
+  - added: `16 where_connectors_run`
+- `aiserver.v1.ConnectorSettingsEntryAddedDone`
+  - changed: `1 entry -> entry`
+- `aiserver.v1.ConnectorSettingsEntryAccessDone`
+  - changed: `1 entry -> entry`
+- `aiserver.v1.ConnectorSettingsAllowedToolsDone`
+  - changed: `1 entry -> entry`
+- `aiserver.v1.ConnectorSettingsToolValueDone`
+  - added: `8 after_default`
+  - changed: `1 entry -> entry`
+- `aiserver.v1.ConnectorSettingsLimitDone`
+  - changed: `1 entry -> entry`
+- `aiserver.v1.ConnectorSettingsFillNote`
+  - added: `18 for_grok_bot_alone`
+  - changed: `3 entry -> entry`
+- `aiserver.v1.TeamConnectorRowsAndEntriesWritten`
+  - changed: `1 added -> added`
+  - changed: `2 removed -> removed`
+- `aiserver.v1.TeamConnectorRowsWithoutEntries`
+  - changed: `1 added -> added`
+  - changed: `2 removed -> removed`
+- `aiserver.v1.GetTeamConnectorSettingsRequest`
+  - added: `2 removal_reach_of_plugin_id`
+- `aiserver.v1.ConnectorSettingsStoredSetOrganizationGroupsNotShown`
+  - removed: `2 revision`
+  - removed: `3 move_revision`
+  - changed: `1 team_set -> team_id`
+- `aiserver.v1.ConnectorSettingsStoredSet`
+  - added: `4 move_report`
+  - added: `5 moved_at_ms`
+  - added: `6 readers_follow_the_set`
+  - added: `7 a_removal_takes_out_a_listed_plugins_entry`
+  - added: `8 removal_reach`
+- `aiserver.v1.ConnectorAccessAnswerAskedConnector`
+  - changed: `1 entry -> entry`
+- `aiserver.v1.ConnectorAccessAnswerLineReference`
+  - added: `10 for_grok_bot`
+  - changed: `2 entry -> entry`
+- `aiserver.v1.WaterfallSpan`
+  - changed: `3 start_time -> start_time`
+- `aiserver.v1.WaterfallSpanEnd`
+  - changed: `1 timestamp -> timestamp`
+- `aiserver.v1.WaterfallSpanLog`
+  - changed: `1 timestamp -> timestamp`
+  - changed: `3 level -> level`
+- `aiserver.v1.WaterfallSpanStatus`
+  - changed: `1 timestamp -> timestamp`
+- `aiserver.v1.ReportInlineActionResponse`
+  - added: `3 duration`
+  - added: `4 execution_start`
+  - added: `5 forced_style_and_layout_duration`
+  - added: `6 pause_duration`
+  - added: `7 source_url`
+  - added: `8 source_function_name`
+  - added: `9 source_char_position`
+  - added: `10 invoker`
+  - added: `11 invoker_type`
+  - added: `12 window_attribution`
+  - changed: `1 metrics -> name`
+  - changed: `2 metrics_list -> start_time`
+- `aiserver.v1.PerformanceEvent`
+  - changed: `2 timestamp -> timestamp`
+- `aiserver.v1.SystemMetadata`
+  - changed: `1 timestamp -> timestamp`
+- `aiserver.v1.CapturedProfile`
+  - changed: `1 timestamp -> timestamp`
+- `aiserver.v1.CapturedWebProfile`
+  - changed: `1 timestamp -> timestamp`
+- `aiserver.v1.SubmitInteractionWindowRequest`
+  - changed: `1 time_origin -> time_origin`
+- `aiserver.v1.PerformanceMetric`
+  - changed: `1 timestamp -> timestamp`
+- `aiserver.v1.TraceSpan`
+  - changed: `5 start_time -> start_time`
+  - changed: `6 end_time -> end_time`
+- `aiserver.v1.StreamInlineLongCompletionRequest`
+  - changed: `14 model_details -> model_details`
+- `aiserver.v1.StreamAiPreviewsRequest`
+  - changed: `14 model_details -> model_details`
+- `origin.v1.RepoSummary`
+  - changed: `10 last_pushed_at -> last_pushed_at`
+  - changed: `17 deleted_at -> deleted_at`
+  - changed: `21 created_at -> created_at`
+  - changed: `22 updated_at -> updated_at`
+- `origin.v1.ListHostedReposRequest`
+  - changed: `4 order_by -> order_by`
+- `origin.v1.DetachRepoMirrorResponse`
+  - changed: `3 created_at -> created_at`
+  - changed: `4 updated_at -> updated_at`
+- `origin.v1.RepoMirrorDeployKeyInfo`
+  - changed: `3 created_at -> created_at`
+  - changed: `4 updated_at -> updated_at`
+- `origin.v1.TransitionRepoMirrorStatusRequest`
+  - changed: `2 transition -> transition`
+- `origin.v1.MirrorFetchProgress`
+  - changed: `3 heartbeat_at -> heartbeat_at`
+- `origin.v1.RepoMirrorTransitionJob`
+  - changed: `3 transition -> transition`
+- `origin.v1.Repo`
+  - changed: `10 created_at -> created_at`
+  - changed: `11 updated_at -> updated_at`
+  - changed: `12 last_pushed_at -> last_pushed_at`
+  - changed: `21 deleted_at -> deleted_at`
+- `origin.v1.SecretScanningAlertLocation`
+  - changed: `7 created_at -> created_at`
+- `origin.v1.SecretScanningAlert`
+  - added: `12 other_open_repo_count`
+  - changed: `5 closed_at -> closed_at`
+  - changed: `7 created_at -> created_at`
+- `origin.v1.RepoCloneKitGeneration`
+  - changed: `6 last_published_at -> last_published_at`
+- `origin.v1.GetAuthorizedNamespacesRequest`
+  - added: `4 include_reviewer_group_management`
+- `origin.v1.AuthorizedNamespace`
+  - added: `6 reviewer_group_management_available`
+- `git_forge.v1.GetTreeResponse`
+  - changed: `1 tree -> tree`
+- `git_forge.v1.CommitFileDelete`
+  - changed: `3 delete -> delete`
+- `git_forge.v1.CommitFileOperation`
+  - changed: `3 delete -> delete`
+- `git_forge.v1.FileContent`
+  - added: `6 media_proxy`
+- `origin.v1.CursorInboxSectionSnapshot`
+  - changed: `10 created_at -> created_at`
+  - changed: `11 updated_at -> updated_at`
+- `origin.v1.Change`
+  - changed: `10 created_at -> created_at`
+  - changed: `11 updated_at -> updated_at`
+  - changed: `12 merged_at -> merged_at`
+  - changed: `13 closed_at -> closed_at`
+- `origin.v1.Version`
+  - changed: `6 created_at -> created_at`
+- `origin.v1.CreateChangeRequest`
+  - changed: `7 parent_change -> parent_change`
+- `origin.v1.CreateChangeResponse`
+  - added: `5 media_proxy`
+- `origin.v1.RevertPullRequestRequest`
+  - changed: `1 change -> change`
+- `origin.v1.RevertPullRequestResponse`
+  - added: `6 unchanged`
+- `origin.v1.UpdateChangeRequest`
+  - changed: `1 change -> change`
+  - changed: `4 parent_change -> parent_change`
+- `origin.v1.UpdateChangeResponse`
+  - added: `4 media_proxy`
+- `origin.v1.UpdateChangeBranchRequest`
+  - changed: `1 change -> change`
+  - changed: `2 method -> method`
+- `origin.v1.DeleteChangeHeadBranchRequest`
+  - changed: `1 change -> change`
+- `origin.v1.RestorePullRequestBranchRequest`
+  - changed: `1 change -> change`
+- `origin.v1.RetargetChangeRequest`
+  - changed: `1 change -> change`
+- `origin.v1.FoldChangeRequest`
+  - changed: `1 change -> change`
+- `origin.v1.FoldChangeResponse`
+  - changed: `1 tree -> tree`
+  - changed: `2 leaf -> leaf`
+- `origin.v1.LandChangeTreePathRequest`
+  - changed: `1 tree -> tree`
+  - changed: `2 leaf -> leaf`
+- `origin.v1.SplitChangeIntoStackRequest`
+  - changed: `1 change -> change`
+- `origin.v1.UpdateChangeMetadataRequest`
+  - changed: `1 change -> change`
+- `origin.v1.UpdateChangeMetadataResponse`
+  - added: `2 media_proxy`
+- `origin.v1.UpdateChangeStatusRequest`
+  - changed: `1 change -> change`
+- `origin.v1.CommandeerChangeRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ReviewDismissal`
+  - changed: `1 dismissed_at -> dismissed_at`
+- `origin.v1.Review`
+  - changed: `8 created_at -> created_at`
+  - changed: `12 submitted_at -> submitted_at`
+- `origin.v1.ChangeTimelineEvent`
+  - added: `47 ruleset_bypass_reason`
+  - changed: `3 created_at -> created_at`
+- `origin.v1.Comment`
+  - changed: `7 created_at -> created_at`
+  - changed: `8 updated_at -> updated_at`
+- `origin.v1.CreateReviewRequest`
+  - changed: `1 change -> change`
+- `origin.v1.CreateReviewResponse`
+  - added: `2 media_proxy`
+- `origin.v1.SetPullRequestBotReviewStatusResponse`
+  - changed: `1 change -> change`
+- `origin.v1.UpdateReviewRequest`
+  - changed: `1 change -> change`
+- `origin.v1.UpdateReviewResponse`
+  - added: `2 media_proxy`
+- `origin.v1.DismissReviewRequest`
+  - changed: `1 change -> change`
+- `origin.v1.DismissReviewResponse`
+  - added: `2 media_proxy`
+- `origin.v1.ListReviewsRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ListReviewsResponse`
+  - added: `2 media_proxy`
+- `origin.v1.ListChangeTimelineEventsRequest`
+  - changed: `1 change -> change`
+- `origin.v1.CreateCommentRequest`
+  - changed: `1 change -> change`
+- `origin.v1.CreateCommentResponse`
+  - added: `2 media_proxy`
+- `origin.v1.ListCommentsRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ListCommentsResponse`
+  - added: `2 media_proxy`
+- `origin.v1.ChangeAssignment`
+  - changed: `8 created_at -> created_at`
+  - changed: `9 updated_at -> updated_at`
+  - changed: `12 assigned_user -> assigned_user`
+  - changed: `13 assigned_group -> assigned_group`
+- `origin.v1.ReviewRequestEvent`
+  - changed: `9 created_at -> created_at`
+  - changed: `11 assigned_user -> assigned_user`
+  - changed: `12 assigned_group -> assigned_group`
+- `origin.v1.ListReviewRequestEventsRequest`
+  - changed: `1 change -> change`
+- `origin.v1.RequestReviewRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ApplyReviewRequestChangesRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ApplyReviewRequestChangesResponse`
+  - changed: `1 change -> change`
+- `origin.v1.RequestReviewsRequest`
+  - changed: `1 change -> change`
+- `origin.v1.CloseReviewRequestRequest`
+  - changed: `1 change -> change`
+- `origin.v1.CloseReviewRequestResponse`
+  - changed: `1 change -> change`
+- `origin.v1.AddAssigneeRequest`
+  - changed: `1 change -> change`
+- `origin.v1.RemoveAssigneeRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ListOriginRepoReviewerCandidatesRequest`
+  - added: `7 team_name_reviewer_group_slugs`
+- `origin.v1.ListOriginRepoReviewerCandidatesResponse`
+  - changed: `1 users -> users`
+  - changed: `2 groups -> groups`
+- `origin.v1.GetChangeRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ChangeReviewingBot`
+  - changed: `2 expires_at -> expires_at`
+- `origin.v1.ChangeMergeWhenReadySummary`
+  - changed: `9 lock_expires_at -> lock_expires_at`
+- `origin.v1.GetChangeResponse`
+  - added: `22 media_proxy`
+  - changed: `5 viewer_last_viewed_at -> viewer_last_viewed_at`
+  - changed: `6 viewer_timeline_viewed_at -> viewer_timeline_viewed_at`
+- `origin.v1.GetChangeCodeownersApplicationRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ChangeCodeownersMatchPath`
+  - changed: `2 reason -> reason`
+- `origin.v1.GetChangeStackRequest`
+  - changed: `1 change -> change`
+- `origin.v1.GetProjectedLatestVersionsResponse`
+  - changed: `1 entries -> entries`
+- `origin.v1.ListChangeCommitsRequest`
+  - changed: `1 change -> change`
+- `origin.v1.GetFocusedGroupsOfChangesRequest`
+  - changed: `9 github_after -> github_after`
+- `origin.v1.FocusedGithubGroup`
+  - changed: `4 next_keyset -> next_keyset`
+- `origin.v1.SectionOfChanges`
+  - changed: `10 created_at -> created_at`
+  - changed: `11 updated_at -> updated_at`
+  - changed: `12 merged_at -> merged_at`
+  - changed: `13 closed_at -> closed_at`
+  - changed: `32 viewer_last_viewed_at -> viewer_last_viewed_at`
+- `origin.v1.SectionOfChangesReviewer`
+  - changed: `3 reviewed_at -> reviewed_at`
+- `origin.v1.SectionOfChangesFilter`
+  - changed: `15 review_status -> review_status`
+  - changed: `19 num_files_changed -> num_files_changed`
+- `origin.v1.SectionOfChangesFilterTimeRange`
+  - changed: `2 from -> from`
+  - changed: `3 to -> to`
+- `origin.v1.InboxGithubPullRequest`
+  - changed: `16 created_at -> created_at`
+  - changed: `17 updated_at -> updated_at`
+  - changed: `18 merged_at -> merged_at`
+  - changed: `19 closed_at -> closed_at`
+- `origin.v1.InboxBucketRowReadState`
+  - changed: `1 last_read_at -> last_read_at`
+- `origin.v1.StartReviewRequest`
+  - changed: `1 change -> change`
+- `origin.v1.SubmitReviewRequest`
+  - changed: `1 change -> change`
+- `origin.v1.SubmitReviewResponse`
+  - added: `2 media_proxy`
+- `origin.v1.DiscardPendingReviewRequest`
+  - changed: `1 change -> change`
+- `origin.v1.DiscardPendingReviewResponse`
+  - changed: `1 change -> change`
+- `origin.v1.GetPendingReviewRequest`
+  - changed: `1 change -> change`
+- `origin.v1.GetPendingReviewResponse`
+  - added: `4 media_proxy`
+- `origin.v1.CheckChangeCreationAccessResponse`
+  - changed: `1 change -> change`
+- `origin.v1.CreateOwnershipExemptionRequest`
+  - changed: `1 change -> change`
+- `origin.v1.OwnershipExemption`
+  - changed: `6 created_at -> created_at`
+- `origin.v1.SubmitPullRequestGateReportRequest`
+  - changed: `1 change -> change`
+- `origin.v1.StartPullRequestGateRunRequest`
+  - changed: `1 change -> change`
+- `origin.v1.PullRequestGateRun`
+  - changed: `4 deadline_at -> deadline_at`
+- `origin.v1.ReportPullRequestGateProgressRequest`
+  - changed: `1 change -> change`
+- `origin.v1.UploadPullRequestGateTranscriptRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ResolvePullRequestAttachmentRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ResolvePullRequestAttachmentResponse`
+  - changed: `2 expires_at -> expires_at`
+- `origin.v1.GetPullRequestGateTranscriptRequest`
+  - changed: `1 change -> change`
+- `origin.v1.GetPullRequestGateTranscriptResponse`
+  - added: `4 media_proxy`
+- `origin.v1.PullRequestGateReport`
+  - changed: `14 created_at -> created_at`
+- `origin.v1.PullRequestGateReportAudit`
+  - changed: `3 completed_at -> completed_at`
+- `origin.v1.ListPullRequestGateReportsRequest`
+  - changed: `1 change -> change`
+- `origin.v1.GetGateReportAuditInputRequest`
+  - changed: `1 change -> change`
+- `origin.v1.GetGateReportAuditInputResponse`
+  - changed: `1 input -> input`
+- `origin.v1.CompleteGateReportAuditRequest`
+  - changed: `1 change -> change`
+- `origin.v1.PersonalGate`
+  - changed: `4 created_at -> created_at`
+  - changed: `5 updated_at -> updated_at`
+- `origin.v1.ExemptPullRequestPersonalGateRequest`
+  - changed: `1 change -> change`
+- `origin.v1.PersonalGateExemption`
+  - changed: `4 created_at -> created_at`
+- `origin.v1.RemovePullRequestPersonalGateExemptionRequest`
+  - changed: `1 change -> change`
+- `origin.v1.RecordAgenticOwnersRiskRatingRequest`
+  - changed: `1 change -> change`
+- `origin.v1.AgenticOwnersRiskRating`
+  - changed: `9 created_at -> created_at`
+- `aiserver.v1.IndividualUnifyEligibilitySubject`
+  - added: `2 pending_merge_only`
+- `aiserver.v1.AccountCollapseRun`
+  - changed: `5 created_at -> created_at`
+  - changed: `6 updated_at -> updated_at`
+- `aiserver.v1.CollapseCandidate`
+  - added: `18 legacy_privacy_resolution`
+  - added: `19 legacy_privacy_switch_cursor_resource_id`
+  - changed: `7 last_sign_in_at -> last_sign_in_at`
+- `aiserver.v1.ListCollapseCandidatesResponse`
+  - added: `15 x_entry_enabled`
+  - added: `16 x_app_entry_enabled`
+- `aiserver.v1.CursorAccountChecks`
+  - added: `4 grok_bot_store_subscription`
+  - added: `5 same_email_connect`
+- `aiserver.v1.UnificationIntent`
+  - changed: `6 created_at -> created_at`
+  - changed: `7 updated_at -> updated_at`
+  - changed: `13 x_hosted_flow_returned_at -> x_hosted_flow_returned_at`
+- `aiserver.v1.GetUnificationIntentResponse`
+  - added: `33 legacy_privacy_resolution`
+  - added: `34 legacy_privacy_switch_cursor_resource_id`
+  - changed: `3 merge_status -> merge_status`
+  - changed: `4 merged_at -> merged_at`
+- `aiserver.v1.UnifyGrokConflictUnlink.Offered`
+  - changed: `2 next_unlink_allowed_at -> next_unlink_allowed_at`
+- `aiserver.v1.UnifyGrokConflictUnlink.Refused`
+  - changed: `2 next_unlink_allowed_at -> next_unlink_allowed_at`
+- `aiserver.v1.GetUnifyCtaRequest`
+  - changed: `2 audience -> audience`
+- `aiserver.v1.GetUnifyCtaResponse`
+  - changed: `2 audience -> audience`
+- `aiserver.v1.FinalizeIndividualUnificationRequest`
+  - added: `7 legacy_privacy_replacement_mode`
+  - added: `8 legacy_privacy_consented_cursor_resource_id`
+- `aiserver.v1.FinalizeIndividualUnificationResponse`
+  - changed: `1 merge_status -> merge_status`
+  - changed: `2 merged_at -> merged_at`
+- `aiserver.v1.GetXaiUnificationIntentResponse`
+  - added: `7 legacy_privacy_resolution`
+  - added: `8 legacy_privacy_switch_cursor_resource_id`
+  - changed: `2 merge_status -> merge_status`
+  - changed: `3 merged_at -> merged_at`
+- `aiserver.v1.SelectXaiUnificationCursorAccountRequest`
+  - added: `3 same_email_account`
+- `aiserver.v1.UnlinkGrokAccountResponse`
+  - changed: `3 next_unlink_allowed_at -> next_unlink_allowed_at`
+- `aiserver.v1.ListXaiUnificationCollapseCandidatesRequest`
+  - removed: `2 return_uri`
+  - removed: `3 login_hint`
+  - changed: `1 redirect_uri -> include_legacy_privacy_resolution`
+- `aiserver.v1.AdvanceXaiUnificationIntentRequest`
+  - added: `6 legacy_privacy_replacement_mode`
+  - added: `7 legacy_privacy_consented_cursor_resource_id`
+- `aiserver.v1.AdvanceXaiUnificationIntentResponse`
+  - added: `6 legacy_privacy_resolution`
+  - added: `7 legacy_privacy_switch_cursor_resource_id`
+  - changed: `2 merge_status -> merge_status`
+  - changed: `3 merged_at -> merged_at`
+- `aiserver.v1.StartXaiCursorAccountLinkResponse`
+  - changed: `4 replaced_shadow_created_at -> replaced_shadow_created_at`
+- `aiserver.v1.PeekXaiCursorAccountLinkContinuationResponse`
+  - changed: `3 replaced_shadow_created_at -> replaced_shadow_created_at`
+- `aiserver.v1.EnterpriseGrokMigration`
+  - changed: `5 consented_at -> consented_at`
+  - changed: `6 completed_at -> completed_at`
+- `aiserver.v1.EnterpriseGrokMigrationIssue`
+  - changed: `6 accounts -> accounts`
+- `aiserver.v1.EnterpriseGrokConflictingAccount`
+  - changed: `6 last_active_at -> last_active_at`
+- `aiserver.v1.EnterpriseGrokMigrationEligibility`
+  - changed: `4 started_at -> started_at`
+  - changed: `5 completed_at -> completed_at`
+- `aiserver.v1.GetTeamUnifiedStatusInternalResponse`
+  - changed: `1 status -> status`
+- `aiserver.v1.ReportGrokCreditPackPurchaseRequest.Apple`
+  - added: `2 bundle_id`
+- `aiserver.v1.ResolveUnifiedTeamStartRequest`
+  - added: `6 free_requires_invitee`
+- `aiserver.v1.ResolveUnifiedTeamStartResponse`
+  - added: `6 free_requires_invitee`
+- `aiserver.v1.StartUnifiedTeamCheckoutRequest`
+  - added: `4 invites_before_create`
+  - added: `5 invitee_emails`
+  - added: `6 attribution_surface`
+- `aiserver.v1.StartUnifiedTeamCheckoutResponse`
+  - added: `5 reason`
+  - added: `6 invite_results`
+- `aiserver.v1.CreateGrokSignInLinkRequest`
+  - added: `3 spacexsi_host`
+- `aiserver.v1.GetUnifyWaitlistStatusRequest`
+  - changed: `2 joined_at -> joined_at`
+  - changed: `3 granted_at -> granted_at`
+- `aiserver.v1.GetUnifyWaitlistStatusResponse`
+  - changed: `2 joined_at -> joined_at`
+  - changed: `3 granted_at -> granted_at`
+- `aiserver.v1.JoinUnifyWaitlistRequest`
+  - changed: `2 joined_at -> joined_at`
+- `aiserver.v1.JoinUnifyWaitlistResponse`
+  - changed: `2 joined_at -> joined_at`
+- `origin.v1.GetBlameClientRequest`
+  - added: `4 start_line`
+  - added: `5 end_line`
+- `aiserver.v1.InferenceStreamRequest`
+  - added: `32 grok_bot_session_id`
+  - changed: `27 compaction_trigger -> compaction_trigger`
+- `aiserver.v1.InferenceRequestedModel`
+  - changed: `3 parameters -> parameters`
+- `aiserver.v1.InferenceCoreMessage`
+  - changed: `16 assistant_part_order -> assistant_part_order`
+- `aiserver.v1.InferenceStreamResponse`
+  - changed: `3 usage -> usage`
+- `aiserver.v1.InferenceExtendedUsageInfo`
+  - added: `8 analytics_reasoning_tokens`
+  - added: `9 analytics_reasoning_tokens_outside_output`
+  - added: `10 analytics_cache_write_tokens`
+- `aiserver.v1.InferenceResponseMessage`
+  - changed: `10 assistant_part_order -> assistant_part_order`
+- `aiserver.v1.RunInferenceClientMessage`
+  - changed: `4 finish_run -> finish_run`
+- `aiserver.v1.RunInferenceDeltaBaseSeed`
+  - changed: `2 request -> request`
+- `aiserver.v1.RunInferenceRunRequest`
+  - added: `33 supports_progress_updates_prompt`
+- `aiserver.v1.RunInferenceInvokeModel`
+  - changed: `2 request -> request`
+- `aiserver.v1.RunInferenceSubagentModelConfig`
+  - changed: `8 parent_model_parameters -> parent_model_parameters`
+- `aiserver.v1.CustomerEvalAbsoluteTimeWindow`
+  - changed: `1 start_at -> start_at`
+  - changed: `2 end_at -> end_at`
+- `aiserver.v1.GetCustomerEvalRunAggregatesResponse`
+  - changed: `6 started_at -> started_at`
+  - changed: `7 completed_at -> completed_at`
+- `aiserver.v1.GrokBotAccessWallBlock`
+  - added: `3 kind`
+- `aiserver.v1.GrokBotAccessPrincipal`
+  - added: `10 limited_by_restriction`
+- `aiserver.v1.GrokBotAgentAccessState`
+  - added: `11 restriction`
+- `aiserver.v1.ClientEvent`
+  - changed: `2 created_at -> created_at`
+  - changed: `3 expires_at -> expires_at`
+- `aiserver.v1.ClientUsageApproachingLimit`
+  - changed: `2 resets_at -> resets_at`
+- `aiserver.v1.ClientUsageExhausted`
+  - changed: `2 resets_at -> resets_at`
+- `aiserver.v1.GetTeamGrokBotTrialResponse`
+  - changed: `2 expires_at -> expires_at`
+- `aiserver.v1.TeamGrokBotAdminAgentFilter`
+  - added: `8 identity_bots_only`
+  - changed: `1 state -> state`
+- `aiserver.v1.TeamGrokBotAdminAgentRow`
+  - added: `28 identity_bot`
+  - changed: `8 created_at -> created_at`
+  - changed: `9 deleted_at -> deleted_at`
+  - changed: `18 team_approved_at -> team_approved_at`
+- `aiserver.v1.ListTeamGrokBotAgentsAdminResponse`
+  - added: `6 identity_bots_enabled`
+- `aiserver.v1.TeamGrokBotRoiPreviewNoun`
+  - added: `4 output_group_key`
+  - added: `5 raw_verb`
+- `aiserver.v1.GetTeamGrokBotRoiPreviewResponse`
+  - added: `26 bot_spend_by_model_enabled`
+- `aiserver.v1.GetTeamGrokBotRoiBotRequest`
+  - added: `4 skip_usage`
+- `aiserver.v1.TeamGrokBotRoiBotOutput`
+  - added: `5 output_group_key`
+  - added: `6 raw_verb`
+- `aiserver.v1.TeamGrokBotRoiOutcomeEntry`
+  - added: `16 slack_thread`
+  - added: `17 initiator`
+  - added: `18 noun_label_singular`
+- `aiserver.v1.ExecuteSandMcpToolRequest`
+  - added: `16 decision_only`
+  - added: `17 listed_tool_value`
+- `aiserver.v1.UpdateTeamGrokBotCapabilitiesRequest`
+  - added: `27 local_execution_default_off`
+- `aiserver.v1.SetTeamGrokBotAgentTeamApprovedResponse`
+  - changed: `1 team_approved_at -> team_approved_at`
+- `aiserver.v1.ListOrganizationGrokBotAttributeAccessRulesResponse`
+  - changed: `1 rules -> rules`
+- `aiserver.v1.SetOrganizationGrokBotAttributeAccessRuleResponse`
+  - changed: `1 rule -> rule`
+- `aiserver.v1.DeleteOrganizationGrokBotAttributeAccessRuleResponse`
+  - changed: `1 group_id -> user_id`
+  - changed: `2 group_name -> group_id`
+  - changed: `3 deleted -> display_name`
+- `aiserver.v1.GrokBotAttributeWallRule`
+  - changed: `4 effect -> effect`
+- `aiserver.v1.SetOrganizationGrokBotAttributeWallRuleRequest`
+  - changed: `3 effect -> effect`
+- `aiserver.v1.TransferTeamGrokBotAgentsResponse`
+  - changed: `1 items -> items`
+- `aiserver.v1.GetEnterpriseGrokBotTeamTrialInternalResponse`
+  - changed: `2 eligible_at -> eligible_at`
+  - changed: `3 expires_at -> expires_at`
+  - changed: `4 revoked_at -> revoked_at`
+- `aiserver.v1.SetEnterpriseGrokBotTeamTrialExpirationInternalRequest`
+  - changed: `2 expires_at -> expires_at`
+- `aiserver.v1.SetEnterpriseGrokBotTeamTrialExpirationInternalResponse`
+  - changed: `1 expires_at -> expires_at`
+- `aiserver.v1.StartEnterpriseGrokBotTeamTrialInternalRequest`
+  - changed: `2 expires_at -> expires_at`
+- `aiserver.v1.StartEnterpriseGrokBotTeamTrialInternalResponse`
+  - changed: `2 eligible_at -> eligible_at`
+  - changed: `3 expires_at -> expires_at`
+- `aiserver.v1.UseSandBankedResetResponse`
+  - changed: `1 new_current_period_start -> new_current_period_start`
+- `aiserver.v1.ListSandBankedResetsRequest`
+  - changed: `2 created_at -> created_at`
+  - changed: `3 expires_at -> expires_at`
+- `aiserver.v1.SandBankedReset`
+  - changed: `2 created_at -> created_at`
+  - changed: `3 expires_at -> expires_at`
+- `aiserver.v1.MarkGrokBotTrainingOptInPromptSeenRequest`
+  - added: `5 placement`
+- `aiserver.v1.MarkGrokBotTrainingOptInPromptSeenResponse`
+  - added: `5 placement`
+- `aiserver.v1.AttestedTrialOffer`
+  - added: `5 placement`
+- `aiserver.v1.GetSandAccessStatusResponse`
+  - added: `27 can_defer_paywall_to_app`
+  - changed: `15 unified_access_paywall -> unified_access_paywall`
+- `aiserver.v1.ListSandMachinesRequest`
+  - added: `10 app`
+- `aiserver.v1.SandMachine`
+  - added: `10 app`
+- `aiserver.v1.SandTrialCredits`
+  - changed: `3 expires_at -> expires_at`
+- `aiserver.v1.GetSandUsageStatusResponse`
+  - added: `45 limit_screen_cta_treatment`
+  - added: `46 usage_warning_config`
+  - added: `47 one_tap_top_up`
+  - added: `48 team_on_demand`
+  - changed: `1 current_period_start -> current_period_start`
+  - changed: `2 next_reset_timestamp_utc -> next_reset_timestamp_utc`
+  - changed: `10 sand_trial_expires_at -> sand_trial_expires_at`
+  - changed: `26 next_banked_reset_redeem_at -> next_banked_reset_redeem_at`
+- `aiserver.v1.SandPlanStanding`
+  - changed: `3 payment_due_by -> payment_due_by`
+  - changed: `5 ends_at -> ends_at`
+- `aiserver.v1.SandActiveAccountMerge`
+  - changed: `2 started_at -> started_at`
+- `aiserver.v1.SandAdditionalUsageLimit`
+  - changed: `4 resets_at -> resets_at`
+- `aiserver.v1.GetGrokBotUsageBreakdownRequest`
+  - added: `2 include_on_demand`
+  - added: `3 include_by_automation`
+- `aiserver.v1.GrokBotUsagePpmSplits`
+  - added: `5 by_automation`
+- `aiserver.v1.GrokBotUsageCentsSplits`
+  - added: `5 by_automation`
+- `aiserver.v1.GetGrokBotUsageBreakdownResponse`
+  - added: `4 on_demand`
+- `aiserver.v1.ClaimSandTrialAndroidPlayIntegrity`
+  - added: `4 play_integrity_cloud_project_number`
+- `aiserver.v1.StartSandTrialResponse.Activated`
+  - changed: `2 expires_at -> expires_at`
+- `aiserver.v1.CancelSandTrialRequest`
+  - changed: `1 status -> status`
+- `aiserver.v1.CancelSandTrialResponse`
+  - changed: `1 status -> status`
+- `aiserver.v1.GetSandTrialClaimStatusRequest`
+  - changed: `1 status -> status`
+- `aiserver.v1.GetSandTrialClaimStatusResponse`
+  - changed: `1 status -> status`
+- `aiserver.v1.DeleteTeamGrokBotScimBotRequest`
+  - added: `3 confirm_converted_bot_delete`
+- `aiserver.v1.DeleteTeamGrokBotScimBotResponse`
+  - added: `3 converted_bot_okta_login`
+- `aiserver.v1.GetTeamGrokBotScimIdpIdentityResponse`
+  - added: `11 scope`
+  - added: `12 can_edit`
+  - added: `13 can_override`
+  - added: `14 inherited_identity`
+  - added: `15 okta_provisioning_app_setup_available`
+- `aiserver.v1.DeleteTeamGrokBotScimIdpIdentityResponse`
+  - removed: `4 regenerate_key`
+  - removed: `5 expected_config_version`
+  - removed: `6 expected_identity_id`
+  - changed: `2 client_id -> agent_id`
+  - changed: `3 bots_group_id -> server_url`
+- `aiserver.v1.ListTeamGrokBotInsightGroupsResponse`
+  - added: `7 member_scope`
+  - added: `8 fix_requests_enabled`
+- `aiserver.v1.GrokBotInsight`
+  - added: `15 fix_request`
+  - added: `16 routine_owner_label`
+  - added: `17 routine_owner_is_teammate`
+- `aiserver.v1.ListTeamGrokBotInsightsResponse`
+  - added: `11 member_scope`
+  - added: `12 fix_requests_enabled`
+- `aiserver.v1.ListTeamGrokBotRoutineSpendRequest`
+  - added: `3 page_token`
+  - added: `4 page_size`
+- `aiserver.v1.ListTeamGrokBotRoutineSpendResponse`
+  - added: `7 next_page_token`
+- `aiserver.v1.ListTeamGrokBotBotRoutinesResponse`
+  - added: `7 spend_failed`
+- `aiserver.v1.RepoLearnedRule`
+  - changed: `12 would_promote_at -> would_promote_at`
+  - changed: `13 archived_at -> archived_at`
+  - changed: `15 created_at -> created_at`
+  - changed: `16 updated_at -> updated_at`
+- `aiserver.v1.GetRsiAdminStatusInternalRequest`
+  - removed: `5 loops`
+- `aiserver.v1.GetRsiAdminStatusInternalResponse`
+  - removed: `5 loops`
+- `aiserver.v1.SetRsiLoopPausedInternalResponse`
+  - added: `2 service_account_id`
+  - changed: `1 loop -> team_id`
+- `origin.v1.RepoOwnerNoticeTeamSlackChannel`
+  - changed: `9 updated_at -> updated_at`
+- `origin.v1.RepoOwnerNoticeDefaultSlackChannel`
+  - changed: `7 updated_at -> updated_at`
+- `origin.v1.PullRequestBypassRequest`
+  - changed: `8 created_at -> created_at`
+  - changed: `9 expires_at -> expires_at`
+  - changed: `10 resolved_at -> resolved_at`
+- `origin.v1.ResolvePullRequestBypassRequestResponse.Denied`
+  - changed: `1 resolved_at -> resolved_at`
+- `origin.v1.GetNamespaceTeamAccessResponse`
+  - changed: `2 team_admins -> team_admins`
+  - changed: `3 team_members -> team_members`
+- `origin.v1.SetNamespaceTeamAccessResponse`
+  - changed: `2 team_admins -> team_admins`
+  - changed: `3 team_members -> team_members`
+- `origin.v1.RepoShareInvite`
+  - changed: `4 expires_at -> expires_at`
+  - changed: `5 accepted_at -> accepted_at`
+  - changed: `6 declined_at -> declined_at`
+  - changed: `7 revoked_at -> revoked_at`
+  - changed: `8 created_at -> created_at`
+- `origin.v1.RepoShareInviteDetails`
+  - changed: `5 expires_at -> expires_at`
+- `origin.v1.MyShareInvite`
+  - changed: `5 expires_at -> expires_at`
+  - changed: `6 created_at -> created_at`
+- `origin.v1.MyExternalRepository`
+  - changed: `3 added_at -> added_at`
+- `origin.v1.RepoExternalCollaboratorRow`
+  - changed: `5 added_at -> added_at`
+- `origin.v1.RepoTransferPlan`
+  - changed: `1 items -> items`
+- `origin.v1.NamespaceSshCertificateAuthority`
+  - changed: `6 created_at -> created_at`
+- `origin.v1.OriginCiSecret`
+  - changed: `3 updated_at -> updated_at`
+- `origin.v1.ListNamespaceAuditEventsRequest`
+  - changed: `2 start_time -> start_time`
+  - changed: `3 end_time -> end_time`
+- `origin.v1.ListNamespaceAuditEventsResponse`
+  - changed: `4 end_time -> end_time`
+- `origin.v1.NamespaceAuditEvent`
+  - changed: `2 timestamp -> timestamp`
+- `origin.v1.ReviewerGroup`
+  - changed: `8 created_at -> created_at`
+  - changed: `9 updated_at -> updated_at`
+  - changed: `10 deleted_at -> deleted_at`
+- `origin.v1.ReviewerGroupMember`
+  - added: `6 can_read_some_repo`
+  - changed: `3 added_at -> added_at`
+- `origin.v1.GetReviewerGroupRequest`
+  - added: `3 page_size`
+  - added: `4 page_token`
+- `origin.v1.GetReviewerGroupResponse`
+  - added: `7 next_page_token`
+- `origin.v1.SshPublicKey`
+  - changed: `5 created_at -> created_at`
+  - changed: `6 last_used_at -> last_used_at`
+- `origin.v1.DeleteSshPublicKeyResponse`
+  - changed: `6 created_at -> created_at`
+- `origin.v1.UserSigningKey`
+  - changed: `6 created_at -> created_at`
+- `origin.v1.SubmitCliFeedbackResponse`
+  - added: `15 dpop_key_protection`
+  - added: `16 dpop_key_provider`
+  - added: `17 dpop_key_fallback_reason`
+  - changed: `13 occurred_at -> occurred_at`
+- `origin.v1.CliUsageEvent`
+  - added: `15 dpop_key_protection`
+  - added: `16 dpop_key_provider`
+  - added: `17 dpop_key_fallback_reason`
+  - changed: `13 occurred_at -> occurred_at`
+- `origin.v1.RecordCliUsageResponse`
+  - changed: `6 created_at -> created_at`
+  - changed: `7 updated_at -> updated_at`
+- `origin.v1.OriginSlackNotification`
+  - changed: `6 created_at -> created_at`
+  - changed: `7 updated_at -> updated_at`
+- `origin.v1.OriginEmailNotification`
+  - changed: `6 created_at -> created_at`
+  - changed: `7 updated_at -> updated_at`
+- `origin.v1.UpsertOriginUserEmailNotificationResponse`
+  - changed: `1 notification -> notification`
+- `origin.v1.GetOriginUserEmailNotificationResponse`
+  - changed: `1 notification -> notification`
+- `origin.v1.OriginCommitEmailVerification`
+  - changed: `9 updated_at -> updated_at`
+- `origin.v1.OriginSlackReviewReminder`
+  - changed: `10 last_sent_at -> last_sent_at`
+  - changed: `12 created_at -> created_at`
+  - changed: `13 updated_at -> updated_at`
+- `origin.v1.DeleteOriginUserSlackReviewReminderResponse`
+  - changed: `9 created_at -> created_at`
+  - changed: `10 updated_at -> updated_at`
+- `origin.v1.OriginSlackChannelSubscription`
+  - changed: `9 created_at -> created_at`
+  - changed: `10 updated_at -> updated_at`
+- `origin.v1.OriginDiffEnvelope`
+  - changed: `4 content_encoding -> content_encoding`
+- `origin.v1.ImportGithubPullRequestRequest`
+  - changed: `5 default_actor_override -> default_actor_override`
+- `origin.v1.ImportedActorOverride`
+  - changed: `2 target -> target`
+- `origin.v1.ImportedGithubPullRequest`
+  - changed: `12 created_at -> created_at`
+  - changed: `13 merged_at -> merged_at`
+  - changed: `14 closed_at -> closed_at`
+- `origin.v1.ImportedGithubReview`
+  - changed: `6 submitted_at -> submitted_at`
+  - changed: `7 dismissed_at -> dismissed_at`
+- `origin.v1.ImportedGithubReviewComment`
+  - changed: `11 created_at -> created_at`
+- `origin.v1.ImportedGithubIssueComment`
+  - changed: `4 created_at -> created_at`
+- `origin.v1.ImportedGithubTimelineEvent`
+  - changed: `3 created_at -> created_at`
+- `origin.v1.CommentThread`
+  - added: `29 bot_statuses`
+  - changed: `6 resolved_at -> resolved_at`
+  - changed: `13 created_at -> created_at`
+  - changed: `14 updated_at -> updated_at`
+  - changed: `27 version_created_at -> version_created_at`
+- `origin.v1.CreateCommentThreadRequest`
+  - changed: `1 change -> change`
+- `origin.v1.CreateCommentThreadResponse`
+  - added: `2 media_proxy`
+- `origin.v1.ListCommentThreadsRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ListCommentThreadsResponse`
+  - added: `2 media_proxy`
+- `origin.v1.AddCommentToThreadRequest`
+  - changed: `1 change -> change`
+- `origin.v1.AddCommentToThreadResponse`
+  - added: `2 media_proxy`
+- `origin.v1.ResolveCommentThreadRequest`
+  - changed: `1 change -> change`
+- `origin.v1.ReopenCommentThreadRequest`
+  - changed: `1 change -> change`
+- `origin.v1.UpdateCommentResponse`
+  - added: `2 media_proxy`
+- `origin.v1.SetCommentReactionResponse`
+  - added: `2 thread_id`
+  - added: `3 text`
+  - added: `4 clear`
+  - removed: `1 comment_id`
+- `origin.v1.MarkFileAsViewedRequest`
+  - changed: `1 change -> change`
+- `origin.v1.MarkFileAsViewedResponse`
+  - changed: `1 change -> change`
+- `origin.v1.UnmarkFileAsViewedRequest`
+  - changed: `1 change -> change`
+- `origin.v1.UnmarkFileAsViewedResponse`
+  - changed: `1 change -> change`
+- `origin.v1.MarkDirectoryAsViewedRequest`
+  - changed: `1 change -> change`
+- `origin.v1.MarkDirectoryAsViewedResponse`
+  - changed: `1 change -> change`
+- `origin.v1.MarkAllFilesAsViewedRequest`
+  - changed: `1 change -> change`
+- `origin.v1.MarkAllFilesAsViewedResponse`
+  - changed: `1 change -> change`
+- `origin.v1.UnmarkAllFilesAsViewedRequest`
+  - changed: `1 change -> change`
+- `origin.v1.UnmarkAllFilesAsViewedResponse`
+  - changed: `1 change -> change`
+- `origin.v1.ListFileViewedStatesRequest`
+  - changed: `1 change -> change`
+- `origin.v1.MarkPullRequestAsViewedRequest`
+  - changed: `1 change -> change`
+  - changed: `2 viewed_at -> viewed_at`
+- `origin.v1.MarkPullRequestAsViewedResponse`
+  - changed: `1 viewed_at -> viewed_at`
+  - changed: `2 timeline_viewed_at -> timeline_viewed_at`
+- `origin.v1.MarkPullRequestsAsViewedRequest`
+  - changed: `6 viewed_at -> viewed_at`
+- `origin.v1.GetViewerReadStateHeadRequest`
+  - changed: `1 latest_updated_at -> latest_updated_at`
+- `origin.v1.GetViewerReadStateHeadResponse`
+  - changed: `1 latest_updated_at -> latest_updated_at`
+- `origin.v1.GetGeneratedCodeTourRequest`
+  - changed: `1 change -> change`
+- `origin.v1.GetGeneratedCodeTourResponse`
+  - added: `2 media_proxy`
+- `origin.v1.UpsertGeneratedCodeTourRequest`
+  - changed: `1 change -> change`
+- `origin.v1.UpsertGeneratedCodeTourResponse`
+  - added: `2 media_proxy`
+- `origin.v1.ChangeMergeWhenReady`
+  - changed: `9 lock_expires_at -> lock_expires_at`
+  - changed: `18 disabled_at -> disabled_at`
+- `origin.v1.EnableChangeMergeWhenReadyRequest`
+  - changed: `1 change -> change`
+- `origin.v1.GetChangeMergeWhenReadyRequest`
+  - changed: `1 change -> change`
+- `origin.v1.DisableChangeMergeWhenReadyRequest`
+  - changed: `1 change -> change`
+- `origin.v1.DisableChangeMergeWhenReadyResponse`
+  - removed: `7 include_personal_gates`
+  - removed: `8 include_repo_gates`
+  - removed: `9 allow_replica_read`
+  - changed: `1 identifier -> id`
+  - changed: `2 sha -> label`
+  - changed: `3 change_number -> explanation`
+  - changed: `4 version_number -> turned_on`
+  - changed: `5 use_latest_version -> turned_off`
+  - changed: `6 include_check_run_annotations -> on`
+- `origin.v1.GetCiStateResponse`
+  - added: `6 media_proxy`
+- `origin.v1.GetCheckRunResponse`
+  - added: `3 media_proxy`
+  - changed: `2 buildkite_failed_steps -> buildkite_failed_steps`
+- `origin.v1.ListRepoCheckSourcesResponse`
+  - added: `2 truncated`
+- `origin.v1.ListCheckRunAnnotationsResponse`
+  - added: `3 media_proxy`
+- `origin.v1.RerequestCheckRunRequest`
+  - changed: `1 change -> change`
+- `origin.v1.GetChangesetMergeabilityResponse`
+  - changed: `19 merge_conflict_state -> merge_conflict_state`
+  - changed: `25 owner_users -> owner_users`
+- `origin.v1.MergeStackRequest`
+  - added: `13 bypass_failing_rules_reason`
+- `origin.v1.GetOriginCiRunResponse`
+  - changed: `6 jobs -> jobs`
+- `origin.v1.EnqueueForMergeRequest`
+  - changed: `1 change -> change`
+- `origin.v1.CancelMergeQueueEntryRequest`
+  - changed: `1 change -> change`
+- `origin.v1.GetMergeQueueStatusRequest`
+  - changed: `1 change -> change`
+- `origin.v1.GetMergeQueueTimelineRequest`
+  - changed: `3 since -> since`
+- `origin.v1.MergeQueueTimeline`
+  - changed: `2 since -> since`
+  - changed: `3 read_at -> read_at`
+- `origin.v1.MergeQueueTimelineEntry`
+  - changed: `4 enqueued_at -> enqueued_at`
+  - changed: `5 left_at -> left_at`
+  - changed: `9 land_decided_at -> land_decided_at`
+- `origin.v1.GetMergeQueueActivityResponse`
+  - changed: `2 since -> since`
+  - changed: `3 read_at -> read_at`
+- `origin.v1.MergeQueueActivityItem`
+  - changed: `4 enqueued_at -> enqueued_at`
+  - changed: `5 left_at -> left_at`
+- `origin.v1.MergeQueueTimelineAttempt`
+  - changed: `3 published_at -> published_at`
+  - changed: `6 verdict_at -> verdict_at`
+  - changed: `8 ended_at -> ended_at`
+- `origin.v1.MergeQueueConfig`
+  - changed: `7 validation_checks -> validation_checks`
+- `origin.v1.EnableMergeQueueRequest`
+  - changed: `6 validation_checks -> validation_checks`
+- `origin.v1.UpdateMergeQueueConfigRequest`
+  - changed: `6 validation_checks -> validation_checks`
+- `origin.v1.MergeQueueView`
+  - changed: `4 entries -> entries`
+- `origin.v1.MergeQueueViewEntry`
+  - changed: `4 status -> status`
+  - changed: `5 enqueued_at -> enqueued_at`
+- `origin.v1.MergeQueueViewNode`
+  - changed: `5 started_at -> started_at`
+- `origin.v1.MergeQueueViewLand`
+  - changed: `5 decided_at -> decided_at`
+  - changed: `6 landed_at -> landed_at`
+- `origin.v1.MergeQueueEntry`
+  - changed: `2 change -> change`
+- `origin.v1.GetChangeStackPageDataRequest`
+  - changed: `1 change -> change`
+- `origin.v1.GetReviewRequirementsRequest`
+  - changed: `1 change -> change`
+- `origin.v1.GetReviewRequirementsResponse`
+  - changed: `11 status_check_rules -> status_check_rules`
+- `origin.v1.SetAppVisibilityResponse`
+  - added: `2 changed`
+- `origin.v1.SuspendInstallationResponse`
+  - changed: `1 id -> changed`
+- `origin.v1.UnsuspendInstallationResponse`
+  - removed: `2 page_size`
+  - removed: `3 page_token`
+  - changed: `1 repo_id -> changed`
+- `origin.v1.Ruleset`
+  - changed: `10 bypass_actors -> bypass_actors`
+- `origin.v1.Label`
+  - changed: `6 created_at -> created_at`
+  - changed: `7 updated_at -> updated_at`
+- `origin.v1.CreateLabelResponse`
+  - changed: `1 label -> label`
+- `origin.v1.UpdateLabelResponse`
+  - changed: `1 label -> label`
+- `origin.v1.ListLabelsResponse`
+  - changed: `1 labels -> labels`
+- `origin.v1.GetLabelByNameResponse`
+  - changed: `1 label -> label`
+- `origin.v1.AddLabelToChangeRequest`
+  - changed: `1 change -> change`
+- `origin.v1.AddLabelToChangeResponse`
+  - changed: `1 change -> change`
+- `origin.v1.RemoveLabelFromChangeRequest`
+  - changed: `1 change -> change`
+- `origin.v1.WatchChangeSyncEventsV2Response`
+  - changed: `5 nack -> nack`
+- `origin.v1.GetChangeSyncSnapshotResponse`
+  - added: `8 media_proxy`
+- `origin.v1.ChangeSyncViewerState`
+  - changed: `1 timeline_viewed_at -> timeline_viewed_at`
+- `agent.v1.AgentHostSurfaceChannelEvent`
+  - changed: `2 heartbeat -> heartbeat`
+- `agent.v1.AgentHostSurfaceMcpServer`
+  - added: `6 command`
+  - added: `7 server_url`
+  - added: `8 provided_by_the_client`
+- `agent.v1.AgentHostSurfacePluginsRequest`
+  - changed: `1 snapshot -> snapshot`
+- `agent.v1.AgentHostSurfaceMcpWriterRequest`
+  - changed: `5 mcp_state -> mcp_state`
+- `agent.v1.AgentHostSurfaceHttpProtocolSettingsRequest`
+  - changed: `1 read_kill_switch -> read_kill_switch`
+- `origin.v1.SetPullRequestBotReviewStatusRequest`
+  - changed: `1 change -> change`
+- `aiserver.v1.FastRepoInitHandshakeV2Request`
+  - changed: `9 local_codebase_root_info -> local_codebase_root_info`
+- `aiserver.v1.RepositoryCodebaseInfo`
+  - changed: `3 query_only_similar_repo -> query_only_similar_repo`
+- `aiserver.v1.GetCopyStatusResponse`
+  - changed: `1 phase -> phase`
+
+## Added enums (100)
+- `agent.v1.WebSearchRoute`
+- `agent.v1.CompactionTrigger`
+- `aiserver.v1.IssueMcpToolCallApprovalResponse.Status`
+- `aiserver.v1.SessionContextLinkType`
+- `aiserver.v1.ProjectInsightsPeriod`
+- `aiserver.v1.ProjectInsightsScope`
+- `aiserver.v1.ProjectInsightsMode`
+- `aiserver.v1.ProjectInsightsBucketGranularity`
+- `aiserver.v1.BackgroundComposerRepoAccessRefusal`
+- `aiserver.v1.WorkerIdSessionMintReason`
+- `aiserver.v1.GrokBotWorkerSleepPhase`
+- `aiserver.v1.GrokBotWorkerDesiredSleepState`
+- `aiserver.v1.GrokBotWorkerControllerStatusOutcome`
+- `aiserver.v1.GrokBotWorkerSleepAckOutcome`
+- `aiserver.v1.GrokBotWorkerDirectiveEventType`
+- `aiserver.v1.CanvasWriteVisibility`
+- `aiserver.v1.PrivateWorkerPoolTrustCliSessionDisplay.BindingKind`
+- `agent.v1.SubagentControlFailure`
+- `aiserver.v1.InferenceHookDecisionRuleTestOperator`
+- `aiserver.v1.InferenceHookDecisionRuleTestMode`
+- `aiserver.v1.InferenceHookDecisionToolCallSampleType`
+- `aiserver.v1.RemoteControlV2Scope`
+- `aiserver.v1.PageShareRole`
+- `aiserver.v1.PublishedPageAccessRole`
+- `aiserver.v1.PublishedPageAccessDecision`
+- `aiserver.v1.PublishedPageAccessStanding`
+- `aiserver.v1.BitbucketServerWebhookMode`
+- `aiserver.v1.BitbucketServerWebhookSwitchStatus`
+- `aiserver.v1.BitbucketServerWebhookSwitchFailureReason`
+- `aiserver.v1.CustomRoleOwnerType`
+- `aiserver.v1.CustomRoleAppliesTo`
+- `aiserver.v1.AddOrganizationMemberOutcome`
+- `aiserver.v1.ServiceTokenSourceType`
+- `aiserver.v1.PersonalEnvironmentsPolicy`
+- `aiserver.v1.CloudAgentChatVisibility`
+- `aiserver.v1.TeamHookRuntimeEventType`
+- `aiserver.v1.CanvasAccessRole`
+- `aiserver.v1.PageAccessRole`
+- `aiserver.v1.PageAccessRequestStanding`
+- `aiserver.v1.PageAccessDecision`
+- `aiserver.v1.TeamPluginsTableRefusalReason`
+- `aiserver.v1.BonfireReferredFriend.Status`
+- `aiserver.v1.GetPlanInfoResponse.CloudAgentPlanRestriction`
+- `agent.v1.AgentHostAgentTooling`
+- `aiserver.v1.GitReviewRequestedReviewer`
+- `aiserver.v1.PrCommentPostAs`
+- `aiserver.v1.CompleteBotMcpOAuthResponse.Outcome`
+- `aiserver.v1.AddMcpSharedMailboxResponse.Outcome`
+- `origin.v1.CiOptimizerTokenForge`
+- `origin.v1.GraphiteCiOptimizerImportAction`
+- `origin.v1.InboxMoveVerdict`
+- `origin.v1.InboxMoveNamespaceState`
+- `origin.v1.InboxMoveGithubAccess`
+- `origin.v1.InboxMoveRepoState`
+- `origin.v1.InboxMoveNotSupportedReason`
+- `aiserver.v1.CursorAccountSameEmailConnect`
+- `aiserver.v1.CursorAccountGrokBotStoreSubscription`
+- `aiserver.v1.LegacyPrivacyMergeResolution`
+- `aiserver.v1.AccountMergeCandidateKind`
+- `aiserver.v1.AccountMergeProofMethod`
+- `aiserver.v1.AccountMergeProofOutcome`
+- `aiserver.v1.AccountMergeSide`
+- `aiserver.v1.AccountMergePlanRail`
+- `aiserver.v1.AccountMergeBillingAction`
+- `aiserver.v1.AccountMergeStep`
+- `aiserver.v1.AccountMergeSignInMethod`
+- `aiserver.v1.AccountMergeStatusStep`
+- `aiserver.v1.AccountMergeRefundOutcome`
+- `aiserver.v1.AccountMergeGrokConsolidation`
+- `aiserver.v1.AccountMergeDropGrokOutcome`
+- `aiserver.v1.StartUnifiedTeamCheckoutResponse.Reason`
+- `aiserver.v1.GrokBotAccessWallBlockKind`
+- `aiserver.v1.TeamGrokBotRoiOutcomeInitiatorKind`
+- `aiserver.v1.GrokBotRoiBotKindFilter`
+- `aiserver.v1.TeamGrokBotRoiOutputMatchTier`
+- `aiserver.v1.TeamGrokBotRoiSimilarityTier`
+- `aiserver.v1.TeamGrokBotRoiOverlapMatchKind`
+- `aiserver.v1.SandUsageWarningVariant`
+- `aiserver.v1.SandLimitScreenCtaTreatment`
+- `aiserver.v1.GrokBotUsageAutomationBucket`
+- `aiserver.v1.TeamGrokBotScimSettingsScope`
+- `aiserver.v1.TeamGrokBotScimSignInCheckResult`
+- `aiserver.v1.TeamGrokBotScimSignInCheckStep`
+- `aiserver.v1.TeamGrokBotScimSignInCheckStepStatus`
+- `aiserver.v1.TeamGrokBotScimSignInCheckFailureKind`
+- `aiserver.v1.TeamGrokBotScimSignInCheckToken`
+- `aiserver.v1.TeamGrokBotScimSignInCheckTokenStatus`
+- `aiserver.v1.TeamGrokBotScimSignInCheckRevocationFailureKind`
+- `aiserver.v1.TeamGrokBotScimOktaProvisioningAppCheckStep`
+- `aiserver.v1.TeamGrokBotScimOktaProvisioningAppCheckResult`
+- `aiserver.v1.GrokBotInsightFixStatus`
+- `aiserver.v1.GrokBotInsightFixRequesterRole`
+- `aiserver.v1.GrokBotScimHealthCheckGroup`
+- `aiserver.v1.GrokBotScimHealthCheckValidationStatus`
+- `aiserver.v1.AttestedTrialOffer.Placement`
+- `aiserver.v1.SandOneTapUpgradeEligibility.IneligibleReason`
+- `aiserver.v1.SandOneTapUpgradeEligibility.BillingPeriod`
+- `aiserver.v1.SandOneTapTopUpOffer.IneligibleReason`
+- `aiserver.v1.RequestTeamGrokBotInsightFixesResponse.Result`
+- `origin.v1.ScrubDaddyRecordKind`
+
+## Removed enums (16)
+- `aiserver.v1.RepoHistoryInitHandshakeResponse.Status`
+- `aiserver.v1.RepoHistorySyncOneResponse.Status`
+- `aiserver.v1.RepoHistorySyncCompleteRequest.Status`
+- `aiserver.v1.RemoveRepoHistoryResponse.Status`
+- `aiserver.v1.GetPRIndexingStatusResponse.Status`
+- `aiserver.v1.UploadStatus`
+- `aiserver.v1.UploadResponse.Status`
+- `aiserver.v1.UploadedStatus.Status`
+- `aiserver.v1.GrokBotCustomerHostedWorkerSetupState`
+- `aiserver.v1.GrokBotCustomerHostedWorkerSetupUnavailableReason`
+- `aiserver.v1.GrokBotCustomerHostedComputerReleaseOutcome`
+- `aiserver.v1.GrokBotCustomerHostedComputerSessionRevokeOutcome`
+- `aiserver.v1.GrokBotCustomerHostedComputerMoveOutcome`
+- `aiserver.v1.GrokBotCustomerHostedComputerLivenessState`
+- `aiserver.v1.GrokBotCustomerHostedComputerPresumedDeadReason`
+- `aiserver.v1.RsiOpenStatus`
+
+## Changed enums (17)
+- `agent.v1.SubscriptionSource`
+- `aiserver.v1.McpConnectorStatus.Reason`
+- `anyrun.v1.BlobStorageFormat`
+- `anyrun.v1.ErrorReason`
+- `aiserver.v1.AgentStoreDirectoryListingMode`
+- `aiserver.v1.BackgroundComposerSource`
+- `aiserver.v1.BuildModeReason`
+- `aiserver.v1.AppPublishRefusalDetail.Reason`
+- `aiserver.v1.McpSignOutReason`
+- `aiserver.v1.SpendGroupByCategory`
+- `aiserver.v1.CreateBackgroundComposerSecretBatchResponse.ErrorType`
+- `agent.v1.AgentHostApprovalReasonKind`
+- `agent.v1.AgentHostApprovalTeamControl`
+- `aiserver.v1.McpSignInRefusalKind`
+- `aiserver.v1.ClaimSandTrialWithDeviceAttestationResponse.ClaimSandTrialOutcome`
+- `origin.v1.EventType`
+- `aiserver.v1.CodebaseKind`
+
+## Added IPC channels (2)
+- `vscode:applyModelOverridesChange`
+- `vscode:moltenAgentsWindowTelemetry`
+
+## Removed IPC channels (5)
+- `vscode:getAnyPendingCertificateError`
+- `vscode:registerGalleryBrowserWebview`
+- `vscode:setupWebviewDevtoolsAutoConnect`
+- `vscode:showCredentialsError`
+- `vscode:extensionWarning`
+
+## Removed endpoint hosts (3)
+- `inference.tesla.com`
+- `tokens.bottlerocket.tesla.com`
+- `www.apple.com`
