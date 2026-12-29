@@ -1,0 +1,52 @@
+# Catalog diff: 3.36.17 -> 3.36.19
+
+- **services**: +0 / -0 / ~0
+- **messages**: +0 / -0 / ~19
+- **enums**: +0 / -0 / ~0
+- **ipc_channels**: +0 / -0 / ~0
+- **endpoint_hosts**: +0 / -0 / ~0
+
+## Changed messages (19)
+- `origin.v1.PullRequestBypassAction`
+  - changed: `3 form -> form`
+- `origin.v1.UpdateNamespaceAccessPolicyRequest`
+  - changed: `4 scopes -> scopes`
+- `origin.v1.OriginCiSecretRepositoryScope`
+  - changed: `2 all_namespace_repositories -> all_namespace_repositories`
+  - changed: `3 selected_repositories -> selected_repositories`
+- `origin.v1.GetDiffFileClientRequest`
+  - changed: `4 thread_anchors -> thread_anchors`
+- `origin.v1.CheckRunStatus`
+  - changed: `15 annotations -> annotations`
+- `origin.v1.GetChangesetMergeabilityResponse`
+  - changed: `3 ci_state -> ci_state`
+- `origin.v1.GetOriginCiJobTraceResponse`
+  - changed: `2 spans -> spans`
+  - changed: `3 resources -> resources`
+- `origin.v1.GetReviewRequirementsResponse`
+  - changed: `13 approval_credit -> approval_credit`
+  - changed: `15 reviewer_group_rosters -> reviewer_group_rosters`
+- `origin.v1.ClaimCursorInboxPrActionResponse`
+  - changed: `1 outcome -> outcome`
+- `aiserver.v1.TeamGrokBotRoiBotPersonSpendWindow`
+  - changed: `2 people -> people`
+- `aiserver.v1.GetTeamGrokBotRoiBotResponse`
+  - changed: `15 people -> people`
+- `aiserver.v1.UpdateTeamGrokBotPagesConnectorRuleRequest`
+  - changed: `3 other_connectors -> other_connectors`
+- `aiserver.v1.StartTeamGrokBotOwnershipTransferResponse`
+  - changed: `3 source -> source`
+- `aiserver.v1.UpdateTeamSandOnboardingCompletedRequest`
+  - changed: `3 source -> source`
+- `aiserver.v1.SandFreeTierStatus`
+  - changed: `1 standing -> standing`
+- `aiserver.v1.SandOneTapUpgradeEligibility`
+  - changed: `2 ineligible_reason -> ineligible_reason`
+  - changed: `11 billing_period -> billing_period`
+- `aiserver.v1.ListOrganizationGrokBotScimBotsResponse`
+  - changed: `1 bots -> bots`
+- `aiserver.v1.RequestTeamGrokBotInsightFixesResponse.Outcome`
+  - changed: `2 result -> result`
+- `aiserver.v1.GetTeamTailnetSetupStatusResponse`
+  - changed: `2 tailnets -> tailnets`
+  - changed: `9 sign_in_failures -> sign_in_failures`
